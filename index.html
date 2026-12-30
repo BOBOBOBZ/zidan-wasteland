@@ -38,10 +38,11 @@ h1,h2,h3,h4{margin:0}
   padding:calc(8px + var(--sat)) max(10px,var(--sar)) 8px max(10px,var(--sal));backdrop-filter:blur(10px)}
 .top-row{display:flex;align-items:center;gap:10px}
 .brand{display:flex;align-items:center;gap:9px;min-width:0;flex:1}
+.brand>div:not(.brand-logo){min-width:0;flex:1}
 .brand-logo{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:#1a1206;
   background:linear-gradient(135deg,var(--amber2),#ea580c);box-shadow:0 6px 16px rgba(245,158,11,.3)}
 .brand-logo .ic{width:23px;height:23px;stroke-width:2}
-.brand h1{font-size:16px;font-weight:950;letter-spacing:.5px;white-space:nowrap}
+.brand h1{font-size:16px;font-weight:950;letter-spacing:.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brand p{margin:0;font-size:10px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wallet{display:flex;gap:6px;flex:0 0 auto}
 .pill{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.06);border:1px solid var(--line);
@@ -144,6 +145,30 @@ main{padding:6px max(10px,var(--sar)) 10px max(10px,var(--sal))}
 .ammo-chip{flex:0 0 auto;border:1px solid var(--line);background:var(--panel2);border-radius:10px;padding:6px 9px;font-size:11px;font-weight:850;cursor:pointer;display:flex;align-items:center;gap:5px;min-height:40px}
 .ammo-chip.on{border-color:var(--amber);color:var(--amber2)}
 .ammo-chip .ic{width:15px;height:15px}
+/* 竖屏出战摘要与选择面板 */
+.field-loadout{margin-top:10px;padding:10px;border:1px solid var(--line);border-radius:13px;background:rgba(0,0,0,.25)}
+.field-loadout-main{display:flex;align-items:center;gap:9px;min-width:0}
+.field-loadout-main .mi{width:38px;height:38px;color:var(--amber2);border:1px solid var(--line)}
+.field-loadout-main .mi .ic{width:21px;height:21px}
+.field-loadout-info{flex:1;min-width:0}
+.field-loadout-info b,.field-loadout-info span{display:block}
+.field-loadout-info b{font-size:14px;overflow-wrap:anywhere}
+.field-loadout-info span{font-size:11px;color:var(--muted)}
+.field-loadout-actions{display:flex;gap:8px;margin-top:9px;flex-wrap:wrap}
+.field-loadout-actions .btn{flex:1;min-height:42px}
+.loadout-options{display:flex;flex-direction:column;gap:7px;margin-top:10px}
+.loadout-option{display:flex;align-items:center;text-align:left;gap:9px;width:100%;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--txt);cursor:pointer}
+.loadout-option.on{border-color:var(--amber2);background:rgba(245,158,11,.1)}
+.loadout-option:disabled{opacity:.5;cursor:not-allowed}
+.loadout-option .option-copy{flex:1;min-width:0}
+.loadout-option b,.loadout-option small{display:block}
+.loadout-option small{font-size:11px;color:var(--muted)}
+.loadout-option .option-state{font-size:11px;color:var(--amber2);white-space:nowrap}
+.loadout-modal .loadout-options{max-height:52vh;overflow-y:auto}
+@media(max-width:520px){
+  .modal-mask.loadout-modal-mask{align-items:end;justify-items:stretch;padding:0}
+  .modal.loadout-modal{width:100%;max-height:88vh;max-height:88dvh;border-radius:20px 20px 0 0;padding:16px 14px calc(14px + var(--sab))}
+}
 /* ---------- 底部导航 ---------- */
 .bottom-nav{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(var(--app-max),100%);z-index:40;
   display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:7px 8px calc(7px + var(--sab));
@@ -170,13 +195,19 @@ main{padding:6px max(10px,var(--sar)) 10px max(10px,var(--sal))}
 .zombie .z-hp i{display:block;height:100%;background:#f87171}
 .zombie.boss{width:74px;height:96px}
 .zombie.boss .z-hp{height:7px;left:0;right:0}
+/* V4.4.7 战斗位图立绘：填满既有怪物盒、脚底对齐，动画只作用于 img，不影响点击区/血条/移动 */
+.zombie .zombie-portrait{position:absolute;left:0;right:0;bottom:0;width:100%;height:100%;object-fit:contain;object-position:bottom center;pointer-events:none;user-select:none;-webkit-user-drag:none;animation:zPortBob .5s ease-in-out infinite alternate;transform-origin:50% 100%}
+.zombie.runner .zombie-portrait{animation-duration:.32s}
+.zombie.brute .zombie-portrait{animation-duration:.72s}
+.zombie.boss .zombie-portrait{animation-duration:1.05s}
+@keyframes zPortBob{from{transform:translateY(0) rotate(-1.1deg)}to{transform:translateY(-2.5px) rotate(1.1deg)}}
 .float-txt{position:absolute;font-weight:950;font-size:14px;text-shadow:0 2px 4px #000;pointer-events:none;animation:floatUp .8s ease-out forwards;white-space:nowrap;transform:translateX(-50%)}
 @keyframes floatUp{0%{opacity:1;transform:translate(-50%,0) scale(.9)}100%{opacity:0;transform:translate(-50%,-46px) scale(1.1)}}
 .battle-hint{position:absolute;left:10px;right:10px;top:8px;font-size:11px;color:#bbf7d0;background:rgba(0,0,0,.45);border:1px solid var(--line);border-radius:10px;padding:6px 9px;pointer-events:none}
 .battle-bottom{padding:9px max(10px,var(--sar)) calc(10px + var(--sab)) max(10px,var(--sal));border-top:1px solid var(--line);background:rgba(5,9,6,.9)}
 .battle-loadout{display:flex;gap:6px;overflow-x:auto;margin-bottom:8px}
 .battle-loadout .ammo-chip{min-height:36px;padding:5px 9px}
-.battle-actions{display:grid;grid-template-columns:1fr 2fr;gap:8px}
+.battle-actions{display:grid;grid-template-columns:1fr;gap:8px}
 .battle-actions .btn{min-height:50px;font-size:15px}
 /* ---------- 弹窗/Toast/宝箱 ---------- */
 .modal-mask{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.72);display:grid;place-items:center;padding:22px;animation:fade .15s}
@@ -217,6 +248,59 @@ main{padding:6px max(10px,var(--sar)) 10px max(10px,var(--sal))}
 .settle-h{font-size:12.5px;font-weight:900;color:var(--amber2);margin:12px 0 0}
 .loss-line{margin-top:10px;padding:9px 11px;border-radius:11px;background:rgba(239,68,68,.09);border:1px solid rgba(239,68,68,.28);font-size:11.5px;color:#fecaca;line-height:1.55}
 @media (max-width:520px){.shop-grid{grid-template-columns:repeat(2,1fr)}}
+/* V4.4 交易行五分区 */
+.shop-tabs{display:flex;flex-wrap:wrap;gap:6px;padding-bottom:4px;margin:8px 0 6px}
+.shop-tab{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--muted);font-size:12px;font-weight:800;white-space:nowrap}
+.shop-tab .ic{width:15px;height:15px}
+.shop-tab.on{background:rgba(217,119,6,.18);border-color:var(--amber2);color:var(--amber2)}
+.shop-tab-desc{margin:2px 0 8px}
+.shop-note{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);line-height:1.55}
+.shop-disc{font-size:10px;font-weight:900;color:#0b0f0b;background:var(--toxic);border-radius:6px;padding:1px 6px}
+.shop-item.locked{opacity:.62}
+.shop-item.locked .mi{background:transparent}
+.sell-list{display:flex;flex-direction:column;gap:7px}
+.sell-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0 10px}
+.sell-toolbar b{font-size:12px;color:var(--gold)}
+.sell-row2[hidden],.sell-group[hidden],.sell-empty[hidden]{display:none}
+.sell-empty{padding:12px;border:1px dashed var(--line);border-radius:10px;color:var(--muted);font-size:12px}
+.sell-row2{display:flex;align-items:center;gap:9px;background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.sell-row2 .mi{width:34px;height:34px;flex:0 0 34px;border-radius:10px;background:rgba(255,255,255,.05);display:grid;place-items:center}
+.sell-row2 .mi .ic{width:19px;height:19px}
+.sell-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.sell-info>b{font-size:12.5px;display:flex;align-items:center;flex-wrap:wrap;gap:2px}
+.sell-info .sell-price{display:inline;font-size:12px}
+.sell-tier{font-size:9.5px;font-weight:900;border-radius:99px;padding:1px 7px;border:1px solid currentColor;line-height:1.5}
+.t-common{color:#9ca3af}.t-uncommon{color:#4ade80}.t-rare{color:#60a5fa}.t-epic{color:#c084fc}
+.sell-price{color:var(--gold)}
+.sell-src{font-size:10px;color:var(--faint);line-height:1.35;white-space:normal}
+.sell-group{font-size:11px;font-weight:900;color:var(--faint);letter-spacing:.5px;margin:9px 2px 0}
+.sell-group:first-child{margin-top:0}
+.sell-rules{margin-top:10px;padding:9px 11px;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.22);display:flex;flex-direction:column;gap:4px}
+.sell-rules b{font-size:11.5px;color:var(--amber2)}
+.sell-rules span{font-size:10.5px;line-height:1.5;color:var(--faint)}
+.sell-btns{display:flex;gap:5px;flex:0 0 auto}
+.sell-btns .btn{min-height:32px;padding:4px 9px;font-size:11.5px}
+.order-list{display:flex;flex-direction:column;gap:9px}
+.order-card{background:rgba(0,0,0,.24);border:1px solid var(--line);border-radius:13px;padding:10px 11px;display:flex;flex-direction:column;gap:7px}
+.order-card.claimed{opacity:.6}
+.order-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.order-needs{display:flex;flex-wrap:wrap;gap:6px}
+.order-need{font-size:11.5px;font-weight:800;padding:3px 8px;border-radius:999px;background:rgba(239,68,68,.12);color:#fca5a5;border:1px solid rgba(239,68,68,.3)}
+.order-need.ok{background:rgba(34,197,94,.12);color:#86efac;border-color:rgba(34,197,94,.3)}
+.order-reward{color:var(--gold);font-weight:700}
+/* V4.4 研发队列 */
+.research-queue{border-color:rgba(163,230,53,.4);box-shadow:0 0 0 1px rgba(163,230,53,.08)}
+.rq-actions{display:flex;gap:8px;flex-wrap:wrap}
+.rq-actions .btn{flex:1;min-width:150px}
+.upgrade-row.active{background:rgba(163,230,53,.07);border-radius:12px;padding-left:8px;padding-right:8px}
+@media (max-width:520px){
+  .sell-row2{flex-wrap:wrap;align-items:flex-start}
+  .sell-row2 .mi{margin-top:2px}
+  .sell-row2 .sell-info{flex:1 1 calc(100% - 43px);min-width:0}
+  .sell-btns{width:100%;justify-content:flex-end}
+  .sell-btns .btn{flex:1}
+  .shop-tab{padding:6px 10px;font-size:11.5px}
+}
 .switch-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
 .switch-row:last-child{border-bottom:0}
 /* ---------- 响应式：平板/宽屏 ---------- */
@@ -270,6 +354,11 @@ main{padding:6px max(10px,var(--sar)) 10px max(10px,var(--sal))}
 .lock-actions .lock-item{flex:1 1 100%;min-width:0;flex-wrap:wrap;white-space:normal}
 .lock-item{white-space:normal}
 .ammo-card .jump-mini{margin-top:6px;padding:4px 10px;font-size:11px;min-height:28px}
+.unlock-guide{border:1px solid rgba(251,191,36,.4);background:rgba(251,191,36,.06);border-radius:14px;padding:12px;margin:10px 0}
+.unlock-guide h3{font-size:15px;margin:0 0 6px;color:var(--amber2)}
+.unlock-steps{display:grid;gap:5px;margin:8px 0;font-size:12px;color:var(--muted)}
+.unlock-steps b{color:var(--txt)}
+.unlock-guide .btn{margin-top:5px}
 
 /* ===== V4.2 新手教程 ===== */
 #tutRoot{position:fixed;inset:0;z-index:95;pointer-events:none}
@@ -314,7 +403,116 @@ main{padding:6px max(10px,var(--sar)) 10px max(10px,var(--sal))}
 .iap-card .btn{margin-top:auto}
 .bp-summary{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-top:8px}
 .bp-summary .kv{background:rgba(255,255,255,.04);border-radius:9px;padding:6px 9px;font-size:12px}
-@media (max-width:520px){.gacha-grid{grid-template-columns:repeat(2,1fr)}.gacha-result-grid{grid-template-columns:repeat(2,1fr)}.iap-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.gacha-grid{grid-template-columns:repeat(2,1fr)}.gacha-result-grid{grid-template-columns:repeat(2,1fr)}.iap-grid{grid-template-columns:1fr 1fr}
+  .brand h1 .tiny{display:none}.brand h1{font-size:15px}.wallet .pill{padding:3px 8px 3px 5px;font-size:11px}
+  .modal{padding:15px}.modal .modal-actions{position:sticky;bottom:-15px;background:linear-gradient(180deg,rgba(20,28,23,0),var(--panel) 28%);padding:12px 0 2px;margin-top:10px}}
+@media (min-width:521px){.modal .modal-actions{position:sticky;bottom:-18px;background:linear-gradient(180deg,rgba(20,28,23,0),var(--panel) 30%);padding:12px 0 2px}}
+
+/* ================= V4.3 战斗场景重做 / 每日钻石 / 成就 / 教程FAB ================= */
+.battle-sub{font-size:10.5px;color:var(--muted);margin-top:3px;display:flex;gap:10px;font-weight:700}
+.battle-field.scene-r1{background:linear-gradient(180deg,#33402f 0%,#1c261c 58%,#10160f 100%)}
+.battle-field.scene-r2{background:linear-gradient(180deg,#3d3126 0%,#201a13 58%,#120f0b 100%)}
+.battle-scene{position:absolute;inset:0;z-index:0;overflow:hidden}
+.battle-scene svg{position:absolute;inset:0;width:100%;height:100%}
+#zombieLayer{z-index:3}
+.fx-layer{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden}
+.particle{position:absolute;width:5px;height:5px;border-radius:50%;animation:pFly .55s ease-out forwards}
+@keyframes pFly{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+.spawn-warn{position:absolute;bottom:30px;transform:translateX(-50%);z-index:2;color:#fca5a5;font-weight:950;text-align:center;pointer-events:none;animation:warnPulse .45s ease-in-out infinite alternate;text-shadow:0 0 10px rgba(248,113,113,.8)}
+.spawn-warn.back{bottom:56px}
+.spawn-warn .sw-icon{display:block;font-size:24px;line-height:1}
+.spawn-warn .sw-txt{font-size:10px;background:rgba(60,10,10,.7);border:1px solid rgba(248,113,113,.5);border-radius:8px;padding:1px 6px;margin-top:2px;white-space:nowrap}
+@keyframes warnPulse{from{opacity:.55;transform:translateX(-50%) scale(.92)}to{opacity:1;transform:translateX(-50%) scale(1.08)}}
+.wave-banner{position:absolute;top:30px;left:50%;transform:translate(-50%,-14px);z-index:6;opacity:0;transition:all .25s ease;pointer-events:none;text-align:center;background:rgba(8,12,9,.85);border:1px solid var(--toxic);border-radius:14px;padding:8px 20px;box-shadow:0 12px 30px rgba(0,0,0,.5);max-width:86%}
+.wave-banner.show{opacity:1;transform:translate(-50%,0)}
+.wave-banner b{font-size:16px;color:#d9f99d;display:block;letter-spacing:1px}
+.wave-banner span{font-size:11px;color:var(--muted)}
+.zombie .z-body{transform-origin:24px 42px;animation:zBob .48s ease-in-out infinite alternate}
+.zombie.runner .z-body{animation-duration:.3s}
+.zombie .z-leg{transform-origin:50% 0;animation:zLeg .48s ease-in-out infinite alternate}
+.zombie .z-leg.r{animation-delay:-.24s}
+.zombie.runner .z-leg{animation-duration:.3s}
+@keyframes zBob{from{transform:translateY(0) rotate(-1.6deg)}to{transform:translateY(-2.5px) rotate(1.6deg)}}
+@keyframes zLeg{from{transform:rotate(15deg)}to{transform:rotate(-15deg)}}
+.zombie.lane-back{bottom:50px;transform:translateX(-50%) scale(.82);opacity:.96;z-index:1}
+.zombie.lane-front{bottom:8px;transform:translateX(-50%) scale(1.06);z-index:3}
+.zombie.depth-0{bottom:92px;transform:translateX(-50%) scale(.68);z-index:1}
+.zombie.depth-1{bottom:75px;transform:translateX(-50%) scale(.75);z-index:2}
+.zombie.depth-2{bottom:58px;transform:translateX(-50%) scale(.83);z-index:3}
+.zombie.depth-3{bottom:41px;transform:translateX(-50%) scale(.90);z-index:4}
+.zombie.depth-4{bottom:24px;transform:translateX(-50%) scale(.98);z-index:5}
+.zombie.depth-5{bottom:7px;transform:translateX(-50%) scale(1.06);z-index:6}
+.zombie.dying{animation:zDie .28s ease-in forwards;pointer-events:none}
+@keyframes zDie{to{opacity:0;transform:translateX(-50%) scale(.65) rotate(20deg)}}
+.daily-card .daily-ad-row{display:flex;align-items:center;gap:10px;justify-content:space-between;background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:9px}
+.daily-ad-info{flex:1;min-width:0}
+.daily-ad-row .btn{flex:0 0 auto}
+.daily-play{background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:9px}
+.dp-head{display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:7px;font-weight:800}
+.dp-tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:9px}
+.dp-tiers .btn{padding:7px 4px;font-size:11px;min-height:40px;line-height:1.25}
+.ach-list{display:flex;flex-direction:column;gap:8px;margin-top:8px;max-height:56vh;overflow-y:auto;padding-right:2px}
+.ach-row{display:flex;gap:10px;align-items:center;background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:12px;padding:9px 10px}
+.ach-row.claimed{opacity:.62}
+.ach-main{flex:1;min-width:0}
+.ach-gem{color:var(--gold);font-size:11px;font-weight:900;white-space:nowrap}
+.ach-prog{display:flex;align-items:center;gap:8px;margin-top:5px}
+.ach-prog .bar{flex:1;height:6px}
+.ach-prog span{font-size:10px;color:var(--muted);min-width:38px;text-align:right}
+.ach-row .btn{flex:0 0 auto;min-width:86px}
+.tut-fab{position:fixed;right:12px;bottom:calc(84px + var(--sab));z-index:90;align-items:center;gap:6px;border:1px solid var(--toxic);background:linear-gradient(180deg,#4d7c0f,#365314);color:#ecfccb;font-weight:900;font-size:12.5px;padding:10px 15px;border-radius:999px;box-shadow:0 10px 26px rgba(0,0,0,.5);animation:fabPulse 1.7s ease-out infinite;cursor:pointer}
+@keyframes fabPulse{0%{box-shadow:0 10px 26px rgba(0,0,0,.5),0 0 0 0 rgba(163,230,53,.55)}70%{box-shadow:0 10px 26px rgba(0,0,0,.5),0 0 0 13px rgba(163,230,53,0)}100%{box-shadow:0 10px 26px rgba(0,0,0,.5),0 0 0 0 rgba(163,230,53,0)}}
+@media (max-width:520px){.daily-ad-row{flex-direction:column;align-items:stretch}.daily-ad-row .btn{width:100%}.wave-banner{top:24px;padding:7px 14px}.wave-banner b{font-size:14px}.ach-row{flex-wrap:wrap}.ach-row .btn{width:100%}}
+@media (min-width:900px){.battle-field{max-width:1100px;width:100%;margin:0 auto;border-left:1px solid var(--line);border-right:1px solid var(--line)}.battle-bottom{max-width:1100px;width:100%;margin:0 auto}.battle-head{padding-left:max(18px,calc((100vw - 1100px)/2 + 18px));padding-right:max(18px,calc((100vw - 1100px)/2 + 18px))}}
+.future-wh{opacity:.72}.future-wh .wh-item{border-style:dashed}
+.bp-lv.owned{color:var(--toxic);font-size:10px;background:rgba(163,230,53,.12);border:1px solid rgba(163,230,53,.4);border-radius:99px;padding:1px 7px}
+
+/* V4.4.4 主线提示与区域画面 */
+.loop-guide{display:flex;gap:10px;align-items:stretch;border-color:rgba(251,191,36,.4);background:linear-gradient(115deg,#29301d,#19231a)}
+.loop-guide .guide-body{flex:1;min-width:0;display:flex;flex-direction:column}
+.loop-guide .guide-kicker{font-size:11px;color:var(--amber2);font-weight:900;letter-spacing:.08em}
+.loop-guide h2{font-size:17px;margin:3px 0}
+.loop-guide p{font-size:12px;color:var(--muted);margin:4px 0 10px}
+.loop-guide .guide-body .btn{margin-top:auto}
+.loop-guide .guide-portrait{flex:0 0 auto;align-self:center;width:62px;height:88px;object-fit:contain;pointer-events:none;filter:drop-shadow(0 5px 7px rgba(0,0,0,.5))}
+@media (min-width:521px){.loop-guide .guide-portrait{width:82px;height:116px}}
+.shop-card{scroll-margin-top:110px}
+.region-preview{position:relative;display:flex;height:clamp(175px,55vw,245px);overflow:hidden;border-radius:11px;margin:0 0 10px;background:#101710;border:1px solid var(--line)}
+.preview-stage{position:relative;flex:1 1 auto;min-width:0;height:100%;background:linear-gradient(#303b33,#172019)}
+.preview-stage>svg{width:100%;height:100%;display:block;filter:brightness(1.35) saturate(1.15)}
+.region-preview .preview-label{position:absolute;bottom:6px;left:7px;z-index:3;padding:2px 7px;border-radius:6px;background:rgba(10,15,12,.86);font-size:10px;color:#e4e9dd}
+.region-preview .preview-role{position:absolute;top:6px;right:7px;z-index:3;padding:2px 8px;border-radius:99px;background:rgba(10,15,12,.78);border:1px solid var(--line);font-size:10px;font-weight:800;color:#eaf0e2;white-space:nowrap;pointer-events:none}
+.region-preview .preview-portrait{position:absolute;right:2px;bottom:0;z-index:2;height:78%;width:auto;max-width:44%;object-fit:contain;object-position:bottom right;pointer-events:none;filter:drop-shadow(0 6px 8px rgba(0,0,0,.55))}
+/* 宽屏（iPad/桌面）：立绘作为右侧介绍栏，避免悬浮遮挡场景 */
+@media (min-width:768px){
+  .region-preview .preview-portrait{position:static;flex:0 0 150px;width:150px;height:100%;max-width:none;padding:8px 8px 0;object-position:center bottom;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(0,0,0,.28));border-left:1px solid var(--line)}
+  .region-preview .preview-role{right:auto;left:8px}
+}
+.field-guide{margin:8px 0 10px;border-top:1px solid var(--line);padding-top:8px}
+.field-guide summary{cursor:pointer;font-size:12px;font-weight:800;color:var(--muted)}
+.field-guide-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}
+.field-figure{background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:10px;text-align:center;padding:6px 2px;min-width:0}
+.field-figure.is-boss{border-color:rgba(248,113,113,.45);background:rgba(120,40,40,.18)}
+.field-figure b{overflow-wrap:anywhere}
+@media (min-width:768px){
+  .field-guide-grid{max-width:720px;margin-left:auto;margin-right:auto}
+  .field-figure .figure-art{height:104px}
+  .field-figure .figure-art .zombie-portrait{height:104px}
+}
+.field-figure .figure-art{height:96px;display:flex;align-items:flex-end;justify-content:center}
+.field-figure .figure-art svg{width:auto;height:92px;max-width:100%}
+.field-figure .figure-art .zombie-portrait{height:96px;width:auto;max-width:100%;object-fit:contain;object-position:bottom}
+.field-figure b{font-size:11px;display:block}
+.field-figure span{font-size:10px;color:var(--muted)}
+/* 手机端场景按比例左对齐，右侧留出立绘带，避免向导压住单元门/加油机；渐变衬底柔化场景边缘 */
+@media (max-width:520px){
+  .preview-stage>svg{width:auto;height:100%;margin-right:auto}
+  .preview-stage::after{content:'';position:absolute;top:0;right:0;bottom:0;width:34%;z-index:1;pointer-events:none;
+    background:linear-gradient(90deg,rgba(14,20,16,0),rgba(14,20,16,.92) 78%)}
+  .region-preview .preview-portrait{height:84%}
+  .region-preview .preview-role{font-size:9.5px;padding:2px 7px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -323,7 +521,7 @@ main{padding:6px max(10px,var(--sar)) 10px max(10px,var(--sal))}
     <div class="top-row">
       <div class="brand">
         <div class="brand-logo" id="brandLogo"></div>
-        <div><h1>废土搓弹坊 <span class="tiny" style="color:var(--toxic)">V4.2 引导·蓝图·补给</span></h1><p id="topSub">拆解卖钱 → 买弹搜刮 → 掉设备搓弹 → 蓝图强化</p></div>
+        <div><h1>废土搓弹坊 <span class="tiny" style="color:var(--toxic)">V4.4 研发计时·交易行·废土美术</span></h1><p id="topSub">拆解卖钱 → 买弹搜刮 → 掉设备搓弹 → 蓝图强化</p></div>
       </div>
       <div class="wallet">
         <span class="pill coin"><span class="mi" style="width:18px;height:18px;background:none;color:var(--gold)" id="hudCoinIc"></span><b class="num" id="hudCoins">0</b></span>
@@ -336,6 +534,7 @@ main{padding:6px max(10px,var(--sar)) 10px max(10px,var(--sal))}
   <main>
     <!-- ===== 视图：作坊 ===== -->
     <section id="view-factory" class="view active">
+      <div id="factoryGuide"></div>
       <div id="factoryStage"></div>
       <div class="seg" id="factorySeg">
         <button data-act="fseg" data-v="stations" class="on">工序工位</button>
@@ -370,29 +569,33 @@ main{padding:6px max(10px,var(--sar)) 10px max(10px,var(--sal))}
 <!-- ===== 战斗全屏层 ===== -->
 <div id="battle" class="battle" aria-hidden="true">
   <div class="battle-head">
-    <button class="btn ghost sm" data-act="battle-retreat">撤退</button>
+    <button class="btn ghost sm" data-act="battle-retreat">返回</button>
     <div class="battle-title">
       <b id="battleTitle">区域</b>
       <div class="bar amber"><i id="battleNodeBar" style="width:0%"></i></div>
+      <div class="battle-sub" id="battleSub">击杀 0 · 0s</div>
     </div>
     <div class="battle-ammo" id="battleAmmo">0 发</div>
   </div>
   <div class="battle-field" id="battleField">
+    <div id="battleScene" class="battle-scene"></div>
     <div id="zombieLayer"></div>
+    <div id="fxLayer" class="fx-layer"></div>
     <div id="floatLayer"></div>
-    <div class="battle-hint" id="battleHint">自动开火中，也可直接点击丧尸补射；撤退或子弹打光立即结算带回物资</div>
+    <div id="waveBanner" class="wave-banner"></div>
+    <div class="battle-hint" id="battleHint">自动开火中，也可点击游荡者补射；随时返回结算</div>
   </div>
   <div class="battle-bottom">
     <div class="battle-loadout" id="battleLoadout"></div>
     <div class="battle-actions">
-      <button class="btn danger" data-act="battle-grenade"><span id="grenadeIc"></span>手雷<span class="tiny" id="grenadeCd"></span></button>
-      <button class="btn primary" data-act="battle-fire">开火 / 点击丧尸射击</button>
+      <button class="btn primary" data-act="battle-fire">开火 / 点击游荡者射击</button>
     </div>
   </div>
 </div>
 
 <div id="modalRoot"></div>
 <div id="tutRoot"></div>
+<button id="tutFab" class="tut-fab" data-act="tut-replay" style="display:none">📖 新手引导</button>
 <div id="toastRoot"></div>
 
 <script>
@@ -448,7 +651,6 @@ const I = {
   bolt:'<path d="M13 2 4 14h6l-1 8 9-12h-6z"/>',
   lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
   play:'<path d="M7 4l13 8-13 8z"/>',
-  grenade:'<circle cx="12" cy="14" r="7"/><path d="M12 7V4h4M10 4h4"/>',
   close:'<path d="M6 6l12 12M18 6L6 18"/>',
   check:'<path d="M4 12l5 5L20 6"/>',
   skull:'<path d="M12 2a8 8 0 0 0-8 8c0 2.9 1.6 5.4 4 6.8V20h8v-3.2c2.4-1.4 4-3.9 4-6.8a8 8 0 0 0-8-8z"/><circle cx="9" cy="11" r="1.4"/><circle cx="15" cy="11" r="1.4"/><path d="M10 20v-2M14 20v-2"/>',
@@ -488,14 +690,16 @@ const ITEMS = {
   diesel:{n:'柴油',ic:'diesel',c:'#fbbf24'}, battery:{n:'电池',ic:'battery',c:'#86efac'},
   can:{n:'罐头',ic:'can',c:'#f87171'}
 };
+// 后续版本材料：当前开放循环（P0–P2 / T1–T3 / R1–R2）暂无下游用途，仓库弱分组展示，避免误以为现在能加工
+const FUTURE_MATS = new Set(['steel','case2','smokeless','apCore','coreFrag','core','diesel','battery','genDiesel','bpCnc','mold4','mold5','can']);
 
 /* ---------------- 弹药 ---------------- */
 const AMMO = [
   {id:'t1',name:'T1 小子弹',ic:'ammo',dmg:3, interval:.8, pellets:1, pierce:0, splash:0, case:'case1', pow:'powder', powN:1, mold:null, desc:'入门稳定弹，C1 黄铜壳'},
   {id:'t2',name:'T2 手枪弹',ic:'ammo',dmg:3, interval:.85, pellets:1, pierce:0, splash:0, case:'case1', pow:'powder', powN:1, mold:'mold2', desc:'射速略快，需要 T2 模具'},
   {id:'t3',name:'T3 步枪弹',ic:'ammo',dmg:8, interval:.80, pellets:1, pierce:1, splash:0, case:'case1', pow:'nitro', powN:1, mold:'mold3', desc:'穿透力提升，需要硝化棉'},
-  {id:'t4',name:'T4 霰弹',ic:'ammo',dmg:20,interval:.85, pellets:6, pierce:0, splash:0, case:'case2', pow:'powder', powN:1, mold:'mold4', desc:'6 枚弹丸，需 C2 钢壳'},
-  {id:'t5',name:'T5 穿甲弹',ic:'ammo',dmg:55,interval:.75, pellets:1, pierce:2, splash:.6, case:'case2', pow:'smokeless', powN:1, mold:'mold5', desc:'硬化弹芯，穿透 2 层，小范围溅射'}
+  {id:'t4',name:'T4 霰弹',ic:'ammo',dmg:20,interval:.85, pellets:6, pierce:0, splash:0, case:'case2', pow:'powder', powN:1, mold:'mold4', planned:true, desc:'6 枚弹丸，需 C2 钢壳（后续版本开放）'},
+  {id:'t5',name:'T5 穿甲弹',ic:'ammo',dmg:55,interval:.75, pellets:1, pierce:2, splash:.6, case:'case2', pow:'smokeless', powN:1, mold:'mold5', planned:true, desc:'硬化弹芯，穿透 2 层，小范围溅射（后续版本开放）'}
 ];
 const AMMO_MAP = Object.fromEntries(AMMO.map(a=>[a.id,a]));
 function lootMeta(k){
@@ -510,8 +714,8 @@ const WS_STAGES = [
   {name:'P0 手动冲压台', cap:0, need:null, desc:'无能源、永不卡死，点击冲压'},
   {name:'P1 脚踏冲床', cap:0, need:{coins:150, partOld:1}, desc:'半自动机器，点击可加速'},
   {name:'P2 蒸汽冲压机', cap:4, need:{coins:800, bpSteam:1, tool:3}, desc:'煤炭驱动，能源负载上线'},
-  {name:'P3 柴油机床群', cap:8, need:{coins:3000, genDiesel:1, steel:10}, desc:'柴油驱动，可造 C2 钢壳'},
-  {name:'P4 数控电力车间', cap:16, need:{coins:12000, bpCnc:1, coreFrag:5}, desc:'电池驱动，C3 预留'}
+  {name:'P3 柴油机床群', cap:8, need:{coins:3000, genDiesel:1, steel:10}, desc:'柴油驱动，可造 C2 钢壳（规划中，后续版本开放）', planned:true},
+  {name:'P4 数控电力车间', cap:16, need:{coins:12000, bpCnc:1, coreFrag:5}, desc:'电池驱动，C3 预留（规划中，后续版本开放）', planned:true}
 ];
 const MACHINE = [
   null,
@@ -538,7 +742,7 @@ const STATIONS = [
   {id:'bullet', name:'弹头冲压机', ic:'bullet', cycle:10, base:320, out:{bullet:4}, in:{rawBullet:1}, gate:GATE_BASIC, desc:'铜皮铅芯包 → 弹头'},
   {id:'reload', name:'回收复装台', ic:'caseR', cycle:5, base:600, out:{caseR:1}, in:{oldCase:1}, unlock:s=>s.wsStage>=1, desc:'旧弹壳 → 一次性复装壳（仅 T1/T2）；P1 脚踏冲床解锁'},
   {id:'caseMachine', name:'机器冲压机', ic:'case2', cycle:5, base:900, out:{case1:6}, in:{brass:1}, unlock:s=>s.wsStage>=1, machine:true, desc:'随设备阶段升级：脚踏→蒸汽→柴油→数控；P1 解锁'},
-  {id:'caseSteel', name:'钢壳冲压线', ic:'steel', cycle:3, base:2600, out:{case2:4}, in:{steel:1}, unlock:s=>s.wsStage>=3, power:3, fuel:{diesel:1}, desc:'钢材 → C2 钢壳（T4/T5 必需）；P3 解锁'},
+  {id:'caseSteel', name:'钢壳冲压线', ic:'steel', cycle:3, base:2600, out:{case2:4}, in:{steel:1}, unlock:s=>s.wsStage>=3, power:3, fuel:{diesel:1}, planned:true, desc:'钢材 → C2 钢壳（T4/T5 必需）；P3 规划中，后续版本开放'},
   {id:'assembly', name:'弹药总装台', ic:'ammo', cycle:2.4, base:500, out:{}, in:{}, gate:GATE_BASIC, assembly:true, desc:'壳+底火+弹头+发射药 → 成品弹（基础搓弹设备解锁）'}
 ];
 
@@ -558,21 +762,21 @@ const RECIPES = [
 
 /* ---------------- 区域 / 丧尸 / 掉落 ---------------- */
 const ETYPES = {
-  walker:{name:'普通丧尸', hp:1.0, speed:3.4, armor:0, dmg:4, color:'#8fae7a'},
-  runner:{name:'疾行丧尸', hp:.72, speed:5.2, armor:0, dmg:3, color:'#e08a5b'},
-  brute:{name:'重装丧尸', hp:2.7, speed:2.2, armor:10, dmg:10, color:'#9aa7bd'}
+  walker:{name:'游荡者', hp:1.0, speed:4.0, armor:0, dmg:4, color:'#8fae7a'},
+  runner:{name:'疾行游荡者', hp:.72, speed:5.4, armor:0, dmg:3, color:'#e08a5b'},
+  brute:{name:'重装游荡者', hp:2.7, speed:2.6, armor:10, dmg:10, color:'#9aa7bd'}
 };
 const REGIONS = [
-  {id:1, name:'废弃居民区', sub:'R1 · 普通/疾行 · 新手搜刮（低难度，约 30 发可通关）', nodes:3, hpBase:3, hpGrow:1.15, armor:0, perNode:1, bossMult:2.2, bossArmor:0,
-    pool:['walker','walker','runner'], boss:'brute', bossName:'重甲丧尸王',
+  {id:1, name:'废弃居民区', sub:'R1 · 居民楼/旧街/报废车 · 新手友好，前期压力较低', nodes:4, hpBase:5, hpGrow:1.12, armor:0, perNode:12, spawnGap:.58, bossMult:2.0, bossArmor:0,
+    pool:['walker','walker','runner'], boss:'brute', bossName:'重甲游荡者王',
     coin:[14,26], first:{devBasic:1,partOld:1,mold2:1,mold3:1,ammoT1:20},
     loot:[
       {k:'scrap',w:30,min:1,max:3},{k:'oldCase',w:14,min:1,max:2},{k:'rawPowder',w:11,min:1,max:2},
       {k:'rawPrimer',w:9,min:1,max:2},{k:'rawBullet',w:9,min:1,max:2},{k:'tool',w:5,min:1,max:1},
       {k:'coal',w:8,min:1,max:2},{k:'can',w:6,min:1,max:1},{k:'coin',w:40,min:3,max:9},
-      {k:'ammoT1',w:10,min:1,max:3}
+      {k:'ammoT1',w:12,min:1,max:3}
     ]},
-  {id:2, name:'加油站街区', sub:'R2 · 疾行/重装 · 能源/矿场设备与模具', nodes:3, hpBase:46, hpGrow:1.45, armor:10,
+  {id:2, name:'加油站街区', sub:'R2 · 加油机/雨棚/便利店/油罐 · 疾行与重装更强', nodes:4, hpBase:46, hpGrow:1.32, armor:10, perNode:12, spawnGap:.55, bossMult:2.2, bossArmor:10,
     pool:['runner','walker','brute'], boss:'brute', bossName:'加油站巨兽',
     coin:[60,110], first:{devMine:1,bpSteam:1,genDiesel:1,mold4:1,mold5:1,coreFrag:3,steel:5},
     loot:[
@@ -582,6 +786,11 @@ const REGIONS = [
       {k:'coin',w:42,min:10,max:22}
     ]}
 ];
+// 多点刷新：右侧主入口 + 门口/巷子侧点；lane 0=后景（小、慢、靠上），1=前景
+const SPAWN_POINTS={
+  1:[{x:90,lane:0},{x:84,lane:1},{x:70,lane:0,door:true},{x:88,lane:1}],
+  2:[{x:90,lane:0},{x:82,lane:1},{x:68,lane:0,door:true},{x:88,lane:1}]
+};
 const CHESTS = [
   {id:'c1', name:'废料补给箱', ic:'chest', cost:50, desc:'废金属/原料/旧壳',
    roll:()=>{const r={}; addR(r,'scrap',randInt(3,7)); addR(r,'rawPowder',randInt(1,3)); if(Math.random()<.5)addR(r,'oldCase',1); if(Math.random()<.4)addR(r,'coal',randInt(1,3)); return r;}},
@@ -592,19 +801,151 @@ const CHESTS = [
 ];
 
 /* ---------------- 交易行（前期循环：卖废金属 → 买弹/原料 → 搜刮） ---------------- */
-const SCRAP_PRICE = 5;
-const SHOP_ITEMS = [
-  {id:'ammoT1x1', type:'ammo', k:'t1', n:1, price:6, name:'T1 小子弹 ×1', ic:'ammo'},
-  {id:'ammoT1x10', type:'ammo', k:'t1', n:10, price:52, name:'T1 小子弹 ×10', ic:'ammo'},
-  {id:'brass2', k:'brass', n:2, price:14, name:'黄铜锭 ×2', ic:'brass'},
-  {id:'rawPowder2', k:'rawPowder', n:2, price:10, name:'火药原料包 ×2', ic:'rawPowder'},
-  {id:'rawPrimer2', k:'rawPrimer', n:2, price:10, name:'发火剂包 ×2', ic:'rawPrimer'},
-  {id:'rawBullet2', k:'rawBullet', n:2, price:10, name:'铜皮铅芯包 ×2', ic:'rawBullet'},
-  {id:'coal3', k:'coal', n:3, price:9, name:'煤炭 ×3', ic:'coal'}
+// 旧出售入口使用下方 SELL_ITEMS 中的统一定价。
+/* ---------------- V4.4 交易行：五分区 + 每日种子库存 + 军需订单 ----------------
+ * 红线：只卖消耗品/常见材料/有限稀有补充；基础搓弹设备、采矿设备、Boss 模具、
+ * 关键图纸等门禁掉落一律不在目录中，仍只能靠搜刮/Boss。 */
+const SHOP_TABS = [
+  {id:'emergency', name:'应急补给', ic:'ammo', desc:'比自产贵，主打省事'},
+  {id:'bulk', name:'批量原料', ic:'rawPowder', desc:'批量包约 9 折'},
+  {id:'rare', name:'军需稀缺', ic:'gift', desc:'R1/R2 后解锁 · 每日限量'},
+  {id:'sell', name:'出售', ic:'coin', desc:'按获取难度与单件产出回收多余物资'},
+  {id:'orders', name:'军需订单', ic:'flag', desc:'每日 3 单 · 持续需求'}
 ];
+// type:'ammo' 入 S.ammo，否则入 S.mats；unlock 为所需首领里程碑阶段（0 初始 / 1 R1 / 2 R2）
+const SHOP_CATALOG = [
+  // ① 应急补给：单盒/小包装溢价，省事
+  {id:'em_t1_1', tab:'emergency', type:'ammo', k:'t1', n:1, price:8, name:'T1 小子弹 ×1', ic:'ammo'},
+  {id:'em_t1_10', tab:'emergency', type:'ammo', k:'t1', n:10, price:58, name:'T1 小子弹 ×10', ic:'ammo'},
+  {id:'em_powder2', tab:'emergency', k:'rawPowder', n:2, price:10, name:'火药原料包 ×2', ic:'rawPowder'},
+  {id:'em_primer2', tab:'emergency', k:'rawPrimer', n:2, price:10, name:'发火剂包 ×2', ic:'rawPrimer'},
+  {id:'em_bullet2', tab:'emergency', k:'rawBullet', n:2, price:10, name:'铜皮铅芯包 ×2', ic:'rawBullet'},
+  {id:'em_brass2', tab:'emergency', k:'brass', n:2, price:14, name:'黄铜锭 ×2', ic:'brass'},
+  {id:'em_coal3', tab:'emergency', k:'coal', n:3, price:9, name:'煤炭 ×3', ic:'coal'},
+  // ② 批量原料：相对单件锚定价约 9 折
+  {id:'bk_powder10', tab:'bulk', k:'rawPowder', n:10, price:45, name:'火药原料包 ×10', ic:'rawPowder'},
+  {id:'bk_primer10', tab:'bulk', k:'rawPrimer', n:10, price:45, name:'发火剂包 ×10', ic:'rawPrimer'},
+  {id:'bk_bullet10', tab:'bulk', k:'rawBullet', n:10, price:45, name:'铜皮铅芯包 ×10', ic:'rawBullet'},
+  {id:'bk_brass10', tab:'bulk', k:'brass', n:10, price:60, name:'黄铜锭 ×10', ic:'brass'},
+  {id:'bk_coal10', tab:'bulk', k:'coal', n:10, price:27, name:'煤炭 ×10', ic:'coal'},
+  {id:'bk_tool2', tab:'bulk', k:'tool', n:2, price:36, name:'工具 ×2', ic:'tool'},
+  // ③ 军需稀缺：日期种子折扣 + 限量库存，按 R1/R2 进度解锁
+  {id:'rare_steel5', tab:'rare', k:'steel', n:5, price:90, unlock:1, stock:[2,4], disc:[.85,1], name:'钢材 ×5', ic:'steel'},
+  {id:'rare_tool3', tab:'rare', k:'tool', n:3, price:60, unlock:1, stock:[2,3], disc:[.85,1], name:'工具 ×3', ic:'tool'},
+  {id:'rare_coal10', tab:'rare', k:'coal', n:10, price:30, unlock:1, stock:[3,5], disc:[.85,1], name:'煤炭 ×10', ic:'coal'},
+  {id:'rare_t1_50', tab:'rare', type:'ammo', k:'t1', n:50, price:260, unlock:1, stock:[1,2], disc:[.9,1], name:'T1 小子弹 ×50', ic:'ammo'},
+  {id:'rare_diesel5', tab:'rare', k:'diesel', n:5, price:120, unlock:2, stock:[1,3], disc:[.85,1], name:'柴油 ×5', ic:'diesel'},
+  {id:'rare_steel10', tab:'rare', k:'steel', n:10, price:160, unlock:2, stock:[1,2], disc:[.85,1], name:'钢材 ×10', ic:'steel'},
+  {id:'rare_t2_20', tab:'rare', type:'ammo', k:'t2', n:20, price:150, unlock:2, stock:[1,2], disc:[.9,1], name:'T2 手枪弹 ×20', ic:'ammo'},
+  {id:'rare_coreFrag2', tab:'rare', k:'coreFrag', n:2, price:220, unlock:2, stock:[1,1], disc:[.9,1], name:'能源核心碎片 ×2', ic:'coreFrag'},
+  {id:'rare_battery2', tab:'rare', k:'battery', n:2, price:80, unlock:2, stock:[1,2], disc:[.85,1], name:'电池 ×2', ic:'battery'}
+];
+// 回收价按单件获取成本、产出频率、加工耗时与商店买价综合设定。
+// 档位表示回收价格区间，区域门槛和批量产出均纳入判断。
+const SELL_TIERS = {
+  common:  {n:'基础', cls:'t-common'},
+  uncommon:{n:'进阶', cls:'t-uncommon'},
+  rare:    {n:'稀缺', cls:'t-rare'},
+  epic:    {n:'珍贵', cls:'t-epic'}
+};
+const SELL_TIER_ORDER = ['common','uncommon','rare','epic'];
+const SELL_ITEMS = {
+  scrap:     {price:1, tier:'common', source:'免费拆解 · R1 常见', reason:'持续免费产出，基础回收价'},
+  coal:      {price:1, tier:'common', source:'R1/R2 常见 · 商店补给', reason:'常见资源，低于最低商店买价'},
+  oldCase:   {price:1, tier:'common', source:'R1/R2 常见', reason:'常见掉落，基础回收价'},
+  rawPowder: {price:1, tier:'common', source:'R1/R2 掉落 · 商店补给', reason:'基础原料，批量回收'},
+  rawPrimer: {price:1, tier:'common', source:'R1 掉落 · 商店补给', reason:'基础原料，批量回收'},
+  rawBullet: {price:1, tier:'common', source:'R1 掉落 · 商店补给', reason:'基础原料，批量回收'},
+  can:       {price:2, tier:'common', source:'R1/R2 掉落', reason:'掉落频率较低的杂物'},
+  case1:     {price:1, tier:'common', source:'作坊批量产出', reason:'单批产量较高，按单件折算'},
+  caseR:     {price:2, tier:'common', source:'作坊回收产出', reason:'需要额外工时，基础价上浮'},
+  powder:    {price:1, tier:'common', source:'作坊批量产出', reason:'基础加工品，按批量产出折算'},
+  primer:    {price:1, tier:'common', source:'作坊批量产出', reason:'基础加工品，按批量产出折算'},
+  bullet:    {price:1, tier:'common', source:'作坊批量产出', reason:'基础加工品，按批量产出折算'},
+  t1:        {price:2, tier:'common', source:'常见掉落 · 作坊产出', reason:'基础成品，低于商店最低买价'},
+  oreCu:     {price:1, tier:'common', source:'R2 解锁后免费产出', reason:'阶段较晚，单件可持续免费获得'},
+  oreZn:     {price:1, tier:'common', source:'R2 解锁后免费产出', reason:'阶段较晚，单件可持续免费获得'},
+  cu:        {price:4, tier:'uncommon', source:'作坊冶炼产出', reason:'考虑投入与工时，回收价高于原料合计'},
+  zn:        {price:4, tier:'uncommon', source:'作坊冶炼产出', reason:'考虑投入与工时，回收价高于原料合计'},
+  brass:     {price:5, tier:'uncommon', source:'作坊加工 · 商店补给', reason:'加工产物，低于商店买价'},
+  t2:        {price:4, tier:'uncommon', source:'阶段解锁后产出 · 限量补给', reason:'阶段产物，低于折扣买价'},
+  nitro:     {price:5, tier:'uncommon', source:'计时研发产出', reason:'计入额外投入与等待时间'},
+  case2:     {price:3, tier:'uncommon', source:'后续阶段批量产出', reason:'按单件产量折算，保留后续阶段定价'},
+  smokeless: {price:8, tier:'rare', source:'计时研发产出', reason:'多阶段产物，回收计入前置投入'},
+  t3:        {price:6, tier:'rare', source:'阶段解锁后产出', reason:'阶段产物，按投入与获取门槛定价'},
+  tool:      {price:6, tier:'rare', source:'区域掉落 · 宝箱 · 限量补给', reason:'掉落较少且有成长用途，低于商店买价'},
+  steel:     {price:8, tier:'rare', source:'R2 掉落 · 宝箱 · 限量补给', reason:'后期资源，低于折扣买价'},
+  diesel:    {price:9, tier:'rare', source:'R2 掉落 · 宝箱 · 限量补给', reason:'后期资源，获取途径有限'},
+  battery:   {price:12,tier:'rare', source:'宝箱 · 限量补给', reason:'获取途径有限，低于商店买价'},
+  coreFrag:  {price:15,tier:'epic', source:'R2 首领里程碑 · 稀少掉落 · 宝箱', reason:'低概率与阶段奖励，低于商店买价'},
+  apCore:    {price:32,tier:'epic', source:'计时研发产出', reason:'计入多项投入与等待时间'}
+};
+const SCRAP_PRICE = SELL_ITEMS.scrap.price;
+// 关键进度物品：设备/阶段升级/模具/图纸/里程碑零件，禁止进入出售列表（避免误卖卡进度）
+const SELL_FORBIDDEN = ['devBasic','devMine','partOld','mold2','mold3','mold4','mold5','bpSteam','bpCnc','genDiesel'];
+// 兼容旧代码/旧测试：SELL_PRICES 由元数据派生，价格与新表一致
+const SELL_PRICES = Object.fromEntries(Object.entries(SELL_ITEMS).map(([k,v])=>[k,v.price]));
+// ⑤ 军需订单池：stage 0 初始 / 1 R1 后 / 2 R2 后
+const ORDER_POOL = [
+  {stage:0, need:{scrap:20}, reward:{coins:60, tool:1}},
+  {stage:0, need:{rawPowder:5}, reward:{coins:45}},
+  {stage:0, need:{t1:15}, reward:{coins:70}},
+  {stage:0, need:{rawPrimer:5}, reward:{coins:45}},
+  {stage:0, need:{coal:5}, reward:{coins:35}},
+  {stage:1, need:{t1:30}, reward:{coins:140, tool:2}},
+  {stage:1, need:{brass:8}, reward:{coins:90, tool:1}},
+  {stage:1, need:{tool:3}, reward:{coins:110, coal:5}},
+  {stage:1, need:{rawBullet:10}, reward:{coins:80}},
+  {stage:2, need:{steel:5}, reward:{coins:180, tool:2}},
+  {stage:2, need:{diesel:3}, reward:{coins:160, coal:8}},
+  {stage:2, need:{t2:20}, reward:{coins:220, tool:3}},
+  {stage:2, need:{coreFrag:1}, reward:{coins:260, steel:3}}
+];
+function shopRng(seedStr){
+  let h=2166136261;
+  for(let i=0;i<seedStr.length;i++){ h^=seedStr.charCodeAt(i); h=Math.imul(h,16777619); }
+  return function(){
+    h+=0x6D2B79F5; let t=h;
+    t=Math.imul(t^(t>>>15),t|1); t^=t+Math.imul(t^(t>>>7),t|61);
+    return ((t^(t>>>14))>>>0)/4294967296;
+  };
+}
+function shopStage(){
+  if(S.regions&&S.regions[2]&&S.regions[2].cleared) return 2;
+  if(S.regions&&S.regions[1]&&S.regions[1].cleared) return 1;
+  return 0;
+}
+function haveKey(k){ return (AMMO_MAP[k]? (S.ammo[k]||0) : (S.mats[k]||0)); }
+function payNeed(need){ for(const k in need){ if(AMMO_MAP[k]) S.ammo[k]-=need[k]; else S.mats[k]-=need[k]; } }
+function needCanPay(need){ return Object.entries(need||{}).every(([k,v])=>haveKey(k)>=v); }
+function shopPrice(it){ const st=S.shop.stock&&S.shop.stock[it.id]; return st?st.price:it.price; }
+function ensureShop(){
+  const t=todayStr(), stage=shopStage();
+  if(!S.shop || typeof S.shop!=='object') S.shop={date:'',stock:{},orders:[],stage:0};
+  if(!S.shop.stock) S.shop.stock={};
+  if(!Array.isArray(S.shop.orders)) S.shop.orders=[];
+  if(S.shop.date!==t){ S.shop.date=t; S.shop.stock={}; S.shop.orders=[]; S.shop.stage=stage; }
+  // 新解锁的稀缺品当日补库存（已生成的不覆盖，保持限量稳定）
+  for(const it of SHOP_CATALOG.filter(x=>x.tab==='rare')){
+    if(it.unlock>stage || S.shop.stock[it.id]) continue;
+    const rr=shopRng(t+':'+it.id);
+    const left=it.stock[0]+Math.floor(rr()*(it.stock[1]-it.stock[0]+1));
+    const price=Math.max(1,Math.round(it.price*(it.disc[0]+rr()*(it.disc[1]-it.disc[0]))));
+    S.shop.stock[it.id]={left,price};
+  }
+  // 订单：跨天或区域阶段推进时重新生成 3 单（同天同阶段稳定）
+  if(!S.shop.orders.length || S.shop.stage!==stage){
+    S.shop.stage=stage;
+    const pool=ORDER_POOL.filter(o=>o.stage<=stage);
+    const r2=shopRng(t+':orders:'+stage);
+    const copy=pool.slice(), picked=[];
+    while(picked.length<3 && copy.length){ picked.push(copy.splice(Math.floor(r2()*copy.length),1)[0]); }
+    S.shop.orders=picked.map((o,i)=>({oid:t+'-'+stage+'-'+i, need:Object.assign({},o.need), reward:Object.assign({},o.reward), claimed:false}));
+  }
+}
 
 /* ---------------- V4.2 废土蓝图（永久属性抽卡） ----------------
- * 定位：钻石仅来自首通/礼包，前期无钻时主循环仍必须走 拆解→买弹→搜刮→掉设备，
+ * 定位：钻石来自首领里程碑/礼包，前期无钻时主循环仍必须走 拆解→买弹→搜刮→掉设备，
  * 蓝图不产出基础搓弹设备/模具，不能绕过主门禁。 */
 const BP_RARITY = {
   R:{n:'稀有', c:'#60a5fa', w:62, shard:5},
@@ -612,22 +953,23 @@ const BP_RARITY = {
   SSR:{n:'传说', c:'#fbbf24', w:10, shard:60}
 };
 const BLUEPRINTS = [
-  {id:'bp_dmg',    name:'高装药弹头', rar:'R',  ic:'bullet',  stat:'dmgMult',   val:.05, desc:'所有弹药伤害 +5%/张（可叠加）'},
-  {id:'bp_rate',   name:'快机组件',    rar:'R',  ic:'bolt',    stat:'rateMult',  val:.04, desc:'射速 +4%/张'},
-  {id:'bp_gather', name:'拆解优化工装', rar:'R', ic:'scrap',   stat:'gatherMult',val:.08, desc:'拆解台生产速度 +8%/张'},
-  {id:'bp_coin',   name:'废土商路图',  rar:'R',  ic:'coin',    stat:'coinMult',  val:.06, desc:'搜刮瓶盖收益 +6%/张'},
-  {id:'bp_crit',   name:'精密击针',    rar:'SR', ic:'target',  stat:'crit',      val:.03, desc:'暴击率 +3%/张'},
-  {id:'bp_critdmg',name:'中空弹芯',    rar:'SR', ic:'apCore',  stat:'critMult',  val:.15, desc:'暴击伤害 +15%/张'},
-  {id:'bp_pierce', name:'硬化穿甲芯',  rar:'SR', ic:'apCore',  stat:'pierce',    val:1,   desc:'穿透 +1 层（每层无视 20 护甲）'},
-  {id:'bp_ad',     name:'广告分成协议', rar:'SR', ic:'gift',    stat:'adMult',    val:.10, desc:'激励视频额外奖励 +10%（取整）'},
-  {id:'bp_pellet', name:'多弹头霰射',  rar:'SSR',ic:'ammo',    stat:'pellet',    val:1,   desc:'每次射击额外 +1 弹丸（霰弹同步）'},
-  {id:'bp_gem',    name:'钻石探测仪',  rar:'SSR',ic:'gem',     stat:'gemFind',   val:1,   desc:'每次通关额外 +1 钻石/张'}
+  {id:'bp_dmg',    name:'高装药弹头', rar:'R',  ic:'bullet',  stat:'dmgMult',   val:.05, desc:'所有弹药伤害 +5%（拥有即生效，不叠加）'},
+  {id:'bp_rate',   name:'快机组件',    rar:'R',  ic:'bolt',    stat:'rateMult',  val:.04, desc:'射速 +4%（拥有即生效，不叠加）'},
+  {id:'bp_gather', name:'拆解优化工装', rar:'R', ic:'scrap',   stat:'gatherMult',val:.08, desc:'拆解台生产速度 +8%（拥有即生效，不叠加）'},
+  {id:'bp_coin',   name:'废土商路图',  rar:'R',  ic:'coin',    stat:'coinMult',  val:.06, desc:'搜刮金币收益 +6%（拥有即生效，不叠加）'},
+  {id:'bp_crit',   name:'精密击针',    rar:'SR', ic:'target',  stat:'crit',      val:.03, desc:'暴击率 +3%（拥有即生效，不叠加）'},
+  {id:'bp_critdmg',name:'中空弹芯',    rar:'SR', ic:'apCore',  stat:'critMult',  val:.15, desc:'暴击伤害 +15%（拥有即生效，不叠加）'},
+  {id:'bp_pierce', name:'硬化穿甲芯',  rar:'SR', ic:'apCore',  stat:'pierce',    val:1,   desc:'穿透 +1 层（每层无视 20 护甲，拥有即生效）'},
+  {id:'bp_ad',     name:'广告分成协议', rar:'SR', ic:'gift',    stat:'adMult',    val:.10, desc:'激励视频额外奖励 +10%（取整，拥有即生效）'},
+  {id:'bp_pellet', name:'多弹头霰射',  rar:'SSR',ic:'ammo',    stat:'pellet',    val:1,   desc:'每次射击额外 +1 弹丸（霰弹同步，拥有即生效）'},
+  {id:'bp_gem',    name:'钻石探测仪',  rar:'SSR',ic:'gem',     stat:'gemFind',   val:1,   desc:'首次击倒区域首领额外 +1 钻石（拥有即生效，不叠加）'}
 ];
 const BP_MAP = Object.fromEntries(BLUEPRINTS.map(b=>[b.id,b]));
 const GACHA = {single:10, ten:90, shardCost:30, pitySR:10, pitySSR:30};
 function bpBonus(){
+  // 每张蓝图只解锁一次，属性不按张数叠加；重复蓝图在抽取时直接转碎片
   const b={dmgMult:0,rateMult:0,crit:0,critMult:0,pierce:0,pellet:0,gatherMult:0,adMult:0,coinMult:0,gemFind:0};
-  for(const id in (S.bp||{})){ const def=BP_MAP[id]; if(def) b[def.stat]+=def.val*(S.bp[id]||0); }
+  for(const id in (S.bp||{})){ if(S.bp[id]){ const def=BP_MAP[id]; if(def) b[def.stat]+=def.val; } }
   return b;
 }
 function rollBlueprint(forceRar){
@@ -664,6 +1006,7 @@ function pullGacha(times, useShard){
     }
     results.push(rollBlueprint());
   }
+  S.stats.gachaPulls=(S.stats.gachaPulls||0)+results.length;
   save(); renderAll();
   return results;
 }
@@ -717,34 +1060,126 @@ const IAPService = {
 
 /* ---------------- V4.2 激励视频统一服务（当前 3s 模拟，预留抖音 SDK） ---------------- */
 const AdService = {
+  // 抖音正式广告位 ID（发布前在抖音小游戏后台创建激励视频广告位后替换）；当前为演示环境，不会拉取真实广告。
+  rewardedAdUnitId:'YOUR_REWARDED_AD_UNIT_ID',
   isTT(){ return typeof tt!=='undefined' && typeof tt.createRewardedVideoAd==='function'; },
   // 发布抖音小游戏时把 useRealSDK 置 true 并在 showTT 内实现真实广告；
   // H5/本地文件始终走 showSim 模拟，避免误判为已接入真实广告。
   useRealSDK:false,
+  _simTimer:null,
   showRewarded(onReward, opts){
     opts=opts||{};
+    // 统一统计“完整观看激励视频”次数（失败/跳过不计）
+    const wrapped=()=>{ S.stats.adsWatched=(S.stats.adsWatched||0)+1; onReward&&onReward(); };
     if(this.useRealSDK && this.isTT()){
       // 适配位（示例，需在抖音开发者工具中验证）：
-      // const ad=tt.createRewardedVideoAd({adUnitId:'YOUR_AD_UNIT_ID'});
-      // ad.onClose(res=>{ if(res&&res.isEnded) onReward&&onReward(); });
-      // ad.onError(()=>toast('广告加载失败，请稍后再试','bad'));
-      // ad.load().then(()=>ad.show()).catch(()=>toast('广告加载失败','bad'));
+      // const ad=tt.createRewardedVideoAd({adUnitId:this.rewardedAdUnitId});
+      // ad.onClose(res=>{ if(res&&res.isEnded) wrapped(); else opts.onFail&&opts.onFail(); });
+      // ad.onError(()=>{ toast('广告加载失败，请稍后再试','bad'); opts.onFail&&opts.onFail(); });
+      // ad.load().then(()=>ad.show()).catch(()=>{ toast('广告加载失败','bad'); opts.onFail&&opts.onFail(); });
       toast('真实广告位未配置，已降级模拟广告','bad');
-      return this.showSim(onReward,opts);
+      return this.showSim(wrapped,opts);
     }
-    return this.showSim(onReward,opts);
+    return this.showSim(wrapped,opts);
   },
   showSim(onReward,opts){
-    let n=3;
+    opts=opts||{};
+    let n=3, finished=false;
     modal('<div class="ad-box"><div class="ad-icon">📺</div><h3>'+(opts.title||'激励视频（模拟）')+'</h3>'+
-      '<p class="muted small">正式版在此接入 tt.createRewardedVideoAd / 微信广告；观看完成后发放奖励。</p>'+
-      '<div class="ad-count" id="adCount">'+n+'s</div></div>',[]);
-    const t=setInterval(()=>{
+      '<p class="muted small">测试模拟广告，不会产生真实扣费或拉取真实广告；正式版在此接入 tt.createRewardedVideoAd。完整观看后发放奖励，中途跳过不发奖。</p>'+
+      '<div class="ad-count" id="adCount">'+n+'s</div></div>',
+      [{label:'跳过（不发奖）',act:'ad-cancel',cls:'ghost'}]);
+    clearInterval(this._simTimer);
+    this._simTimer=setInterval(()=>{
       n--; const el=$('#adCount'); if(el) el.textContent=n+'s';
-      if(n<=0){ clearInterval(t); closeModal(); onReward&&onReward(); }
+      if(n<=0 && !finished){
+        finished=true; clearInterval(this._simTimer); this._simTimer=null;
+        closeModal(); onReward&&onReward();
+      }
     },1000);
+  },
+  cancelSim(){
+    clearInterval(this._simTimer); this._simTimer=null;
+    closeModal();
+    if(typeof AdService._cancelCb==='function'){ const cb=AdService._cancelCb; AdService._cancelCb=null; cb(); }
   }
 };
+
+/* ---------------- V4.3 每日免费钻石：广告 / 游玩时长 / 成就 ---------------- */
+const DAILY_AD={max:5,gems:20};           // 每日 5 次 ×20 = 100 钻
+const PLAY_TIERS=[
+  {id:'t5',  sec:300,  gems:10, name:'游玩 5 分钟'},
+  {id:'t15', sec:900,  gems:20, name:'游玩 15 分钟'},
+  {id:'t30', sec:1800, gems:30, name:'游玩 30 分钟'}
+];
+function todayStr(d){
+  if(!d && window.__v43Date) d=new Date(window.__v43Date); // 仅测试钩子使用，正式环境无此变量
+  d=d||new Date();
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+function ensureDaily(){
+  const t=todayStr();
+  if(!S.daily || S.daily.date!==t){
+    S.daily={date:t,adClaimed:0,adGems:0,playSec:0,playClaimed:{t5:false,t15:false,t30:false}};
+  }
+  if(!S.daily.playClaimed) S.daily.playClaimed={t5:false,t15:false,t30:false};
+  return S.daily;
+}
+function claimDailyAdGem(){
+  ensureDaily();
+  if(S.daily.adClaimed>=DAILY_AD.max){ toast('今日广告钻石已领完（'+DAILY_AD.max+'/'+DAILY_AD.max+'），明天再来','bad'); renderBase(); return; }
+  AdService._cancelCb=()=>toast('广告未看完，未发放钻石（不扣次数）','bad');
+  AdService.showRewarded(()=>{
+    ensureDaily();
+    if(S.daily.adClaimed>=DAILY_AD.max) return;
+    S.daily.adClaimed++; S.daily.adGems+=DAILY_AD.gems;
+    S.gems+=DAILY_AD.gems;
+    save(); renderAll();
+    toast('广告奖励到账：钻石 +'+DAILY_AD.gems+'（今日 '+S.daily.adClaimed+'/'+DAILY_AD.max+'）','good');
+  },{title:'每日钻石广告（模拟）'});
+}
+function claimPlayTier(id){
+  ensureDaily();
+  const t=PLAY_TIERS.find(x=>x.id===id); if(!t) return;
+  if(S.daily.playClaimed[id]) return;
+  if((S.daily.playSec||0)<t.sec){ toast('今日游玩时长还没到 '+t.name,'bad'); return; }
+  S.daily.playClaimed[id]=true; S.gems+=t.gems;
+  save(); renderAll(); toast('时长奖励：钻石 +'+t.gems,'good');
+}
+const ACHIEVEMENTS=[
+  {id:'ach_recycle1', name:'初次拆解',   desc:'累计完成 1 次拆解',        gem:5,   target:1,  cur:()=>S.stats.recycle||0},
+  {id:'ach_recycle50',name:'拆解能手',   desc:'累计拆解 50 次',           gem:20,  target:50, cur:()=>S.stats.recycle||0},
+  {id:'ach_sell1',    name:'第一桶金',   desc:'首次出售废金属',           gem:5,   target:1,  cur:()=>S.stats.soldScrap||0},
+  {id:'ach_sell100',  name:'废品大亨',    desc:'累计出售 100 个废金属',    gem:30,  target:100,cur:()=>S.stats.soldScrap||0},
+  {id:'ach_run1',     name:'初次出城',   desc:'完成 1 次搜刮结算',        gem:5,   target:1,  cur:()=>S.stats.runs||0},
+  {id:'ach_run10',    name:'废土常客',   desc:'累计出击 10 次',           gem:30,  target:10, cur:()=>S.stats.runs||0},
+  {id:'ach_kill1',    name:'第一次击倒', desc:'累计击倒 1 个游荡者',      gem:5,   target:1,  cur:()=>S.stats.kills||0},
+  {id:'ach_kill50',   name:'清场专家',    desc:'累计击倒 50 个游荡者',     gem:30,  target:50, cur:()=>S.stats.kills||0},
+  {id:'ach_r1',       name:'居民区首领记录', desc:'首次击倒 R1 废弃居民区首领',       gem:50,  target:1,  cur:()=>S.regions[1]&&S.regions[1].cleared?1:0},
+  {id:'ach_r2',       name:'加油站首领记录',  desc:'首次击倒 R2 加油站街区首领',       gem:100, target:1,  cur:()=>S.regions[2]&&S.regions[2].cleared?1:0},
+  {id:'ach_craft1',   name:'第一发子弹', desc:'累计总装 1 发 T1 小子弹', gem:10,  target:1,  cur:()=>S.stats.craftT1||0},
+  {id:'ach_craft50',  name:'弹药工坊',    desc:'累计制造 50 发 T1 小子弹', gem:30,  target:50, cur:()=>S.stats.craftT1||0},
+  {id:'ach_gacha1',   name:'初次蓝图补给',desc:'累计抽卡 1 次',           gem:10,  target:1,  cur:()=>S.stats.gachaPulls||0},
+  {id:'ach_gacha50',  name:'蓝图收藏家', desc:'累计抽卡 50 次',           gem:50,  target:50, cur:()=>S.stats.gachaPulls||0},
+  {id:'ach_bp5',      name:'蓝图学徒',    desc:'拥有 5 张不同蓝图',        gem:20,  target:5,  cur:()=>Object.keys(S.bp||{}).length},
+  {id:'ach_bp10',     name:'蓝图大师',    desc:'集齐全部 10 张蓝图',       gem:100, target:10, cur:()=>Object.keys(S.bp||{}).length},
+  {id:'ach_ad5',      name:'广告支持',    desc:'累计完整观看 5 次激励视频',gem:10,  target:5,  cur:()=>S.stats.adsWatched||0},
+  {id:'ach_play30',   name:'废土时光',    desc:'累计游玩 30 分钟',         gem:20,  target:30, cur:()=>Math.floor((S.stats.playSecTotal||0)/60)}
+];
+function achState(a){
+  const cur=Math.max(0,Math.min(a.target,a.cur()||0));
+  const claimed=!!(S.ach&&S.ach.claimed&&S.ach.claimed[a.id]);
+  return {cur,claimed,done:cur>=a.target};
+}
+function claimAchievement(id){
+  const a=ACHIEVEMENTS.find(x=>x.id===id); if(!a) return;
+  const st=achState(a);
+  if(st.claimed||!st.done) return;
+  S.ach.claimed[id]=true; S.gems+=a.gem;
+  save(); renderAll(); openAchievements();
+  toast('成就达成：'+a.name+'，钻石 +'+a.gem,'good');
+}
+function fmtClock(sec){ sec=Math.max(0,Math.floor(sec)); const m=Math.floor(sec/60),s=sec%60; return m+':'+String(s).padStart(2,'0'); }
 
 /* ---------------- 状态与存档 ---------------- */
 function defaultState(){
@@ -757,20 +1192,26 @@ function defaultState(){
       devBasic:0, devMine:0,
       mold2:0,mold3:0,mold4:0,mold5:0, bpSteam:0,bpCnc:0,genDiesel:0, coreFrag:0,core:0,
       coal:0,diesel:0,battery:0, can:0},
-    ammo:{t1:0,t2:0,t3:0,t4:0,t5:0},
+    ammo:{t1:30,t2:0,t3:0,t4:0,t5:0}, // 新档送 30 发 T1，保证第一次搜刮能打完波次
     st:{},                 // 工位 {lv,p,status}
     trial:{},              // 广告临时解锁 {stationId: expireTs}
     up:{barrel:0,action:0,projectile:0,propellant:0,optic:0},
-    jobs:{},               // 研究计时
+    jobs:{},               // 旧版化工研发（V4.4 迁移到统一 research 队列，保留字段兼容）
+    research:null,         // V4.4 统一研发队列：{kind:'up'|'chem',id,lv,end,total,cost}
+    shop:{date:'',stock:{},orders:[]}, // V4.4 交易行：每日限量库存 + 3 订单
     asmTier:'t1', expAmmo:'t1', arsenalTier:'t1',
     regions:{1:{cleared:false},2:{cleared:false}},
-    stats:{kills:0,runs:0,loot:0},
+    stats:{kills:0,runs:0,loot:0,recycle:0,soldScrap:0,coinsEarned:0,craftT1:0,gachaPulls:0,adsWatched:0,playSecTotal:0},
     settings:{vibrate:true},
     tutDone:false,         // 新手教程是否完成/跳过
+    tutPrompted:false,     // 老存档“是否看教程”的一次性提示
     bp:{},                 // 已获得蓝图 {bpId: 张数}
     shards:0,              // 重复蓝图转换的碎片
     gacha:{pitySR:0,pitySSR:0,total:0}, // 抽卡保底计数
     iap:{bought:{},firstPack:false},    // 充值/礼包记录（模拟支付）
+    daily:{date:'',adClaimed:0,adGems:0,playSec:0,playClaimed:{t5:false,t15:false,t30:false}}, // 每日免费钻石
+    ach:{claimed:{}},      // 成就领取记录
+    lastReport:null,       // 最近一次战斗战报（刷新后可补展示）
     savedAt:0
   };
 }
@@ -781,7 +1222,7 @@ function loadState(){
     if(!raw) return defaultState();
     const p = JSON.parse(raw);
     const d = defaultState();
-    const merged = Object.assign(d, p);
+    const merged = Object.assign({}, d, p);
     merged.mats = Object.assign({}, d.mats, p.mats||{});
     merged.ammo = Object.assign({}, d.ammo, p.ammo||{});
     merged.up = Object.assign({}, d.up, p.up||{});
@@ -789,15 +1230,62 @@ function loadState(){
     merged.stats = Object.assign({}, d.stats, p.stats||{});
     merged.settings = Object.assign({}, d.settings, p.settings||{});
     merged.bp = Object.assign({}, d.bp, p.bp||{});
+    // V4.3 蓝图规则统一：已拥有即 1 张，旧档可能存了数量，统一归一化（重复抽取早已转碎片）
+    Object.keys(merged.bp).forEach(k=>{ if(merged.bp[k]) merged.bp[k]=1; });
     merged.gacha = Object.assign({}, d.gacha, p.gacha||{});
     merged.iap = Object.assign({}, d.iap, p.iap||{});
+    merged.daily = Object.assign({}, d.daily, p.daily||{});
+    merged.daily.playClaimed = Object.assign({}, d.daily.playClaimed, (p.daily&&p.daily.playClaimed)||{});
+    merged.ach = Object.assign({}, d.ach, p.ach||{});
+    merged.ach.claimed = Object.assign({}, d.ach.claimed, (p.ach&&p.ach.claimed)||{});
+    merged.research = (p.research && typeof p.research==='object') ? p.research : null;
+    merged.shop = Object.assign({date:'',stock:{},orders:[]}, p.shop||{});
+    merged.shop.stock = Object.assign({}, (p.shop&&p.shop.stock)||{});
+    merged.shop.orders = Array.isArray((p.shop&&p.shop.orders)) ? p.shop.orders : [];
+    // V4.4 旧档迁移：旧版 S.jobs 可同时有多个化工任务。最早到期的并入统一队列，
+    // 其余任务材料已扣除，直接结算产出，保证不丢材料/产出。
+    if(!p.research && p.jobs && Object.keys(p.jobs).length){
+      const entries=Object.entries(p.jobs).sort((a,b)=>a[1].end-b[1].end);
+      const [firstId,firstJob]=entries[0];
+      const fr=RECIPES.find(x=>x.id===firstId);
+      merged.research={kind:'chem',id:firstId,end:firstJob.end,total:firstJob.total||(fr?fr.time*1000:15000),cost:fr?Object.assign({},fr.in):null};
+      // 注意：loadState 期间全局 S 尚未赋值，不能调用 gain()，直接并入 merged
+      for(const [id] of entries.slice(1)){
+        const r=RECIPES.find(x=>x.id===id); if(!r) continue;
+        for(const [k,v] of Object.entries(r.out||{})){
+          if(k==='coins'||k==='coin') merged.coins=(merged.coins||0)+v;
+          else merged.mats[k]=(merged.mats[k]||0)+v;
+        }
+      }
+      merged.jobs={};
+    }
+    // 异常关闭后恢复最近一次外勤快照。里程碑已在击倒时入库。
+    if(p.fieldCheckpoint){
+      const c=p.fieldCheckpoint;
+      for(const [k,v] of Object.entries(c.loot||{})) merged.mats[k]=(merged.mats[k]||0)+v;
+      for(const [k,v] of Object.entries(c.ammoLoot||{})) merged.ammo[k]=(merged.ammo[k]||0)+v;
+      merged.coins+=(c.coins||0);
+      merged.stats.runs=(merged.stats.runs||0)+1;
+      const count=[...Object.values(c.loot||{}),...Object.values(c.ammoLoot||{})].reduce((a,b)=>a+b,0);
+      merged.stats.loot=(merged.stats.loot||0)+count;
+      merged.lastReport=makeFieldReport(c.regionName,'异常退出后已恢复',c.coins||0,c.loot||{},c.ammoLoot||{},c.first,c.kills,c.time,c.used,c.rounds);
+      delete merged.fieldCheckpoint;
+    }
     return merged;
   }catch(e){ console.warn('存档损坏，使用新档', e); return defaultState(); }
 }
 let saveTimer=null;
 function save(manual){
   S.savedAt = Date.now();
-  try{ localStorage.setItem(SAVE_KEY, JSON.stringify(S)); if(manual) toast('已保存到本地','good'); }
+  try{
+    const snapshot={...S};
+    if(B.active && B.region){
+      snapshot.fieldCheckpoint={regionName:B.region.name,loot:B.loot,ammoLoot:B.ammoLoot,
+        coins:Math.round((B.coins||0)*(1+(derived().coinMult||0))),first:B.first,
+        kills:B.kills,time:Math.round(B.time),used:B.used,rounds:B.cycle+1};
+    }else delete snapshot.fieldCheckpoint;
+    localStorage.setItem(SAVE_KEY, JSON.stringify(snapshot)); if(manual) toast('已保存到本地','good');
+  }
   catch(e){ toast('存档失败：浏览器禁用了本地存储','bad'); }
 }
 function scheduleSave(){ clearTimeout(saveTimer); saveTimer=setTimeout(()=>save(),400); }
@@ -833,9 +1321,9 @@ function toast(msg,type){
   el.className='toast '+(type||''); el.textContent=msg; root.appendChild(el);
   setTimeout(()=>{ el.style.opacity='0'; el.style.transition='opacity .3s'; setTimeout(()=>el.remove(),320); },2200);
 }
-function modal(html, actions){
+function modal(html, actions, extraClass=''){
   const root=$('#modalRoot');
-  root.innerHTML='<div class="modal-mask" data-act="modal-mask"><div class="modal">'+html+
+  root.innerHTML='<div class="modal-mask '+(extraClass?extraClass+'-mask':'')+'" data-act="modal-mask"><div role="dialog" aria-modal="true" class="modal '+extraClass+'">'+html+
     '<div class="modal-actions" id="modalActions"></div></div></div>';
   const ac=$('#modalActions');
   (actions||[{label:'知道了',act:'close-modal',cls:'primary'}]).forEach(a=>{
@@ -869,7 +1357,26 @@ function ammoStats(a){
   return {dmg,interval,critExpect,dps};
 }
 function qualityChance(){ return Math.min(.6,.12+.03*(S.st.assembly?.lv||1)+(S.wsStage>=2?.05:0)); }
-function ammoUnlocked(a){ return !a.mold || (S.mats[a.mold]||0)>0; }
+function ammoUnlocked(a){ if(a.planned) return false; return !a.mold || (S.mats[a.mold]||0)>0; }
+function ammoUnlockSource(a){
+  if(!a || a.planned || !a.mold) return null;
+  return REGIONS.find(r=>r.first[a.mold]>0)||null;
+}
+function ammoUnlockGuide(a,where){
+  const r=ammoUnlockSource(a);
+  if(!r) return '';
+  const ready=ammoUnlocked(a);
+  const action=!ready
+    ? '<button class="btn primary block" data-act="jump-exp" data-rid="'+r.id+'">前往 R'+r.id+' 外勤</button>'
+    : where==='assembly' && S.asmTier===a.id ? ''
+    : '<button class="btn primary block" data-act="ammo-to-assembly" data-id="'+a.id+'">去总装选择 '+a.id.toUpperCase()+'</button>';
+  return '<div class="unlock-guide"><h3>'+a.name+' · '+(ready?'已解锁':'解锁路线')+'</h3>'+
+    '<div class="unlock-steps">'+
+    '<div><b>'+(ready?'✓':'①')+' R'+r.id+' '+r.name+'</b> · 持续刷新至首领出现，首次击倒「'+r.bossName+'」</div>'+
+    '<div><b>'+(ready?'✓':'②')+' 获得 '+ITEMS[a.mold].n+'</b> · 同时领取基础搓弹设备和 T2/T3 模具</div>'+
+    '<div><b>③ 作坊 → 弹药总装</b> · 选择 '+a.id.toUpperCase()+'；有库存后可在外勤选择出战</div>'+
+    '</div>'+action+'</div>';
+}
 function assemblyInputs(tierId){ const a=AMMO_MAP[tierId]; const r={[a.case]:1,primer:1,bullet:1,[a.pow]:a.powN}; return r; }
 
 /* ---------------- 工位解锁：默认/掉落永久解锁/广告试用/设备阶段 ---------------- */
@@ -934,57 +1441,110 @@ function blockReason(st){
   return '';
 }
 function tickProduction(dt){
+  if(!Number.isFinite(dt) || dt<0) return;
   for(const st0 of STATIONS){
     const st=effStation(st0);
     if(!stationUnlocked(st)) continue;
     const rt=S.st[st.id]||(S.st[st.id]={lv:1,p:0,status:''});
-    if(st.assembly){
-      const reason=blockReason(st);
-      if(reason){ rt.status=reason; continue; }
-      rt.status='run';
-      const a=AMMO_MAP[S.asmTier], inputs=assemblyInputs(a.id);
-      rt.p=(rt.p||0)+dt/stCycle(st);
-      if(rt.p>=1){
-        pay(inputs);
-        const n=1+(Math.random()<qualityChance()?1:0);
-        S.ammo[a.id]+=n; rt.p=0;
-      }
-      continue;
-    }
-    const block=blockReason(st);
-    if(block){ rt.status=block; continue; }
+    let reason=blockReason(st);
+    if(reason){ rt.status=reason; continue; }
     rt.status='run';
-    const inputs=st.in||{};
     const ef=st.power?energyFactor():1;
-    rt.p=(rt.p||0)+dt/stCycle(st)*ef;
-    if(rt.p>=1){
-      pay(inputs);
-      if(st.fuel) pay(st.fuel);
-      const out=stOut(st);
-      if(st.id.indexOf('case')===0||st.id==='manualPress'){
-        if(Math.random()<qualityChance()){ const k=Object.keys(out)[0]; out[k]=(out[k]||0)+1; }
+    let progress=(rt.p||0)+dt/stCycle(st)*ef;
+    // 保留跨帧余量，并在每批完成后重新检查投入与燃料。
+    while(progress>=1){
+      if(st.assembly){
+        const a=AMMO_MAP[S.asmTier];
+        pay(assemblyInputs(a.id));
+        const n=1+(Math.random()<qualityChance()?1:0);
+        S.ammo[a.id]=(S.ammo[a.id]||0)+n;
+        if(a.id==='t1') S.stats.craftT1=(S.stats.craftT1||0)+n;
+        if(a.id==='t2') S.stats.craftT2=(S.stats.craftT2||0)+n;
+      }else{
+        pay(st.in||{});
+        if(st.fuel) pay(st.fuel);
+        const out=stOut(st);
+        if(st.id.indexOf('case')===0||st.id==='manualPress'){
+          if(Math.random()<qualityChance()){ const k=Object.keys(out)[0]; out[k]=(out[k]||0)+1; }
+        }
+        gain(out);
+        if(st.id==='recycle') S.stats.recycle=(S.stats.recycle||0)+1;
       }
-      gain(out); rt.p=0;
+      progress-=1;
+      reason=blockReason(st);
+      if(reason){ rt.status=reason; progress=0; break; }
     }
+    rt.p=progress;
   }
-  tickJobs();
 }
-function startJob(id){
-  const r=RECIPES.find(x=>x.id===id); if(!r||S.jobs[id]) return;
-  if(!canPay(r.in)){ toast('材料不足，无法研发','bad'); return; }
-  pay(r.in); S.jobs[id]={end:Date.now()+r.time*1000,total:r.time*1000};
-  toast('开始研发：'+r.name,'good'); renderResearch(); save();
+/* ---------------- V4.4 统一研发队列（改装 + 化工，同一时间只研究一个） ---------------- */
+function upCost(u,lv){
+  // 放缓金币指数：1.45^lv + lv²*8；工具随等级缓慢增长
+  return {coins:Math.round(u.base*Math.pow(1.45,lv)+lv*lv*8), tool:Math.max(1,Math.ceil(lv/2))};
 }
-function tickJobs(){
-  let changed=false;
-  for(const id of Object.keys(S.jobs)){
-    const j=S.jobs[id];
-    if(Date.now()>=j.end){
-      const r=RECIPES.find(x=>x.id===id); gain(r.out); delete S.jobs[id];
-      toast('研发完成：'+r.name,'good'); changed=true;
-    }
+function upTimeSec(lv){ return Math.round(45*Math.pow(1.32,lv)); } // 0→1 级 45s，高等级约 9 分钟
+function researchName(q){
+  if(q.kind==='up'){ const u=UPGRADES.find(x=>x.id===q.id); return u?u.name:'改装'; }
+  const r=RECIPES.find(x=>x.id===q.id); return r?r.name:'研发';
+}
+function refundCost(cost){
+  if(!cost) return;
+  for(const k in cost){
+    if(k==='coins') S.coins+=cost[k];
+    else if(k==='tool') S.mats.tool=(S.mats.tool||0)+cost[k];
+    else S.mats[k]=(S.mats[k]||0)+cost[k];
   }
-  if(changed){ renderResearch(); renderHUD(); save(); }
+}
+function startResearch(kind,id){
+  if(S.research){ toast('当前已有研发项目，请等待完成或取消','bad'); return; }
+  if(kind==='up'){
+    const u=UPGRADES.find(x=>x.id===id); if(!u) return;
+    const lv=S.up[id]||0;
+    if(lv>=u.max){ toast('已满级','bad'); return; }
+    const cost=upCost(u,lv);
+    if(!canPay(cost)){ toast('金币或工具不足','bad'); return; }
+    pay(cost);
+    const total=upTimeSec(lv)*1000;
+    S.research={kind:'up',id,lv,end:Date.now()+total,total,cost};
+  }else{
+    const r=RECIPES.find(x=>x.id===id); if(!r) return;
+    if(!canPay(r.in)){ toast('材料不足，无法研发','bad'); return; }
+    pay(r.in);
+    S.research={kind:'chem',id,end:Date.now()+r.time*1000,total:r.time*1000,cost:r.in};
+  }
+  toast('开始研发：'+researchName(S.research),'good');
+  save(); renderResearch(); renderHUD();
+}
+function cancelResearch(){
+  tickResearch();
+  const q=S.research; if(!q) return;
+  refundCost(q.cost); // 取消全额返还（研发未完成）
+  S.research=null;
+  save(); renderResearch(); renderHUD();
+  toast('已取消研发，投入已全额返还','good');
+}
+function speedResearchByAd(){
+  const q=S.research; if(!q) return;
+  // 走统一 AdService；该加速广告不占用每日 5 次钻石广告计数
+  showAd(()=>{
+    if(S.research!==q) return;
+    S.research.end-=5*60*1000;
+    toast('广告加速：研发剩余时间 -5 分钟','good');
+    tickResearch(); save(); renderResearch();
+  });
+}
+function tickResearch(){
+  const q=S.research; if(!q || Date.now()<q.end) return;
+  if(q.kind==='up'){
+    S.up[q.id]=(S.up[q.id]||0)+1;
+    const u=UPGRADES.find(x=>x.id===q.id);
+    toast('改装完成：'+(u?u.name:q.id)+' Lv.'+S.up[q.id],'good');
+  }else{
+    const r=RECIPES.find(x=>x.id===q.id);
+    if(r){ gain(r.out); toast('研发完成：'+r.name,'good'); }
+  }
+  S.research=null;
+  save(); renderResearch(); renderArsenal(); renderHUD();
 }
 
 /* ---------------- HUD ---------------- */
@@ -1005,18 +1565,64 @@ function updateHUD(){
 
 /* ---------------- 视图：作坊 ---------------- */
 let factorySeg='stations';
+function nextGuide(){
+  const ammo=AMMO.filter(a=>ammoUnlocked(a)).reduce((n,a)=>n+(S.ammo[a.id]||0),0);
+  if(S.regions[2]?.cleared && AMMO.some(a=>ammoUnlocked(a)&&(S.ammo[a.id]||0)>=10)) return {id:'expedition',title:'继续外勤采集',desc:'选择已开放的区域，持续收集物资。',button:'查看搜刮区域'};
+  if(!S.stats.soldScrap && S.mats.scrap>0) return {id:'sell',title:'出售废金属',desc:'拆解台正在产出废金属，去交易行出售可获得金币。',button:'前往回收'};
+  if(ammoUnlocked(AMMO_MAP.t2) && !S.stats.craftT2 && !S.ammo.t2 && S.mats.devBasic)
+    return {id:'assembly-t2',title:'制作已解锁的 T2',desc:'首领奖励已入库。进入作坊弹药总装，选择 T2 查看生产进度。',button:'前往 T2 总装'};
+  if(ammo>=10) return {id:'expedition',title:S.regions[1]?.cleared?'选择外勤区域':'前往 R1 解锁 T2',desc:S.regions[1]?.cleared?'选择已开放的区域，持续带回物资。':'前往废弃居民区，首次击倒首领即可解锁 T2 / T3 和基础搓弹设备。',button:S.regions[1]?.cleared?'查看搜刮区域':'前往 R1 外勤'};
+  if(S.mats.scrap>0) return {id:'sell',title:'出售废金属',desc:'在交易行回收废金属，获得购买补给所需的金币。',button:'前往回收'};
+  if(S.coins>=8) return {id:'buy',title:'补充出战物资',desc:'在交易行查看应急补给，购买后即可准备出城。',button:'查看应急补给'};
+  if(S.mats.devBasic) return {id:'assembly',title:'检查总装工位',desc:'查看当前投料与缺少的材料，恢复生产后再出城。',button:'查看弹药总装'};
+  return {id:'recycle',title:'加速拆解',desc:'点击加速拆解台积累废金属，再到交易行出售。',button:'加速拆解'};
+}
+function refreshFactoryGuide(){
+  const el=$('#factoryGuide'); if(!el) return;
+  const g=nextGuide();
+  const key=JSON.stringify(g);
+  if(el.dataset.guide===key) return;
+  el.dataset.guide=key;
+  el.innerHTML='<div class="card loop-guide">'+
+    '<img class="guide-portrait" data-portrait="hide" src="'+PORTRAITS.tech+'" alt="" loading="lazy">'+
+    '<div class="guide-body"><div class="guide-kicker">主线下一步</div><h2>'+g.title+'</h2><p>'+g.desc+'</p>'+
+    '<button class="btn primary block" data-act="guide-go" data-id="'+g.id+'">'+g.button+'</button></div></div>';
+}
+function guideGo(id){
+  if(id==='recycle'){
+    const st=S.st.recycle||(S.st.recycle={lv:1,p:0,status:'run'});
+    st.p=Math.min(1,(st.p||0)+.2); vibrate(8); tickProduction(0); renderFactory();
+  }else if(id==='expedition'){ if(!S.regions[1]?.cleared) jumpExpedition(1); else switchTab('expedition'); }
+  else if(id==='assembly-t2') goToAmmoAssembly('t2');
+  else if(id==='assembly'){ factorySeg='assembly'; switchTab('factory'); }
+  else if(['sell','buy','orders'].includes(id)){
+    shopTab=id==='buy'?'emergency':id;
+    switchTab('base');
+    const card=document.querySelector('.shop-card'); if(card) card.scrollIntoView({block:'start'});
+  }
+}
+function goToAmmoAssembly(id){
+  const a=AMMO_MAP[id];
+  if(!a || !ammoUnlocked(a)) return;
+  S.asmTier=id; factorySeg='assembly'; closeModal(); switchTab('factory'); save();
+  const el=$('#factoryAssembly'); if(el) el.scrollIntoView({block:'start'});
+}
 function renderFactory(){
+  refreshFactoryGuide();
   const stage=WS_STAGES[S.wsStage];
   const next=WS_STAGES[S.wsStage+1];
   let stageHtml='<div class="card"><div class="card-h">'+mi('factory','var(--amber2)')+
     '<h2>作坊设备等级</h2><span class="tag">'+stage.name+'</span></div>';
   stageHtml+='<div class="small muted">'+stage.desc+'</div>';
-  if(next){
+  if(next && next.planned){
+    stageHtml+='<div class="kv" style="margin-top:8px"><span>下一阶段「'+next.name+'」</span><b class="faint">规划中</b></div>';
+    stageHtml+='<button class="btn block ghost" style="margin-top:8px" data-act="coming-info" data-title="'+next.name+'" data-msg="该设备阶段与对应高阶弹药/材料链计划在后续版本（朋友测试版之后）开放，当前版本不会开放升级，也不会消耗相关材料。">🔧 规划中 · 后续版本开放</button>';
+  }else if(next){
     const ok=canPay(next.need);
     stageHtml+='<div class="kv" style="margin-top:8px"><span>升级到「'+next.name+'」</span><b class="'+(ok?'good':'bad')+'">'+costText(next.need)+'</b></div>';
     stageHtml+='<button class="btn primary block" style="margin-top:8px" data-act="stage-upgrade" '+(ok?'':'disabled')+'>升级设备（手动→机器）</button>';
   }else{
-    stageHtml+='<div class="kv" style="margin-top:8px"><span>已达当前切片最高设备阶段</span><b class="good">P4</b></div>';
+    stageHtml+='<div class="kv" style="margin-top:8px"><span>已达当前开放的最高设备阶段</span><b class="good">P2</b></div>';
   }
   stageHtml+='</div>';
 
@@ -1029,18 +1635,23 @@ function renderFactory(){
     const pct=Math.min(100,load/cap*100), over=load>cap;
     enHtml+='<div class="bar '+(over?'red':'cyan')+'"><i style="width:'+pct+'%"></i></div>';
     enHtml+='<div class="tiny '+(over?'bad':'muted')+'" style="margin:6px 0 8px">'+(over?'负载过载！机器按 '+Math.round(energyFactor()*100)+'% 效率降速，可升级能源站或关闭高耗机器':'负载正常，机器全速运转')+'</div>';
-    enHtml+='<div class="grid3">'+
-      fuelBuy('coal','煤炭',2)+fuelBuy('diesel','柴油',6)+fuelBuy('battery','电池',18)+'</div>';
-    enHtml+='<button class="btn sm block ghost" style="margin-top:8px" data-act="ad-fuel">📺 看广告领取 煤炭×10 / 柴油×3</button>';
+    let fuelGrid=fuelBuy('coal','煤炭',2);
+    if(S.wsStage>=3) fuelGrid+=fuelBuy('diesel','柴油',6);
+    if(S.wsStage>=4) fuelGrid+=fuelBuy('battery','电池',18);
+    enHtml+='<div class="grid3">'+fuelGrid+'</div>';
+    enHtml+='<button class="btn sm block ghost" style="margin-top:8px" data-act="ad-fuel">📺 看广告领取 煤炭×10（模拟广告）</button>';
   }else{
     enHtml+='<div class="small muted">P0–P1 为人力冲压，不消耗燃料、永不卡能源；升级到 P2 蒸汽冲床后启用煤炭与负载系统。</div>';
   }
   enHtml+='</div>';
   $('#factoryStage').innerHTML=stageHtml+enHtml;
 
-  // 工位
+  // 工位（P3 专属钢壳线在 P3 开放前归入规划中，不显示为可玩工位）
   const list=$('#factoryStations');
-  list.innerHTML='<div class="station-list">'+STATIONS.filter(s=>!s.assembly).map(stationCard).join('')+'</div>';
+  const visibleStations=STATIONS.filter(s=>!s.assembly && !(s.planned && S.wsStage<3));
+  const hiddenPlanned=STATIONS.some(s=>s.planned && S.wsStage<3);
+  list.innerHTML='<div class="station-list">'+visibleStations.map(stationCard).join('')+'</div>'+
+    (hiddenPlanned?'<div class="coming" style="margin-top:10px">钢壳冲压线等 P3 设备为后续版本内容，当前版本暂不开放。</div>':'');
   // 总装
   renderAssembly();
   $('#factoryStations').style.display=factorySeg==='stations'?'block':'none';
@@ -1083,7 +1694,7 @@ function stationCard(st0){
     '<div class="st-head"><div class="st-icon" style="color:var(--amber2)">'+icon(st.ic)+'</div>'+
       '<div class="st-title"><b>'+st.name+' <span class="lv-badge">Lv.'+lv+'</span>'+
       (trial>0?'<span class="tag trial-tag" data-trial="'+st.id+'">试用 '+Math.ceil(trial/1000)+'s</span>':'')+'</b>'+
-      '<div class="sub"><span class="status-dot '+dot+'"></span>'+statusTxt+' · '+cycle.toFixed(1)+'s/批'+fuelTxt+'</div></div></div>'+
+      '<div class="sub"><span class="status-dot '+dot+'" data-st-dot="'+st.id+'"></span><span data-st-status="'+st.id+'">'+statusTxt+'</span> · '+cycle.toFixed(1)+'s/批'+fuelTxt+'</div></div></div>'+
     '<div class="st-prog"><div class="bar"><i data-prog="'+st.id+'" style="width:'+Math.min(100,(rt.p||0)*100)+'%"></i></div>'+
       '<span data-pct="'+st.id+'">'+Math.floor((rt.p||0)*100)+'%</span></div>'+
     '<div class="st-flow">投入：<b>'+inTxt+'</b><br>产出：<b class="good">'+outTxt+'</b>（良品率 '+Math.round(qualityChance()*100)+'%）</div>'+
@@ -1097,7 +1708,7 @@ function renderAssembly(){
   const asmSt=STATIONS.find(s=>s.id==='assembly');
   if(!stationUnlocked(asmSt)){
     const g=stationGate(asmSt);
-    wrap.innerHTML='<div class="card locked-card">'+
+    wrap.innerHTML=ammoUnlockGuide(AMMO_MAP.t2,'assembly')+'<div class="card locked-card">'+
       '<div class="card-h">'+mi('lock','var(--faint)')+'<h2>弹药总装台未解锁</h2></div>'+
       '<p class="small muted">解锁条件：'+g.text+'。先用交易行买的小子弹出城搜刮，首杀 R1 Boss 即可获得设备。</p>'+
       '<div class="lock-actions">'+
@@ -1110,15 +1721,15 @@ function renderAssembly(){
   const unlocked=ammoUnlocked(a);
   const inputs=assemblyInputs(a.id);
   const rt=S.st.assembly||{p:0,status:''};
-  let html='<div class="card"><div class="card-h">'+mi('ammo','var(--amber2)')+'<h2>弹药总装台</h2>'+
+  let html=ammoUnlockGuide(a.id==='t3'?a:AMMO_MAP.t2,'assembly')+'<div class="card"><div class="card-h">'+mi('ammo','var(--amber2)')+'<h2>弹药总装台</h2>'+
     '<span class="tag">良品率 '+Math.round(qualityChance()*100)+'%（优质额外+1发）</span></div>';
   html+='<div class="ammo-list">'+AMMO.map(x=>{
     const ok=ammoUnlocked(x);
-    const rid=(x.mold==='mold4'||x.mold==='mold5')?2:1;
-    const lockBtn=ok?'':'<button class="btn sm toxic jump-mini" data-act="jump-exp" data-rid="'+rid+'">去 R'+rid+' 搜刮'+ITEMS[x.mold].n+'</button>';
+    const source=ammoUnlockSource(x);
+    const lockBtn=ok||!source?'':'<button class="btn sm toxic jump-mini" data-act="jump-exp" data-rid="'+source.id+'">前往 R'+source.id+' 外勤</button>';
     return '<div class="ammo-card '+(S.asmTier===x.id?'on':'')+' '+(ok?'':'lock')+'" data-act="asm-select" data-id="'+x.id+'">'+
       '<div class="ammo-icon" style="color:'+(ok?'var(--amber2)':'var(--faint)')+'">'+icon(x.ic)+'</div>'+
-      '<div class="ammo-main"><b>'+x.name+'</b><div class="sub">'+(ok?x.desc.replace(/[，,]\s*需要[^，,]*$/,''):'解锁条件：R'+rid+' Boss 首杀掉落 '+ITEMS[x.mold].n)+'</div>'+lockBtn+'</div>'+
+      '<div class="ammo-main"><b>'+x.name+'</b><div class="sub">'+(ok?x.desc.replace(/[，,]\s*需要[^，,]*$/,''):x.planned?'后续版本开放':'首次击倒 R'+source.id+' 首领，获得 '+ITEMS[x.mold].n)+'</div>'+lockBtn+'</div>'+
       '<div class="ammo-count">×'+fmt(S.ammo[x.id])+'</div></div>';
   }).join('')+'</div>';
   if(unlocked){
@@ -1127,24 +1738,112 @@ function renderAssembly(){
     html+='<div class="tiny '+(rt.status&&rt.status!=='run'?'bad':'muted')+'" style="margin:2px 0 8px">'+(rt.status&&rt.status!=='run'?rt.status:'总装台运转中，点击按钮加速')+'</div>';
     html+='<button class="btn primary block" data-act="station-boost" data-id="assembly">点击加速总装 +20%</button>';
   }else{
-    html+='<div class="coming" style="margin-top:10px">尚未获得 '+ITEMS[a.mold].n+'，去出城搜刮 Boss 获取；当前可先在交易行购买成品弹。</div>';
+    if(a.planned) html+='<div class="coming">该项目将在后续版本开放。</div>';
   }
   html+='</div>';
   wrap.innerHTML=html;
 }
 
 /* ---------------- 视图：搜刮 ---------------- */
+// V4.4.4 原创立绘（托管 WebP；加载失败按 data-portrait 策略降级：装饰图移除、Boss 回退 SVG）
+const PORTRAITS = {
+  tech:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/X6nHbsMLHoViw2xF0S2cMe2Bn3e',
+  scout:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/L8MJbBuv8ovhGIxbCrocGQoande',
+  salvager:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/AftRbGmNFoC3NfxVZYhcTxu1nFe',
+  // V4.4.7 游荡者原创位图（面向左侧）；boss 为新首领图（灰紫肤/暗红斜带/补丁/不对称护肩）
+  zombie:{
+    walker:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/YT2UbFiOFo9CZPxmOSqcDVE8nwc',
+    runner:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LoOXb6wjaoFOKpxM7uNcZ590nJf',
+    brute:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Q6wiba8L7o6m5SxEfc9cYeS8nCf',
+    boss:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/U4xQbVzkGoj7T4xbhdgcIblOnrc'
+  },
+  boss:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/U4xQbVzkGoj7T4xbhdgcIblOnrc' // 兼容旧引用
+};
+// 图片错误统一在捕获阶段处理：装饰立绘直接移除；游荡者位图（图鉴 .figure-art 与战斗 .zombie）回退 zombieSVG
+document.addEventListener('error',(e)=>{
+  const img=e.target;
+  if(!(img instanceof HTMLImageElement)||!img.dataset||!img.dataset.portrait) return;
+  if(img.dataset.portrait==='zombie'){
+    const type=img.dataset.type||'walker', isBoss=img.dataset.boss==='1';
+    let svgNode=null;
+    try{ const wrap=document.createElement('div'); wrap.innerHTML=zombieSVG(type,isBoss); svgNode=wrap.firstChild; }catch(_){}
+    if(svgNode){
+      // 战斗容器内还有 .z-hp 血条，只能替换 img 本身，不能清空容器
+      if(img.parentNode) img.parentNode.replaceChild(svgNode,img);
+      return;
+    }
+  }
+  img.remove();
+},true);
+function regionPreview(r){
+  const sky='sky'+r.id;
+  // sceneSVG 根 svg 已自带 aria-hidden="true"，这里只改 id/裁切/对齐，避免重复属性
+  const art=sceneSVG(r.id).replaceAll('id="'+sky+'"','id="preview-'+sky+'"')
+    .replaceAll('url(#'+sky+')','url(#preview-'+sky+')')
+    .replace('viewBox="0 0 720 720"','viewBox="110 95 500 420"')
+    .replace('preserveAspectRatio="xMidYMid slice"','preserveAspectRatio="xMidYMid meet"');
+  const role = r.id===1
+    ? {src:PORTRAITS.scout, name:'居民区向导'}
+    : {src:PORTRAITS.salvager, name:'加油站拾荒者'};
+  // V4.4.7 图鉴固定四格：普通 / 疾行 / 重装 / 区域首领，全部优先使用原创位图
+  const figureDefs=[
+    {type:'walker',label:ETYPES.walker.name,sub:'普通',boss:false},
+    {type:'runner',label:ETYPES.runner.name,sub:'疾行',boss:false},
+    {type:'brute',label:ETYPES.brute.name,sub:'重装',boss:false},
+    {type:r.boss,label:r.bossName||(ETYPES[r.boss].name+'王'),sub:'首领形态',boss:true}
+  ];
+  const figures=figureDefs.map(d=>{
+    const src=d.boss?PORTRAITS.zombie.boss:(PORTRAITS.zombie[d.type]||'');
+    const artInner = src
+      ? '<img class="zombie-portrait codex-zombie" data-portrait="zombie" data-type="'+d.type+'" data-boss="'+(d.boss?1:0)+'" src="'+src+'" alt="'+d.label+(d.boss?'首领立绘':'立绘')+'" loading="lazy">'
+      : zombieSVG(d.type,d.boss);
+    return '<div class="field-figure'+(d.boss?' is-boss':'')+'"><div class="figure-art">'+artInner+'</div><b>'+d.label+'</b><span>'+d.sub+'</span></div>';
+  }).join('');
+  return '<div class="region-preview"><div class="preview-stage">'+art+
+    '<span class="preview-role">'+role.name+'</span>'+
+    '<span class="preview-label">区域实景</span></div>'+
+    '<img class="preview-portrait" data-portrait="hide" src="'+role.src+'" alt="" loading="lazy"></div>'+
+    '<details class="field-guide"><summary>查看区域游荡者图鉴</summary><div class="field-guide-grid">'+figures+'</div></details>';
+}
+function fieldAvailableAmmo(){ return AMMO.filter(a=>ammoUnlocked(a)&&(S.ammo[a.id]||0)>0); }
+function selectedFieldAmmo(){
+  const list=fieldAvailableAmmo();
+  return list.find(a=>a.id===S.expAmmo)||list[0]||null;
+}
+function fieldLoadoutSummary(){
+  const a=selectedFieldAmmo();
+  return '<div class="field-loadout-main"><div class="mi">'+icon(a?a.ic:'ammo')+'</div>'+
+    '<div class="field-loadout-info"><span>当前出战</span><b>'+(a?a.name:'暂无可用补给')+'</b>'+
+    '<span>'+(a?'库存 '+fmt(S.ammo[a.id])+' · 出战时从库存扣除':'请先补充库存')+'</span></div></div>'+
+    '<div class="field-loadout-actions"><button class="btn ghost" data-act="loadout-open">'+(a?'更换选择':'查看可选项')+'</button>'+
+    '<button class="btn primary" data-act="loadout-shop">前往交易行补给</button></div>';
+}
+function refreshFieldLoadout(){
+  const el=$('#fieldLoadoutSummary'); if(!el) return;
+  const a=selectedFieldAmmo(), key=a?a.id+':'+S.ammo[a.id]:'empty';
+  if(el.dataset.key!==key){ el.dataset.key=key; el.innerHTML=fieldLoadoutSummary(); }
+  $$('[data-act="start-exp"]').forEach(b=>{ b.disabled=!a; });
+}
+function openFieldLoadout(){
+  const selected=selectedFieldAmmo();
+  const options=AMMO.map(a=>{
+    const unlocked=ammoUnlocked(a), have=S.ammo[a.id]||0, active=selected?.id===a.id;
+    const source=ammoUnlockSource(a);
+    const hint=a.planned?'后续开放':!unlocked?'首次击倒 R'+source.id+' 首领后解锁':have?'库存 '+fmt(have):'已解锁 · 库存不足';
+    return '<button class="loadout-option '+(active?'on':'')+'" data-act="exp-ammo" data-id="'+a.id+'" aria-pressed="'+active+'" '+((!unlocked||!have)?'disabled':'')+'>'+
+      '<span class="mi">'+icon(a.ic)+'</span><span class="option-copy"><b>'+a.name+'</b><small>'+hint+'</small></span>'+
+      '<span class="option-state">'+(active?'已选':!unlocked?'未开放':have?'选择':'缺货')+'</span></button>';
+  }).join('');
+  modal('<h3>选择出战补给</h3><div class="small muted">选择库存中已开放的项目。出战后按实际消耗扣除。</div><div class="loadout-options">'+options+'</div>'+
+    (!ammoUnlocked(AMMO_MAP.t2)?'<div class="unlock-guide"><div class="small">T2 在 R1 首次击倒首领后解锁。</div><button class="btn sm primary" data-act="jump-exp" data-rid="1">前往 R1 外勤</button></div>':
+      !(S.ammo.t2>0)?'<div class="unlock-guide"><div class="small">T2 已解锁，库存不足时可前往作坊总装。</div><button class="btn sm primary" data-act="ammo-to-assembly" data-id="t2">去 T2 总装</button></div>':''),
+    [{label:'关闭',act:'close-modal',cls:'ghost'},{label:'前往交易行',act:'loadout-shop',cls:'primary'}],'loadout-modal');
+}
 function renderExpedition(){
   const wrap=$('#expeditionHome');
-  const ammoChips=AMMO.map(a=>{
-    const ok=ammoUnlocked(a);
-    return '<button class="ammo-chip '+(S.expAmmo===a.id?'on':'')+'" data-act="exp-ammo" data-id="'+a.id+'" '+(ok?'':'disabled')+' title="'+(ok?a.name:('解锁条件：R'+(a.mold==='mold4'||a.mold==='mold5'?2:1)+' Boss 首杀掉落 '+ITEMS[a.mold].n))+'">'+
-      icon(a.ic)+a.name.replace('T','T')+' ×'+fmt(S.ammo[a.id])+(ok?'':' 🔒')+'</button>';
-  }).join('');
   let html='<div class="card"><div class="card-h">'+mi('map','var(--toxic)')+'<h2>出城搜刮</h2><span class="tag">消耗弹药 · 掉落驱动升级</span></div>'+
-    '<div class="small muted">带上自产弹药进入废土，自动射击 + 点击补射；丧尸掉落废料、旧零件、工具、模具、图纸、能源核心与稀有材料。点「撤退」或子弹打光都会立即结算，已捡物资全部带回，仅消耗已发射弹药。</div>'+
-    '<div class="loadout" style="margin-top:9px"><span class="small muted" style="flex:0 0 auto">出战弹药</span><div class="ammo-chips">'+ammoChips+'</div>'+
-    '<button class="btn sm primary" style="flex:0 0 auto" data-act="tab" data-tab="base">交易行买弹</button></div></div>';
+    '<div class="small muted">外勤目标持续刷新，可随时返回。补给耗尽或切到后台时自动结算，已拾取物资全部带回。</div>'+
+    '<div class="field-loadout" id="fieldLoadoutSummary"></div></div>';
   html+=REGIONS.map(r=>{
     const cleared=S.regions[r.id]?.cleared;
     const locked=r.id===2 && !S.regions[1]?.cleared;
@@ -1152,18 +1851,23 @@ function renderExpedition(){
     const lootIcons=r.loot.slice(0,8).map(l=>{const m=lootMeta(l.k);return '<span class="mi" title="'+m.n+'" style="color:'+(m.c||'#aaa')+'">'+icon(m.ic||'scrap')+'</span>';}).join('');
     const firstIcons=Object.keys(r.first).map(k=>{const m=lootMeta(k);return '<span class="mi" title="'+m.n+'" style="color:'+(m.c||'#aaa')+'">'+icon(m.ic||'scrap')+'</span>';}).join('');
     return '<div class="region-card '+(locked?'locked':'')+'" data-region-card="'+r.id+'">'+
-      '<h3>'+icon('map')+' '+r.name+' '+(cleared?'<span class="tag">已首通</span>':'')+'</h3>'+
+      '<h3>'+icon('map')+' '+r.name+' '+(cleared?'<span class="tag">首领已记录</span>':'')+'</h3>'+
+      regionPreview(r)+
       '<div class="r-sub">'+r.sub+'</div>'+
-      '<div class="region-meta"><span>节点 <b>'+r.nodes+' + Boss</b></span><span>敌人 <b>'+[...new Set(r.pool)].map(p=>ETYPES[p].name).join('/')+'</b></span><span>Boss <b>'+r.bossName+'</b></span></div>'+
+      '<div class="region-meta"><span>刷新 <b>'+r.nodes+' 批 + 首领，循环刷新</b></span><span>敌人 <b>'+[...new Set(r.pool)].map(p=>ETYPES[p].name).join('/')+'</b></span><span>Boss <b>'+r.bossName+'</b></span></div>'+
       '<div class="loot-preview">'+lootIcons+'<span class="tiny faint" style="align-self:center">+</span>'+firstIcons+'</div>'+
-      (locked?'<div class="tiny bad" style="margin:2px 0 6px">解锁条件：先通关 R1「'+prev.name+'」；通关后开放 R2，R2 Boss 首杀掉落采矿冶炼设备与 T4/T5 模具。</div>'+
-        '<button class="btn toxic block" data-act="jump-exp" data-rid="1">'+icon('lock')+' 去 R1 通关（点击高亮 R1 区域）</button>':
+      (r.id===1?'<div class="unlock-guide"><h3>T2 / T3 解锁路线</h3><div class="small">'+
+        (ammoUnlocked(AMMO_MAP.t2)?'T2 已解锁。前往作坊弹药总装选择 T2。':'持续刷新至首领出现，首次击倒「'+r.bossName+'」即可解锁 T2 / T3 和基础搓弹设备。')+
+        '</div>'+(ammoUnlocked(AMMO_MAP.t2)?'<button class="btn sm primary" data-act="ammo-to-assembly" data-id="t2">去 T2 总装</button>':'')+'</div>':'')+
+      (locked?'<div class="tiny bad" style="margin:2px 0 6px">解锁条件：先击倒 R1「'+prev.name+'」首领后开放 R2。T4/T5 弹药将在后续版本开放。</div>'+
+        '<button class="btn toxic block" data-act="jump-exp" data-rid="1">'+icon('lock')+' 前往 R1 外勤</button>':
         '<button class="btn toxic block" data-act="start-exp" data-rid="'+r.id+'">'+icon('play')+' 出发搜刮</button>')+
-      '<div class="tiny faint" style="margin-top:7px">Boss 首杀保底：'+Object.keys(r.first).map(k=>lootMeta(k).n).join('、')+'</div>'+
+      '<div class="tiny faint" style="margin-top:7px">首次击倒首领奖励：'+Object.keys(r.first).map(k=>lootMeta(k).n).join('、')+'</div>'+
     '</div>';
   }).join('');
-  html+='<div class="coming">守城演习（尸潮防御）、商人订单、派遣小队与离线收益为后续版本内容。</div>';
+  html+='<div class="coming">守城演习（击退游荡者潮）、商人订单、派遣小队与离线收益为后续版本内容。</div>';
   wrap.innerHTML=html;
+  refreshFieldLoadout();
 }
 
 /* ---------------- 视图：军备（数值外化） ---------------- */
@@ -1174,13 +1878,13 @@ function renderArsenal(){
   const st=ammoStats(a);
   let html='<div class="card"><div class="card-h">'+mi('ammo','var(--amber2)')+'<h2>弹药库与词条</h2>'+
     '<button class="btn sm primary" data-act="gacha-open">蓝图抽卡</button></div>'+
-    '<div class="ammo-list">'+AMMO.map(x=>{
+    ammoUnlockGuide(a.id==='t3'?a:AMMO_MAP.t2,'arsenal')+'<div class="ammo-list">'+AMMO.map(x=>{
       const xok=ammoUnlocked(x);
-      const rid=(x.mold==='mold4'||x.mold==='mold5')?2:1;
-      const lockBtn=xok?'':'<button class="btn sm toxic jump-mini" data-act="jump-exp" data-rid="'+rid+'">去 R'+rid+' 搜刮</button>';
+      const source=ammoUnlockSource(x);
+      const lockBtn=xok||!source?'':'<button class="btn sm toxic jump-mini" data-act="jump-exp" data-rid="'+source.id+'">前往 R'+source.id+' 外勤</button>';
       return '<div class="ammo-card '+(S.arsenalTier===x.id?'on':'')+' '+(xok?'':'lock')+'" data-act="arsenal-select" data-id="'+x.id+'">'+
         '<div class="ammo-icon" style="color:'+(xok?'var(--amber2)':'var(--faint)')+'">'+icon(x.ic)+'</div>'+
-        '<div class="ammo-main"><b>'+x.name+'</b><div class="sub">'+(xok?x.desc:'解锁条件：R'+rid+' Boss 首杀掉落 '+ITEMS[x.mold].n)+'</div>'+lockBtn+'</div>'+
+        '<div class="ammo-main"><b>'+x.name+'</b><div class="sub">'+(xok?x.desc:x.planned?'后续版本开放':'首次击倒 R'+source.id+' 首领，获得 '+ITEMS[x.mold].n)+'</div>'+lockBtn+'</div>'+
         '<div class="ammo-count">×'+fmt(S.ammo[x.id])+'</div></div>';
     }).join('')+'</div></div>';
   if(ok){
@@ -1203,37 +1907,59 @@ function renderArsenal(){
 function statBox(k,v){ return '<div class="stat-box"><b>'+v+'</b><span>'+k+'</span></div>'; }
 
 /* ---------------- 视图：研发 ---------------- */
+function fmtDur(sec){ sec=Math.max(0,Math.round(sec)); if(sec<60) return sec+'秒'; const m=Math.floor(sec/60),s=sec%60; return m+'分'+(s?s+'秒':''); }
 function renderResearch(){
   const wrap=$('#researchWrap');
   if(!ammoUnlocked(AMMO_MAP.t3)){
     wrap.innerHTML='<div class="card locked-card">'+
       '<div class="card-h">'+mi('lock','var(--faint)')+'<h2>研发台未开放</h2></div>'+
       '<p class="small muted">研发/工艺线在解锁 <b>T3 步枪弹</b> 后开放。</p>'+
-      '<p class="small">解锁条件：通关 <b>R1 废弃居民区</b> 并击败重甲丧尸王，首杀掉落 <b>T3 步枪弹模具</b>（同时获得 T2 模具与基础搓弹设备）。</p>'+
+      '<p class="small">解锁条件：前往 <b>R1 废弃居民区</b> 并首次击倒重甲游荡者王，首杀掉落 <b>T3 步枪弹模具</b>（同时获得 T2 模具与基础搓弹设备）。</p>'+
       '<button class="btn toxic block" data-act="jump-exp" data-rid="1">'+icon('map')+' 去 R1 搜刮获取 T3 模具</button></div>';
     return;
   }
-  let html='<div class="card"><div class="card-h">'+mi('tool','var(--teal)')+'<h2>改装线（永久成长）</h2></div>';
+  const q=S.research;
+  const qLeft=q?Math.max(0,(q.end-Date.now())/1000):0;
+  const qPct=q?Math.min(100,(1-qLeft/(q.total/1000))*100):0;
+  let html='';
+  if(q){
+    html+='<div class="card research-queue"><div class="card-h">'+mi('flask','var(--toxic)')+'<h2>研发队列</h2><span class="tag" id="resLeft">'+fmtClock(qLeft)+' 后完成</span></div>'+
+      '<b>'+researchName(q)+'</b>'+
+      '<div class="bar" style="margin:8px 0"><i id="resBar" style="width:'+qPct+'%"></i></div>'+
+      '<div class="rq-actions">'+
+        '<button class="btn sm toxic" data-act="research-speed">📺 看广告加速 5 分钟</button>'+
+        '<button class="btn sm ghost" data-act="research-cancel">取消（全额返还）</button></div>'+
+      '<div class="tiny faint" style="margin-top:6px">同一时间只能研发一个项目；按真实时间计时，关闭页面后到期会在下次打开时自动入库。加速广告不占用每日 5 次钻石广告。</div></div>';
+  }
+  html+='<div class="card"><div class="card-h">'+mi('tool','var(--teal)')+'<h2>改装线（永久成长 · 计时研究）</h2></div>';
   html+=UPGRADES.map(u=>{
     const lv=S.up[u.id]; const maxed=lv>=u.max;
-    const cost={coins:Math.round(u.base*Math.pow(1.6,lv)), tool:lv};
-    const ok=canPay(cost)&&!maxed;
-    return '<div class="upgrade-row"><div class="mi" style="color:var(--teal)">'+icon(u.ic)+'</div>'+
+    const cost=upCost(u,lv); const sec=upTimeSec(lv);
+    const active=!!(q&&q.kind==='up'&&q.id===u.id);
+    const blocked=!!q&&!active;
+    const ok=canPay(cost)&&!maxed&&!q;
+    let btn;
+    if(maxed) btn='<span class="tag">已满级</span>';
+    else if(active) btn='<button class="btn sm" disabled>研发中…</button>';
+    else btn='<button class="btn sm primary" data-act="research-start" data-kind="up" data-id="'+u.id+'" '+(ok?'':'disabled')+'>'+costText(cost)+' · '+fmtDur(sec)+'</button>';
+    return '<div class="upgrade-row'+(active?' active':'')+'"><div class="mi" style="color:var(--teal)">'+icon(u.ic)+'</div>'+
       '<div class="u-main"><b>'+u.name+' <span class="lv-badge">Lv.'+lv+'/'+u.max+'</span></b>'+
-      '<div class="sub">'+u.per+' · 当前 '+u.effect(lv)+'</div></div>'+
-      (maxed?'<span class="tag">已满级</span>':'<button class="btn sm primary" data-act="up-upgrade" data-id="'+u.id+'" '+(ok?'':'disabled')+'>'+costText(cost)+'</button>')+
-    '</div>';
+      '<div class="sub">'+u.per+' · 当前 '+u.effect(lv)+(maxed?'':' · 下一级 '+u.effect(lv+1))+'</div>'+
+      (blocked?'<div class="tiny faint">当前研发中，完成后可开始</div>':'')+'</div>'+btn+'</div>';
   }).join('');
   html+='</div>';
   html+='<div class="card"><div class="card-h">'+mi('flask','var(--cyan)')+'<h2>化工与特种材料计时研发</h2></div>';
   html+=RECIPES.map(r=>{
-    const job=S.jobs[r.id];
+    const active=!!(q&&q.kind==='chem'&&q.id===r.id);
+    const blocked=!!q&&!active;
     const inTxt=Object.entries(r.in).map(([k,v])=>ITEMS[k].n+'×'+v).join('、');
-    let body='<div class="upgrade-row"><div class="mi" style="color:var(--cyan)">'+icon(r.ic)+'</div>'+
+    let body='<div class="upgrade-row'+(active?' active':'')+'"><div class="mi" style="color:var(--cyan)">'+icon(r.ic)+'</div>'+
       '<div class="u-main"><b>'+r.name+'</b><div class="sub">'+r.desc+' · '+r.time+'s · 投入 '+inTxt+'</div>';
-    if(job){ const left=Math.max(0,(job.end-Date.now())/1000); body+='<div class="bar cyan" style="margin-top:6px"><i data-jobbar="'+r.id+'" style="width:'+(1-left/r.time)*100+'%"></i></div><div class="tiny cyan" data-jobtext="'+r.id+'">研发中 '+left.toFixed(0)+'s</div>'; }
+    if(active) body+='<div class="tiny cyan" style="margin-top:4px">研发中，可在顶部队列加速/取消</div>';
+    else if(blocked) body+='<div class="tiny faint" style="margin-top:4px">当前研发中，完成后可开始</div>';
     body+='</div>';
-    if(!job) body+='<button class="btn sm" data-act="job-start" data-id="'+r.id+'" '+(canPay(r.in)?'':'disabled')+'>研发</button>';
+    if(active) body+='<button class="btn sm" disabled>研发中…</button>';
+    else body+='<button class="btn sm" data-act="research-start" data-kind="chem" data-id="'+r.id+'" '+((!q&&canPay(r.in))?'':'disabled')+'>研发</button>';
     body+='</div>';
     return body;
   }).join('');
@@ -1242,27 +1968,145 @@ function renderResearch(){
 }
 
 /* ---------------- 视图：基地（交易行/仓库/宝箱/设置） ---------------- */
-function renderShop(){
-  const scrap=S.mats.scrap||0;
-  let html='<div class="card"><div class="card-h">'+mi('coin','var(--gold)')+'<h2>交易行</h2>'+
-    '<span class="tag">废金属 '+fmt(scrap)+' · 单价 '+SCRAP_PRICE+' 金</span></div>';
-  html+='<div class="sell-row">'+
-    '<button class="btn sm primary" data-act="sell-scrap" data-n="1" '+(scrap>0?'':'disabled')+'>卖 1 个废金属（+'+SCRAP_PRICE+'）</button>'+
-    '<button class="btn sm toxic" data-act="sell-scrap" data-n="all" '+(scrap>0?'':'disabled')+'>全部出售（+'+(scrap*SCRAP_PRICE)+'）</button></div>';
-  html+='<div class="shop-grid">'+SHOP_ITEMS.map(it=>{
-    const owned=it.type==='ammo'?(S.ammo[it.k]||0):(S.mats[it.k]||0);
-    return '<div class="shop-item"><div class="mi" style="color:'+(ITEMS[it.k]?.c||'var(--amber2)')+'">'+icon(it.ic||ITEMS[it.k]?.ic||'ammo')+'</div>'+
-      '<b>'+it.name+'</b><span class="tiny faint">持有 '+fmt(owned)+'</span>'+
-      '<button class="btn sm primary block" data-act="shop-buy" data-id="'+it.id+'" '+(S.coins>=it.price?'':'disabled')+'>'+it.price+' 金购买</button></div>';
+let shopTab='emergency', sellOwnedOnly=true;
+function itemName(k){ return AMMO_MAP[k]?AMMO_MAP[k].name:(ITEMS[k]?ITEMS[k].n:k); }
+function rewardText(r){
+  return Object.entries(r||{}).map(([k,v])=> k==='coins'?('🪙'+fmt(v)) : (itemName(k)+'×'+v)).join('、');
+}
+function renderShopCatalog(tab,stage){
+  const items=SHOP_CATALOG.filter(x=>x.tab===tab);
+  return '<div class="shop-grid">'+items.map(it=>{
+    const locked=(it.unlock||0)>stage;
+    const owned=haveKey(it.k);
+    const st=S.shop.stock[it.id];
+    const price=shopPrice(it);
+    const soldOut=tab==='rare'&&!!st&&st.left<=0;
+    const disc=(tab==='rare'&&st&&st.price<it.price)?('<span class="shop-disc">'+(st.price/it.price*10).toFixed(1)+' 折</span>'):'';
+    const stock=(tab==='rare'&&st)?('<span class="tiny '+(st.left<=1?'bad':'faint')+'">今日剩余 '+st.left+' 件</span>'):'';
+    const ic=it.ic||(ITEMS[it.k]&&ITEMS[it.k].ic)||'ammo';
+    const color=(ITEMS[it.k]&&ITEMS[it.k].c)||'var(--amber2)';
+    if(locked){
+      return '<div class="shop-item locked"><div class="mi" style="color:var(--faint)">'+icon('lock')+'</div>'+
+        '<b>'+it.name+'</b><span class="tiny faint">首次击倒 R'+it.unlock+' 首领后解锁</span>'+
+        '<button class="btn sm block" disabled>未解锁</button></div>';
+    }
+    return '<div class="shop-item"><div class="mi" style="color:'+color+'">'+icon(ic)+'</div>'+
+      '<b>'+it.name+'</b><span class="tiny faint">持有 '+fmt(owned)+'</span>'+disc+stock+
+      '<button class="btn sm primary block" data-act="shop-buy" data-id="'+it.id+'" '+((soldOut||S.coins<price)?'disabled':'')+'>'+(soldOut?'今日售罄':(price+' 金购买'))+'</button></div>';
   }).join('')+'</div>';
-  html+='<div class="tiny muted" style="margin-top:8px">前期循环：拆解台产废金属 → 出售换金币 → 买小子弹/原料包 → 出城搜刮 → 掉落基础搓弹设备与模具。矿场与冶炼设备需 R2 掉落，后期开放。</div></div>';
-  return html;
+}
+function renderShopSell(){
+  // 按回收档分组，组内按价格升序，废金属优先显示。
+  const keys=Object.keys(SELL_ITEMS).sort((a,b)=>{
+    const ta=SELL_TIER_ORDER.indexOf(SELL_ITEMS[a].tier), tb=SELL_TIER_ORDER.indexOf(SELL_ITEMS[b].tier);
+    return ta!==tb ? ta-tb : (SELL_ITEMS[a].price-SELL_ITEMS[b].price || (a==='scrap'?-1:b==='scrap'?1:a.localeCompare(b)));
+  });
+  let html='', lastTier=null;
+  for(const k of keys){
+    const meta=SELL_ITEMS[k], price=meta.price, tier=SELL_TIERS[meta.tier];
+    if(meta.tier!==lastTier){
+      const any=keys.some(id=>SELL_ITEMS[id].tier===meta.tier && haveKey(id)>0);
+      html+='<div class="sell-group" data-sell-group="'+meta.tier+'" '+(sellOwnedOnly&&!any?'hidden':'')+'>'+tier.n+'回收</div>';
+      lastTier=meta.tier;
+    }
+    const have=haveKey(k);
+    const ic=(AMMO_MAP[k]&&'ammo')||(ITEMS[k]&&ITEMS[k].ic)||'scrap';
+    const color=(ITEMS[k]&&ITEMS[k].c)||'var(--amber2)';
+    html+='<div class="sell-row2" data-sell-tier="'+meta.tier+'" data-sell-id="'+k+'" '+(sellOwnedOnly&&!have?'hidden':'')+'><div class="mi" style="color:'+color+'">'+icon(ic)+'</div>'+
+      '<div class="sell-info"><b>'+itemName(k)+'<span class="sell-tier '+tier.cls+'">'+tier.n+'</span></b>'+
+      '<span class="tiny faint" data-sell-count>持有 '+fmt(have)+' · 回收 <b class="sell-price">'+price+'</b> 金/个</span>'+
+      '<span class="sell-src" title="'+meta.reason+'">'+meta.source+'</span></div>'+
+      '<div class="sell-btns">'+
+        '<button class="btn sm" data-act="shop-sell" data-id="'+k+'" data-n="1" '+(have>0?'':'disabled')+'>卖1</button>'+
+        '<button class="btn sm" data-act="shop-sell" data-id="'+k+'" data-n="10" '+(have>=10?'':'disabled')+'>卖10</button>'+
+        '<button class="btn sm toxic" data-act="shop-sell" data-id="'+k+'" data-n="all" '+(have>0?'':'disabled')+'>全卖</button>'+
+      '</div></div>';
+  }
+  const total=keys.reduce((sum,k)=>sum+haveKey(k)*SELL_ITEMS[k].price,0);
+  return '<div class="sell-toolbar"><b>可回收合计 '+fmt(total)+' 金</b>'+
+    '<button class="btn sm '+(sellOwnedOnly?'toxic':'ghost')+'" data-act="sell-filter" aria-pressed="'+sellOwnedOnly+'">只看持有 · '+(sellOwnedOnly?'开':'关')+'</button></div>'+
+    '<div class="sell-list">'+html+'</div>'+
+    '<div class="sell-empty" '+(sellOwnedOnly&&!total?'':'hidden')+'>暂无可出售物资，可在外勤或作坊获取。</div>' +
+    '<div class="sell-rules">'+
+      '<b>回收定价规则</b>'+
+      '<span>① 基础资源与高产量物资按单件低价回收，废金属每个 1 金。</span>'+
+      '<span>② 获取途径较少、需阶段解锁或额外工时的物资，按投入与产出数量定价。</span>'+
+      '<span>③ 商店有售的物资，回收价低于最低直接买价。加工后的单件价格还会考虑批量产出。</span>'+
+      '<span>④ 设备、模具、图纸和关键零件（基础搓弹/采矿设备、旧冲床零件、T2–T5 模具、蒸汽/数控图纸、柴油发电机）不可出售，避免误卖卡进度。</span>'+
+    '</div>';
+}
+function renderShopOrders(){
+  if(!S.shop.orders.length) ensureShop();
+  return '<div class="order-list">'+S.shop.orders.map((o,i)=>{
+    const needHtml=Object.entries(o.need).map(([k,v])=>{
+      const have=haveKey(k);
+      return '<span data-need-key="'+k+'" data-need-n="'+v+'" class="order-need '+(have>=v?'ok':'')+'">'+itemName(k)+' '+Math.min(have,v)+'/'+v+'</span>';
+    }).join('');
+    const can=needCanPay(o.need);
+    return '<div data-order-i="'+i+'" class="order-card'+(o.claimed?' claimed':'')+'"><div class="order-top"><b>军需订单 #'+(i+1)+'</b>'+
+      (o.claimed?'<span class="tag">已领取</span>':'<span class="tag">每日 3 单 · 跨天刷新</span>')+'</div>'+
+      '<div class="order-needs">'+needHtml+'</div>'+
+      '<div class="order-reward tiny">奖励：'+rewardText(o.reward)+'</div>'+
+      '<button class="btn sm primary block" data-act="order-claim" data-i="'+i+'" '+((!can||o.claimed)?'disabled':'')+'>'+(o.claimed?'已完成':(can?'交付并领取':'材料不足'))+'</button></div>';
+  }).join('')+'</div>';
+}
+function renderShop(){
+  ensureShop();
+  const stage=shopStage();
+  const tabs='<div class="shop-tabs">'+SHOP_TABS.map(t=>
+    '<button class="shop-tab'+(shopTab===t.id?' on':'')+'" data-act="shop-tab" data-tab="'+t.id+'">'+icon(t.ic)+'<span>'+t.name+'</span></button>').join('')+'</div>';
+  let body='';
+  if(shopTab==='emergency'||shopTab==='bulk'||shopTab==='rare') body=renderShopCatalog(shopTab,stage);
+  else if(shopTab==='sell') body=renderShopSell();
+  else body=renderShopOrders();
+  const desc=SHOP_TABS.find(t=>t.id===shopTab).desc;
+  return '<div class="card shop-card"><div class="card-h">'+mi('coin','var(--gold)')+'<h2>交易行</h2>'+
+    '<span class="tag">'+todayStr()+' · 每日重置</span></div>'+tabs+
+    '<div class="shop-tab-desc tiny muted">'+desc+'</div>'+body+
+    '<div class="tiny muted shop-note">红线：交易行不出售基础搓弹设备、采矿设备、Boss 模具与关键图纸，这些仍需搜刮/Boss 获取；稀缺品每日限量，订单按 R1/R2 进度解锁。</div></div>';
+}
+function renderDailyCard(){
+  ensureDaily();
+  const d=S.daily;
+  const adDone=d.adClaimed>=DAILY_AD.max;
+  const playPct=Math.min(100,(d.playSec/PLAY_TIERS[2].sec)*100);
+  const tierHtml=PLAY_TIERS.map(t=>{
+    const claimed=!!d.playClaimed[t.id];
+    const reach=d.playSec>=t.sec;
+    const cls=claimed?'':(reach?'primary':'');
+    const label=claimed?'已领取':(reach?('领取 +'+t.gems+'💎'):(t.name+' · '+t.gems+'💎'));
+    return '<button class="btn sm '+(claimed?'ghost':cls)+'" data-act="play-claim" data-id="'+t.id+'" '+((claimed||!reach)?'disabled':'')+'>'+label+'</button>';
+  }).join('');
+  const achDone=ACHIEVEMENTS.filter(a=>S.ach.claimed[a.id]).length;
+  return '<div class="card daily-card"><div class="card-h">'+mi('gift','var(--gold)')+'<h2>每日补给</h2><span class="tag">免费钻石 · 每日重置</span></div>'+
+    '<div class="daily-ad-row"><div class="daily-ad-info"><b>看广告领钻石</b>'+
+      '<div class="small muted">每次 +'+DAILY_AD.gems+'💎，每日 '+DAILY_AD.max+' 次共 '+DAILY_AD.max*DAILY_AD.gems+'💎；测试模拟广告，不产生真实扣费，中途跳过不发奖。</div></div>'+
+      '<button class="btn sm '+(adDone?'ghost':'toxic')+'" data-act="daily-ad" '+(adDone?'disabled':'')+'>'+(adDone?('今日已领完 '+d.adClaimed+'/'+DAILY_AD.max):('看广告 +'+DAILY_AD.gems+'💎（'+d.adClaimed+'/'+DAILY_AD.max+'）'))+'</button></div>'+
+    '<div class="daily-play"><div class="dp-head"><b>今日游玩时长</b><span class="num">'+fmtClock(d.playSec)+' / 30:00</span></div>'+
+      '<div class="bar"><i style="width:'+playPct+'%"></i></div>'+
+      '<div class="dp-tiers">'+tierHtml+'</div>'+
+      '<div class="tiny faint">页面保持可见且处于游戏中才累计；后台/锁屏不计时。正式版以服务器时间为准，防止改本机时间。</div></div>'+
+    '<button class="btn block ghost" data-act="ach-open">🏆 成就列表（已领取 '+achDone+'/'+ACHIEVEMENTS.length+'，成就钻石一次性领取）</button></div>';
+}
+function openAchievements(){
+  const rows=ACHIEVEMENTS.map(a=>{
+    const st=achState(a);
+    const pct=Math.min(100,st.cur/a.target*100);
+    const btn=st.claimed
+      ? '<button class="btn sm ghost" disabled>已领取</button>'
+      : '<button class="btn sm primary" data-act="ach-claim" data-id="'+a.id+'" '+(st.done?'':'disabled')+'>'+(st.done?('领取 +'+a.gem+'💎'):('+'+a.gem+'💎'))+'</button>';
+    return '<div class="ach-row '+(st.claimed?'claimed':'')+'"><div class="ach-main"><b>'+a.name+' <span class="ach-gem">+'+a.gem+'💎</span></b>'+
+      '<div class="small muted">'+a.desc+'</div>'+
+      '<div class="ach-prog"><div class="bar"><i style="width:'+pct+'%"></i></div><span class="num">'+st.cur+'/'+a.target+'</span></div></div>'+btn+'</div>';
+  }).join('');
+  modal('<h3>'+icon('star')+' 成就列表</h3><div class="small muted">成就奖励为一次性钻石，领取后不可重复获得；进度从现有存档统计派生。</div><div class="ach-list">'+rows+'</div>',
+    [{label:'关闭',act:'close-modal',cls:'ghost'}]);
 }
 function renderGachaEntry(){
   const bpCount=Object.keys(S.bp||{}).length;
   return '<div class="card gacha-entry"><div class="card-h">'+mi('star','var(--gold)')+'<h2>废土蓝图补给</h2>'+
     '<span class="tag">钻石 '+fmt(S.gems)+' · 碎片 '+fmt(S.shards||0)+' · 图鉴 '+bpCount+'/'+BLUEPRINTS.length+'</span></div>'+
-    '<div class="small muted">抽蓝图获得永久属性（伤害/射速/暴击/穿透/弹丸/采集/瓶盖等），重复蓝图自动转碎片。蓝图不产出搓弹设备与模具，前期仍需走「拆解→买弹→搜刮→掉设备」主循环。</div>'+
+    '<div class="small muted">抽蓝图获得永久属性（伤害/射速/暴击/穿透/弹丸/采集/金币等），每张蓝图只解锁一次，重复蓝图自动转碎片。蓝图不产出搓弹设备与模具，前期仍需走「拆解→买弹→搜刮→掉设备」主循环。</div>'+
     '<div class="ge-row">'+
       '<button class="btn primary" data-act="gacha-open">🎴 蓝图抽卡（10 钻/单抽 · 90 钻/十连）</button>'+
       '<button class="btn toxic" data-act="iap-open">💎 钻石礼包 / 首充保底</button>'+
@@ -1270,14 +2114,20 @@ function renderGachaEntry(){
 }
 function renderBase(){
   const wrap=$('#baseWrap');
-  let html=renderGachaEntry();
+  let html=renderDailyCard();
+  html+=renderGachaEntry();
   html+=renderShop();
-  html+='<div class="card"><div class="card-h">'+mi('home','var(--amber2)')+'<h2>仓库</h2><span class="tag">'+Object.keys(ITEMS).length+' 种物资</span></div>';
-  html+='<div class="warehouse">'+Object.keys(ITEMS).map(k=>{
+  const whItem=k=>{
     const it=ITEMS[k], n=S.mats[k]||0;
     return '<div class="wh-item" style="'+(n?'':'opacity:.45')+'"><span class="cnt num">'+fmt(n)+'</span>'+
       '<div class="mi" style="color:'+it.c+'">'+icon(it.ic)+'</div><b>'+it.n+'</b></div>';
-  }).join('')+'</div></div>';
+  };
+  const activeKeys=Object.keys(ITEMS).filter(k=>!FUTURE_MATS.has(k));
+  const futureKeys=Object.keys(ITEMS).filter(k=>FUTURE_MATS.has(k));
+  html+='<div class="card"><div class="card-h">'+mi('home','var(--amber2)')+'<h2>仓库</h2><span class="tag">'+activeKeys.length+' 种当前物资</span></div>';
+  html+='<div class="warehouse">'+activeKeys.map(whItem).join('')+'</div>';
+  html+='<div class="tiny faint" style="margin:10px 0 6px">后续版本材料（当前版本暂无加工用途，先存放）</div>';
+  html+='<div class="warehouse future-wh">'+futureKeys.map(whItem).join('')+'</div></div>';
 
   html+='<div class="card"><div class="card-h">'+mi('chest','var(--gold)')+'<h2>补给宝箱</h2></div>';
   html+='<div class="grid3">'+CHESTS.map(c=>
@@ -1291,8 +2141,8 @@ function renderBase(){
     '<button class="btn sm '+(S.settings.vibrate?'toxic':'ghost')+'" data-act="toggle-vibrate">'+(S.settings.vibrate?'开启':'关闭')+'</button></div>';
   html+='<div class="switch-row"><span>手动保存</span><button class="btn sm" data-act="save-now">立即保存</button></div>';
   html+='<div class="switch-row"><span>重新观看新手教程</span><button class="btn sm primary" data-act="tut-replay">重播教程</button></div>';
-  html+='<div class="switch-row"><span>重置存档（不可恢复，旧 V2 存档不迁移）</span><button class="btn sm danger" data-act="reset-save">重置</button></div>';
-  html+='<div class="tiny faint" style="margin-top:8px">存档 key：'+SAVE_KEY+' · 本地浏览器存储 · V4.2 引导·蓝图·补给版</div></div>';
+  html+='<div class="switch-row"><span>重置存档（清空当前浏览器存档，不可恢复）</span><button class="btn sm danger" data-act="reset-save">重置</button></div>';
+  html+='<div class="tiny faint" style="margin-top:8px">进度自动保存在本浏览器；清除浏览器站点数据会丢失存档，建议定期使用「立即保存」。普通生产仅在页面打开时推进（切到后台按真实时间少量补算，单次最多 5 秒），关闭页面后不补算；研发计时按真实时间计算，关闭页面后仍会完成。</div></div>';
 
   html+='<div class="coming">守城演习、商人订单、派遣小队、iPad 横屏 rail 与离线收益为后续版本内容。</div>';
   wrap.innerHTML=html;
@@ -1304,7 +2154,7 @@ function jumpExpedition(rid){
   closeModal();
   switchTab('expedition');
   const r=REGIONS.find(x=>x.id===rid);
-  toast('已定位「'+(r?r.name:'出城搜刮')+'」：'+(rid===1?'击败 R1 Boss 获取基础搓弹设备与 T2/T3 模具':'击败 R2 Boss 获取采矿冶炼设备与 T4/T5 模具'),'good');
+  toast('已定位「'+(r?r.name:'出城搜刮')+'」：'+(rid===1?'首次击倒首领即可解锁 T2/T3':'首次击倒首领可领取区域奖励'),'good');
   setTimeout(()=>{
     const el=document.querySelector('[data-region-card="'+rid+'"]');
     if(el){
@@ -1317,27 +2167,35 @@ function jumpExpedition(rid){
 
 /* ---------------- V4.2 分步新手教程（遮罩不挡按钮，可跳过/重播） ---------------- */
 const TUT_STEPS=[
-  {tab:'factory', sel:'[data-act="station-boost"][data-id="recycle"]', title:'① 开局只有拆解台', text:'所有工位都锁着。拆解台每 4 秒产出废金属，点「点击加速 +20%」可加快进度，废金属是前期唯一现金来源。'},
-  {tab:'base', sel:'[data-act="sell-scrap"][data-n="all"]', title:'② 卖废金属换金币', text:'切到基地「交易行」，把废金属全部出售（5 金/个）。金币用于买子弹和原料包，不会白给。'},
-  {tab:'base', sel:'[data-id="ammoT1x10"]', title:'③ 买 T1 小子弹', text:'在交易行购买 T1 小子弹（10 发 52 金，单盒 6 金）。没有子弹无法出城搜刮，这是新手循环的关键一环。'},
-  {tab:'expedition', sel:'[data-act="start-exp"][data-rid="1"]', title:'④ 出城搜刮 R1', text:'在搜刮页选择 R1 废弃居民区，点「出发搜刮」。R1 已调低难度，约 20–30 发即可通关。'},
-  {tab:'expedition', sel:null, title:'⑤ 撤退与弹尽立即结算', text:'战斗中可点左上「撤退」；子弹打光也会自动紧急撤离。两种情况都立即结算，已捡到的物资全部带回，只损失已发射的弹药，不需要走到地图左侧。'},
-  {tab:'expedition', sel:'[data-region-card="1"]', title:'⑥ Boss 首杀掉设备', text:'R1 Boss 首杀保底掉落「基础搓弹设备」、T2/T3 模具、旧冲床零件和 20 发子弹。R2 Boss 才掉采矿冶炼设备，矿场后期开放。'},
-  {tab:'factory', sel:'[data-act="fseg"][data-v="assembly"]', title:'⑦ 解锁制作与总装', text:'拿到基础搓弹设备后，手动冲压/火药/底火/弹头/总装台全部解锁。用交易行买的原料包做出弹壳、火药、底火、弹头，再到「弹药总装」合成 T1 子弹。'},
-  {tab:'research', sel:'#researchWrap', title:'⑧ 研发台何时开放', text:'研发/工艺线要等 R1 首杀掉 T3 步枪弹模具后才开放；在此之前会显示明确解锁条件，不会让你提前进入。'},
-  {tab:'base', sel:'[data-act="gacha-open"]', title:'⑨ 蓝图抽卡与礼包', text:'基地顶部「废土蓝图补给」可用钻石抽永久属性蓝图（伤害/射速/暴击/穿透/弹丸/采集等），重复卡转碎片，有保底。钻石来自首通和礼包；前期没钻石不影响主循环。'},
-  {tab:'base', sel:null, title:'⑩ 教程结束', text:'循环记住：拆解 → 卖废金属 → 买子弹/原料 → 搜刮 R1 → 掉设备 → 自己搓弹。随时可在基地「设置与存档」里重播本教程。'}
+  {tab:'factory', sel:'[data-act="station-boost"][data-id="recycle"]', title:'① 开局只有拆解台', text:'所有工位都锁着。拆解台会持续产出废金属，点「点击加速 +20%」可加快进度；废金属是前期主要金币来源。'},
+  {tab:'base', sel:'[data-act="shop-sell"][data-id="scrap"][data-n="all"]', title:'② 卖废金属换金币', text:'切到基地「交易行」，在「出售」页把废金属全部出售（1 金币/个）。金币用于买子弹和原料包。'},
+  {tab:'base', sel:'[data-act="shop-buy"][data-id="em_t1_10"]', title:'③ 买 T1 小子弹', text:'在交易行购买 T1 小子弹（10 发 58 金币，单盒 8 金币；新档已送 30 发）。没有子弹无法出城搜刮。'},
+  {tab:'expedition', sel:'[data-act="start-exp"][data-rid="1"]', title:'④ 出城搜刮 R1', text:'在搜刮页选择 R1 废弃居民区，点「出发搜刮」。R1 是前期区域，游荡者持续刷新。可以随时返回，自动开火，也可以点击目标补射。'},
+  {tab:'expedition', sel:null, title:'⑤ 持续采集与返回', text:'目标会循环刷新，场上未清完也会继续刷新。可点左上「返回」，补给耗尽或切到后台也会自动结算，已拾取物资全部带回。'},
+  {tab:'expedition', sel:'[data-region-card="1"]', title:'⑥ 首领里程碑奖励', text:'R1 首次击倒首领即可领取「基础搓弹设备」、T2/T3 模具、旧冲床零件和子弹。R2 加油站街区的 Boss 才掉落采矿冶炼设备，矿场后期开放。'},
+  {tab:'factory', sel:'[data-act="fseg"][data-v="assembly"]', title:'⑦ 解锁制作与总装', text:'拿到基础搓弹设备后，手动冲压/火药/底火/弹头/总装台全部解锁。用交易行买的原料包做出弹壳、火药、底火、弹头，再到「弹药总装」合成 T1 小子弹。'},
+  {tab:'research', sel:'#researchWrap', title:'⑧ 研发台何时开放', text:'研发/工艺线要等 R1 首次击倒首领获得 T3 步枪弹模具后才开放；在此之前会显示明确解锁条件，不会让你提前进入。'},
+  {tab:'base', sel:'[data-act="gacha-open"]', title:'⑨ 蓝图、礼包与免费钻石', text:'基地「每日补给」可看广告领钻石（每日 5 次）、领游玩时长奖励、做成就拿钻石；「废土蓝图补给」用钻石抽永久属性蓝图，重复卡转碎片，有保底。钻石也来自首领里程碑和礼包；蓝图不产出设备模具，前期没钻石也不影响主循环。'},
+  {tab:'base', sel:null, title:'⑩ 教程结束', text:'循环记住：拆解 → 卖废金属 → 买子弹/原料 → 搜刮 R1 → 掉设备 → 自己搓弹。随时可在基地「设置与存档」重播本教程，右下角也有引导入口。'}
 ];
 let tutIdx=-1, tutBound=false;
-function startTutorial(){ tutIdx=0; renderTut(); }
+function updateTutFab(){
+  const fab=$('#tutFab'); if(!fab) return;
+  const inBattle=(typeof B!=='undefined'&&B&&B.active);
+  fab.style.display=(!S.tutDone && tutIdx<0 && !inBattle)?'flex':'none';
+}
+function startTutorial(){ tutIdx=0; updateTutFab(); renderTut(); }
 function endTutorial(done){
   tutIdx=-1;
   const root=$('#tutRoot'); if(root) root.innerHTML='';
   if(done){ S.tutDone=true; save(); }
+  updateTutFab();
 }
 function renderTut(){
   const step=TUT_STEPS[tutIdx];
   if(!step){ endTutorial(true); return; }
+  if(step.tab==='base' && tutIdx===1) shopTab='sell';
+  if(step.tab==='base' && tutIdx===2) shopTab='emergency';
   if(step.tab) switchTab(step.tab);
   const root=$('#tutRoot');
   const dots=TUT_STEPS.map((_,i)=>'<i class="'+(i===tutIdx?'on':'')+'"></i>').join('');
@@ -1396,22 +2254,22 @@ function bpSummaryHtml(){
   const d=derived();
   const items=[['伤害加成','+'+Math.round((d.dmgMult-1)*100)+'%'],['射速加成','+'+Math.round((d.rateMult-1)*100)+'%'],
     ['暴击率',Math.round(d.crit*100)+'%'],['暴击伤害','×'+d.critMult.toFixed(2)],['穿透','+'+d.pierceBonus+' 层'],
-    ['弹丸','+'+d.pelletBonus+' 发'],['拆解速度','+'+Math.round(d.gatherMult*100)+'%'],['瓶盖收益','+'+Math.round(d.coinMult*100)+'%'],
-    ['广告奖励','+'+Math.round(d.adMult*100)+'%'],['通关钻石','+'+d.gemFind]];
+    ['弹丸','+'+d.pelletBonus+' 发'],['拆解速度','+'+Math.round(d.gatherMult*100)+'%'],['金币收益','+'+Math.round(d.coinMult*100)+'%'],
+    ['广告奖励','+'+Math.round(d.adMult*100)+'%'],['首领里程碑钻石','+'+d.gemFind]];
   return items.map(([k,v])=>'<div class="kv"><span>'+k+'</span><b class="good">'+v+'</b></div>').join('');
 }
 function openGacha(){
   const g=S.gacha;
   const bpList=BLUEPRINTS.map(d=>{
     const n=S.bp[d.id]||0;
-    return '<div class="bp-card rar-'+d.rar+'" style="'+(n?'':'opacity:.55')+'"><span class="bp-lv">×'+n+'</span>'+
+    return '<div class="bp-card rar-'+d.rar+'" style="'+(n?'':'opacity:.55')+'"><span class="bp-lv '+(n?'owned':'')+'">'+(n?'已拥有':'未获得')+'</span>'+
       '<div class="bp-ic" style="color:'+BP_RARITY[d.rar].c+'">'+icon(d.ic)+'</div>'+
       '<span class="rarity-'+d.rar+'" style="font-size:10px;font-weight:900">'+BP_RARITY[d.rar].n+'</span><b>'+d.name+'</b>'+
       '<div class="bp-desc">'+d.desc+'</div></div>';
   }).join('');
   modal(
     '<h3>'+icon('star')+' 废土蓝图补给</h3>'+
-    '<div class="small muted">蓝图提供永久属性，重复卡自动转碎片。保底：'+GACHA.pitySR+' 抽内必出 SR+（当前 '+g.pitySR+' 抽），'+GACHA.pitySSR+' 抽内必出 SSR（当前 '+g.pitySSR+' 抽）。</div>'+
+    '<div class="small muted">蓝图每张只解锁一次、属性不叠加，重复卡自动转碎片（R '+BP_RARITY.R.shard+' / SR '+BP_RARITY.SR.shard+' / SSR '+BP_RARITY.SSR.shard+' 碎片）。基础概率：R '+BP_RARITY.R.w+'% / SR '+BP_RARITY.SR.w+'% / SSR '+BP_RARITY.SSR.w+'%；'+GACHA.pitySR+' 抽必出 SR+（当前 '+g.pitySR+' 抽），'+GACHA.pitySSR+' 抽必出 SSR（当前 '+g.pitySSR+' 抽）；'+GACHA.shardCost+' 碎片可兑换 1 抽。</div>'+
     '<div class="pity-line">💎 钻石 <b>'+fmt(S.gems)+'</b> · 🧩 碎片 <b>'+fmt(S.shards||0)+'</b>（'+GACHA.shardCost+' 碎片兑换 1 抽）</div>'+
     '<div class="ge-row" style="margin:8px 0">'+
       '<button class="btn primary" data-act="gacha-pull" data-n="1" '+(S.gems>=GACHA.single?'':'disabled')+'>单抽 · '+GACHA.single+'💎</button>'+
@@ -1427,7 +2285,7 @@ function openGacha(){
 function doGachaPull(times,useShard){
   const results=pullGacha(times,useShard);
   if(!results.length){
-    toast(useShard?'碎片不足，重复蓝图可获得碎片':'钻石不足：通关首通、看广告或购买礼包获取','bad');
+    toast(useShard?'碎片不足，重复蓝图可获得碎片':'钻石不足：首次击倒区域首领、看广告或购买礼包获取','bad');
     openGacha(); return;
   }
   modal('<h3>'+icon('star')+' 补给结果 ×'+results.length+'</h3>'+gachaResultHtml(results)+
@@ -1443,7 +2301,7 @@ function openIAP(){
       '<span class="tiny faint">商品 ID：'+p.id+'</span></div>';
   }).join('');
   modal('<h3>'+icon('gem')+' 废土补给礼包</h3>'+
-    '<div class="small muted">当前为<b>模拟支付</b>，不会产生真实扣款；正式版在此接入抖音 <code>tt.requestPayment</code> 或 H5 支付。钻石也可通过 R1/R2 首通免费获得。</div>'+
+    '<div class="small muted">当前为<b>模拟支付</b>，不会产生真实扣款；正式版在此接入抖音 <code>tt.requestPayment</code> 或 H5 支付。钻石也可通过首次击倒 R1/R2 首领免费获得。</div>'+
     '<div class="iap-grid">'+cards+'</div>',
     [{label:'关闭',act:'close-modal',cls:'ghost'},{label:'去抽蓝图',act:'gacha-open',cls:'primary'}]);
 }
@@ -1463,74 +2321,345 @@ function switchTab(t){
 /* ---------------- 战斗：出城搜刮 ---------------- */
 let ZID=1;
 const B={active:false};
+let ZSVG_SEQ=0;
 function zombieSVG(type,boss){
-  const c=ETYPES[type].color;
-  return '<svg viewBox="0 0 48 64" width="100%" height="100%">'+
-    '<circle cx="24" cy="13" r="10" fill="'+c+'"/>'+
-    '<path d="M13 25q11-7 22 0l5 27H8z" fill="'+c+'" opacity=".92"/>'+
-    '<rect x="4" y="27" width="11" height="5.5" rx="2.7" fill="'+c+'"/>'+
-    '<rect x="33" y="27" width="11" height="5.5" rx="2.7" fill="'+c+'"/>'+
-    '<circle cx="20.5" cy="12" r="1.8" fill="#1a1a1a"/><circle cx="27.5" cy="12" r="1.8" fill="#1a1a1a"/>'+
-    '<path d="M20 18q4 3 8 0" stroke="#1a1a1a" stroke-width="1.6" fill="none" stroke-linecap="round"/>'+
-    (boss?'<path d="M14 5l3-4 3 4M28 5l3-4 3 4" stroke="#fbbf24" stroke-width="2" fill="none"/>':'')+
-    '</svg>';
+  // 卡通废土风立绘：渐变明暗 + 统一描边 + 落地投影；佝偻/疾行/重装/Boss 体态与装备差异
+  const uid='zg'+(++ZSVG_SEQ);
+  const pal = type==='runner'
+    ? {skin1:'#d8a079',skin2:'#a86f4e',coat1:'#c05f36',coat2:'#7c3a24',dark:'#4a2418',pants:'#3a332c',eye:'#fde047'}
+    : type==='brute'
+    ? {skin1:'#b9c4d2',skin2:'#7e8a9c',coat1:'#5d6b7e',coat2:'#39424f',dark:'#232a34',pants:'#2b323d',eye:'#fca5a5'}
+    : {skin1:'#b3c99a',skin2:'#7d9668',coat1:'#5a6e4c',coat2:'#38472f',dark:'#26301f',pants:'#2a3128',eye:'#fde047'};
+  const eye=boss?'#ff5a4e':pal.eye;
+  const outline='rgba(12,16,12,.55)';
+  const lean = type==='runner' ? 'rotate(-9 24 42)' : type==='walker' ? 'rotate(4 24 42)' : 'rotate(0 24 42)';
+  const broad = type==='brute' ? 1.16 : 1;
+  const defs='<defs>'+
+    '<linearGradient id="'+uid+'s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+pal.skin1+'"/><stop offset="1" stop-color="'+pal.skin2+'"/></linearGradient>'+
+    '<linearGradient id="'+uid+'c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+pal.coat1+'"/><stop offset="1" stop-color="'+pal.coat2+'"/></linearGradient>'+
+    '<linearGradient id="'+uid+'m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#aeb9c8"/><stop offset="1" stop-color="#5b6675"/></linearGradient>'+
+    '<radialGradient id="'+uid+'sh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="rgba(0,0,0,.5)"/><stop offset="1" stop-color="rgba(0,0,0,0)"/></radialGradient></defs>';
+  // 腿（带裤褶与靴子）
+  const legs=
+    '<g class="z-leg"><path d="M16 42h7l-1.2 15h-5.6z" fill="'+pal.pants+'" stroke="'+outline+'" stroke-width="1"/>'+
+    '<path d="M15 55.5h9.5l1 4.5h-11z" fill="#151a16" stroke="'+outline+'" stroke-width=".8"/><path d="M17.5 45l4 0" stroke="rgba(255,255,255,.08)" stroke-width="1.2"/></g>'+
+    '<g class="z-leg r"><path d="M25 42h7l-.2 15h-5.6z" fill="'+pal.pants+'" stroke="'+outline+'" stroke-width="1"/>'+
+    '<path d="M24.5 55.5h9.5l.6 4.5H24z" fill="#10140f" stroke="'+outline+'" stroke-width=".8"/><path d="M26.5 45l4 0" stroke="rgba(255,255,255,.08)" stroke-width="1.2"/></g>';
+  // 手臂（前伸佝偻感）
+  const arms= type==='brute'
+    ? '<path d="M12 30q-5 4-4 11l5 1q-1-5 3-8z" fill="url(#'+uid+'c)" stroke="'+outline+'" stroke-width="1.2"/><circle cx="9.5" cy="43" r="3.4" fill="url(#'+uid+'s)" stroke="'+outline+'" stroke-width="1"/>'+
+      '<path d="M36 30q5 4 4 11l-5 1q1-5-3-8z" fill="url(#'+uid+'c)" stroke="'+outline+'" stroke-width="1.2"/><circle cx="38.5" cy="43" r="3.4" fill="url(#'+uid+'s)" stroke="'+outline+'" stroke-width="1"/>'
+    : '<path d="M13 30q-6 3-7 10l4.5 1.5q1-5 5-7z" fill="url(#'+uid+'c)" stroke="'+outline+'" stroke-width="1.2"/><circle cx="7.5" cy="41.5" r="3" fill="url(#'+uid+'s)" stroke="'+outline+'" stroke-width="1"/>'+
+      '<path d="M35 30q6 3 7 10l-4.5 1.5q-1-5-5-7z" fill="url(#'+uid+'c)" stroke="'+outline+'" stroke-width="1.2"/><circle cx="40.5" cy="41.5" r="3" fill="url(#'+uid+'s)" stroke="'+outline+'" stroke-width="1"/>';
+  // 躯干（破外套 + 阴影 + 衣襟）
+  const torso=
+    '<path d="M13 27q11-7 22 0l4 20q-15 7-30 0z" fill="url(#'+uid+'c)" stroke="'+outline+'" stroke-width="1.4"/>'+
+    '<path d="M24 28v20" stroke="'+pal.dark+'" stroke-width="1.4" opacity=".8"/>'+
+    '<path d="M18 29l6 6 6-6" fill="none" stroke="'+pal.dark+'" stroke-width="1.6" stroke-linecap="round"/>'+
+    '<path d="M12.5 44l4 2 3-2 3 3 3-3 3 2 4-2" fill="none" stroke="'+pal.dark+'" stroke-width="1.2" opacity=".7"/>'+
+    '<path d="M15 33q3 2 6 1" stroke="rgba(255,255,255,.10)" stroke-width="1.4" fill="none"/>';
+  // 重装护甲
+  const armor= type==='brute'
+    ? '<g><path d="M14 30h20l2 13q-12 5-24 0z" fill="url(#'+uid+'m)" stroke="#232a34" stroke-width="1.4"/>'+
+      '<rect x="22.5" y="30" width="3" height="13" fill="#39424f"/><circle cx="18" cy="35" r="1.3" fill="#c7d2e0"/><circle cx="30" cy="35" r="1.3" fill="#c7d2e0"/>'+
+      '<path d="M10 29q4-5 9-2l-1 6q-5 1-8-4z" fill="url(#'+uid+'m)" stroke="#232a34" stroke-width="1.2"/>'+
+      '<path d="M38 29q-4-5-9-2l1 6q5 1 8-4z" fill="url(#'+uid+'m)" stroke="#232a34" stroke-width="1.2"/></g>'
+    : '';
+  // 头部
+  const head=
+    '<circle cx="24" cy="18.5" r="9" fill="url(#'+uid+'s)" stroke="'+outline+'" stroke-width="1.1"/>'+
+    '<path d="M15.2 17q1.2-8.5 8.8-8.5T32.8 17q-3.6-2.6-8.8-2.6T15.2 17z" fill="'+(type==='runner'?'#3a2c22':'#2b3328')+'" stroke="'+outline+'" stroke-width=".8"/>'+
+    (type==='runner'?'<path d="M15 15.5q9-4 18 0l-1 3q-8-3-16 0z" fill="#b45309" stroke="#5c2d20" stroke-width=".8"/>':'')+
+    (type==='brute'?'<path d="M14 14.5q10-7 20 0l-1.6 3.4q-8.4-4.2-16.8 0z" fill="url(#'+uid+'m)" stroke="#232a34" stroke-width="1.2"/><rect x="13.4" y="15" width="4" height="5" rx="1.4" fill="#5b6675" stroke="#232a34" stroke-width=".8"/><rect x="30.6" y="15" width="4" height="5" rx="1.4" fill="#5b6675" stroke="#232a34" stroke-width=".8"/>':'')+
+    '<ellipse cx="20.3" cy="19" rx="2.1" ry="1.7" fill="#1a1410"/><ellipse cx="27.7" cy="19" rx="2.1" ry="1.7" fill="#1a1410"/>'+
+    '<circle cx="20.6" cy="18.8" r="1.05" fill="'+eye+'"/><circle cx="27.4" cy="18.8" r="1.05" fill="'+eye+'"/>'+
+    '<path d="M21 24.2q3 2.2 6 0" stroke="#33241c" stroke-width="1.5" fill="none" stroke-linecap="round"/>'+
+    '<rect x="22.6" y="24.4" width="2.8" height="1.6" rx=".6" fill="#e7e0cf" opacity=".85"/>';
+  // Boss 识别装饰：金冠角 + 红眼 + 肩刺 + 破披风
+  const bossDecor= boss
+    ? '<path d="M12 28q-6 8-5 20l8-3q-1-9 3-15z" fill="#7f1d1d" stroke="#450a0a" stroke-width="1.1"/>'+
+      '<path d="M13 10l2.6-6 3.2 4.2L24 3l5.2 5.2L32.4 4l2.6 6z" fill="#fbbf24" stroke="#92400e" stroke-width="1.1" stroke-linejoin="round"/>'+
+      '<circle cx="24" cy="11.5" r="1.7" fill="#ef4444" stroke="#7f1d1d" stroke-width=".7"/>'+
+      '<path d="M10 28l-3-5 6 2zM38 28l3-5-6 2z" fill="#cbd5e1" stroke="#39424e" stroke-width=".9"/>'
+    : '';
+  // 武器差异：游荡者锈管 / 疾行体短刀 / 重装体铁锤 / Boss 钉锤
+  const weapon = boss
+    ? '<g><path d="M40 44L45 27" stroke="#5b3a22" stroke-width="3" stroke-linecap="round"/><circle cx="45.5" cy="23" r="5" fill="url(#'+uid+'m)" stroke="#232a34" stroke-width="1.2"/><path d="M45.5 15.6v3M52.4 23h-3M50.4 18.1l-2.1 2.1M40.6 18.1l2.1 2.1" stroke="#cbd5e1" stroke-width="1.6" stroke-linecap="round"/></g>'
+    : type==='brute'
+    ? '<g><path d="M39.5 44L44 28" stroke="#6b4a2f" stroke-width="3.2" stroke-linecap="round"/><rect x="37.5" y="20.5" width="13.5" height="7.5" rx="1.6" fill="url(#'+uid+'m)" stroke="#232a34" stroke-width="1.2"/><path d="M41 20.5v7.5M47.5 20.5v7.5" stroke="#39424e" stroke-width="1"/></g>'
+    : type==='runner'
+    ? '<g><path d="M40 42l4.5-12 2.2 1-3.6 11.5z" fill="#d7dee9" stroke="#39424e" stroke-width=".9"/><path d="M38.8 42.2l3.2 1.3" stroke="#5b3a22" stroke-width="2.4" stroke-linecap="round"/></g>'
+    : '<g><path d="M40 43L44.5 28" stroke="#8a6a4a" stroke-width="3.4" stroke-linecap="round"/><path d="M43.4 30.5l2.6-1.4" stroke="#5c4326" stroke-width="2.4" stroke-linecap="round"/></g>';
+  return '<svg viewBox="0 0 48 64" width="100%" height="100%" style="overflow:visible">'+defs+
+    '<ellipse cx="24" cy="61.5" rx="16" ry="3.4" fill="url(#'+uid+'sh)"/>'+
+    legs+
+    '<g class="z-body"><g transform="'+lean+' scale('+broad+') translate('+(boss?-1.2:0)+',0)">'+
+      bossDecor+arms+torso+armor+weapon+head+
+    '</g></g></svg>';
 }
+function sceneSVG(rid){
+  // 竖屏优先的分层内联 SVG（720×720）：关键地标集中在中部安全区，宽屏 slice 居中裁切
+  // 黑暗玻璃窗户：无暖光，按确定性哈希生成裂纹/木板/破洞/冷色月光反射
+  const wins=(x0,y0,cols,rows,gx,gy,skip)=>{
+    let s='';
+    const hit=(x,y)=> (skip||[]).some(z=> x<z.x+z.w && x+13>z.x && y<z.y+z.h && y+17>z.y);
+    for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
+      const h=(r*31+c*17+x0*7)%11;
+      const x=x0+c*gx, y=y0+r*gy;
+      if(hit(x,y)) continue; // 门/门套/阳台/空调预留区：不画窗，杜绝穿门重叠
+      s+='<rect x="'+x+'" y="'+y+'" width="13" height="17" rx="1.5" fill="#0e1512" stroke="#22302a" stroke-width="1"/>';
+      s+='<path d="M'+(x+2)+' '+(y+2)+'h4l-4 6z" fill="rgba(150,180,200,.10)"/>';
+      if(h<2){ // 木板封窗
+        s+='<path d="M'+(x-1)+' '+(y+5.5)+'l15 -4M'+(x-1)+' '+(y+12.5)+'l15 -4" stroke="#6b5136" stroke-width="2.6" stroke-linecap="round"/>';
+        s+='<circle cx="'+(x+2)+'" cy="'+(y+4.5)+'" r=".8" fill="#3a2c1c"/><circle cx="'+(x+11)+'" cy="'+(y+10.5)+'" r=".8" fill="#3a2c1c"/>';
+      }else if(h<4){ // 裂纹
+        s+='<path d="M'+(x+7)+' '+(y+1)+'l-3 6 4 3-3 6M'+(x+4)+' '+(y+7)+'l-3 1M'+(x+8)+' '+(y+10)+'l3 2" fill="none" stroke="rgba(180,200,210,.32)" stroke-width=".9"/>';
+      }else if(h===4){ // 破洞
+        s+='<path d="M'+(x+2)+' '+(y+3)+'l4 -2 4 3-1 5-4 3-4-3z" fill="#05080a"/>';
+      }else if(h===5){ // 冷色月光反射
+        s+='<path d="M'+(x+2)+' '+(y+14)+'l9 -9" stroke="rgba(170,200,220,.22)" stroke-width="1.4"/>';
+      }
+    }
+    return s;
+  };
+  if(rid===2){
+    return '<svg viewBox="0 0 720 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+
+      '<defs><linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#57422e"/><stop offset=".55" stop-color="#2a2117"/><stop offset="1" stop-color="#14100b"/></linearGradient></defs>'+
+      '<rect width="720" height="720" fill="url(#sky2)"/><circle cx="540" cy="96" r="40" fill="#e8c98a" opacity=".16"/>'+
+      // 远景油罐与楼体（边缘允许被 slice 裁切，仅作背景）
+      '<rect x="470" y="238" width="86" height="120" rx="24" fill="#3a4148"/><ellipse cx="513" cy="240" rx="43" ry="12" fill="#4b5560"/><rect x="496" y="198" width="9" height="44" fill="#2c333a"/><rect x="522" y="198" width="9" height="44" fill="#2c333a"/>'+
+      '<rect x="150" y="250" width="120" height="210" fill="#272e28"/>'+wins(164,272,3,5,34,34)+
+      // 便利店（集中在竖屏安全区 x≈150–330）：褪色手绘招牌 + 锈迹 + 熄灯
+      '<rect x="150" y="330" width="180" height="178" rx="8" fill="#2e3833"/>'+
+      '<rect x="150" y="330" width="180" height="34" fill="#6e3a22" stroke="#432415" stroke-width="2"/>'+
+      '<text x="241" y="354" text-anchor="middle" font-size="19" font-weight="900" fill="#2a1a10" font-family="sans-serif" opacity=".55">废土便利店</text>'+
+      '<text x="240" y="353" text-anchor="middle" font-size="19" font-weight="900" fill="#d8c9a4" font-family="sans-serif" opacity=".82">废土便利店</text>'+
+      '<path d="M160 334h18l-4 8h-16zM286 352h22l-3 10h-20z" fill="#4a2a18" opacity=".7"/><circle cx="166" cy="331" r="2.4" fill="#241a12"/><circle cx="314" cy="331" r="2.4" fill="#241a12"/>'+
+      '<rect x="164" y="380" width="96" height="82" rx="4" fill="#141d18" stroke="#3d4d44" stroke-width="3"/>'+
+      '<path d="M164 404l96-14M164 430l96-14" stroke="#5d4830" stroke-width="7" opacity=".9"/>'+
+      '<rect x="268" y="386" width="50" height="122" rx="4" fill="#141d18" stroke="#3d4d44" stroke-width="3"/>'+
+      '<rect x="274" y="392" width="38" height="110" rx="3" fill="#1c2620"/>'+
+      '<rect x="279" y="399" width="28" height="66" rx="2" fill="#0e1512" stroke="#33423a" stroke-width="1.6"/>'+
+      '<circle cx="306" cy="462" r="2.2" fill="#8a7440"/>'+
+      // 加油站雨棚（x≈345–570）：褪色漆面、锈斑、无照明
+      '<rect x="345" y="296" width="225" height="28" rx="7" fill="#7c5526" stroke="#4d3415" stroke-width="2"/><rect x="345" y="320" width="225" height="9" fill="#573a18"/>'+
+      '<text x="458" y="317" text-anchor="middle" font-size="17" font-weight="900" fill="#2c1f0e" font-family="sans-serif" opacity=".5">废土加油站</text>'+
+      '<text x="457" y="316" text-anchor="middle" font-size="17" font-weight="900" fill="#d9c89a" font-family="sans-serif" opacity=".8">废土加油站</text>'+
+      '<path d="M356 299h26l-6 9h-22zM520 318h34l-5 9h-30z" fill="#4a2f14" opacity=".65"/>'+
+      '<circle cx="372" cy="327" r="3" fill="#2a2118"/><circle cx="457" cy="327" r="3" fill="#2a2118"/><circle cx="542" cy="327" r="3" fill="#2a2118"/>'+
+      '<rect x="358" y="329" width="12" height="179" fill="#4a463f"/><rect x="545" y="329" width="12" height="179" fill="#4a463f"/>'+
+      // 加油机（屏幕暗淡、管线破损）
+      [380,486].map(x=>'<g><rect x="'+x+'" y="408" width="52" height="96" rx="8" fill="#9aa6b2" stroke="#475569" stroke-width="3"/>'+
+        '<rect x="'+(x+8)+'" y="420" width="36" height="26" rx="3" fill="#0c120e"/><text x="'+(x+26)+'" y="439" text-anchor="middle" font-size="13" font-weight="900" fill="#5d8a68" opacity=".8">92</text>'+
+        '<rect x="'+(x+10)+'" y="454" width="32" height="36" rx="3" fill="#7d8a99"/><path d="M'+(x+52)+' 430q20 6 12 42" stroke="#1f2937" stroke-width="5" fill="none"/><path d="M'+(x+14)+' 462l10 0M'+(x+14)+' 470l18 0" stroke="rgba(0,0,0,.25)" stroke-width="2"/></g>').join('')+
+      // 地面与车道
+      '<rect x="0" y="508" width="720" height="212" fill="#221d16"/><rect x="0" y="508" width="720" height="7" fill="#3a3328"/>'+
+      '<path d="M0 590h720" stroke="#a16207" stroke-width="5" stroke-dasharray="48 34" opacity=".7"/>'+
+      // 前景废墟（剪影，允许出血）
+      '<path d="M0 720v-30l70-16 60 18 90-22 80 20 120-16 90 22 130-20 80 18v26z" fill="#0c0f0b"/>'+
+      '<path d="M180 690l16-20 18 20zM500 694l20-24 22 24z" fill="#1a221b"/>'+
+    '</svg>';
+  }
+  return '<svg viewBox="0 0 720 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+
+    '<defs><linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#39463f"/><stop offset=".55" stop-color="#1d2720"/><stop offset="1" stop-color="#0e140f"/></linearGradient></defs>'+
+    '<rect width="720" height="720" fill="url(#sky1)"/><circle cx="128" cy="92" r="38" fill="#c7d6e2" opacity=".10"/><circle cx="116" cy="82" r="34" fill="#1d2720" opacity=".55"/>'+
+    // 远景居民楼群（全部黑暗窗户，无暖光；门窗/阳台/空调预留区不画窗）
+    '<rect x="-10" y="210" width="170" height="300" fill="#26302a"/>'+wins(12,232,4,6,36,36)+
+    '<rect x="176" y="150" width="210" height="360" fill="#232c26"/>'+
+      // B2 上部楼层 6 行（y172–352），预留空调/阳台区
+      wins(194,172,5,6,38,36,[
+        {x:322,y:228,w:38,h:30},    // 空调外机 1
+        {x:192,y:340,w:44,h:32},    // 空调外机 2
+        {x:196,y:282,w:138,h:32}    // 破损阳台
+      ])+
+      // B2 一楼窗（与单元门同层 y432），门预留区收紧为门套+台阶两块
+      wins(194,432,5,1,38,36,[
+        {x:248,y:414,w:66,h:94},    // B2 门套（中心 x281）
+        {x:242,y:502,w:78,h:12}     // B2 台阶
+      ])+
+    '<rect x="398" y="196" width="180" height="314" fill="#26302a"/>'+
+      // B3 上部楼层 5 行（y218–362），预留阳台区
+      wins(414,218,4,5,38,36,[
+        {x:410,y:282,w:148,h:32}    // 破损阳台
+      ])+
+      // B3 一楼窗（与单元门同层 y432）
+      wins(414,432,4,1,38,36,[
+        {x:457,y:414,w:62,h:94},    // B3 门套（中心 x488）
+        {x:451,y:502,w:74,h:12}     // B3 台阶
+      ])+
+    '<rect x="590" y="238" width="150" height="272" fill="#202922"/>'+wins(604,260,3,6,38,36)+
+    // 楼顶水塔
+    '<g><path d="M292 150l6-26h30l6 26" fill="none" stroke="#39443d" stroke-width="5"/><rect x="286" y="96" width="44" height="30" rx="9" fill="#3a443d" stroke="#222b25" stroke-width="2"/><path d="M286 106h44" stroke="#222b25" stroke-width="2"/></g>'+
+    // B2 破损阳台（位于预留区内，不压门）
+    '<rect x="196" y="306" width="138" height="8" fill="#33403a"/>'+
+    '<path d="M201 306v-14M223 306v-14M245 306v-14M267 306v-14M289 306v-14M311 306v-14M329 306v-14M196 292h138" stroke="#33403a" stroke-width="3"/>'+
+    '<path d="M320 292l10 14" stroke="#222b25" stroke-width="3"/><path d="M214 292v12l14-2v-10z" fill="#6b5136" opacity=".8"/>'+
+    // B3 破损阳台
+    '<rect x="410" y="306" width="148" height="8" fill="#33403a"/>'+
+    '<path d="M415 306v-12M439 306v-12M463 306v-12M487 306v-12M511 306v-12M535 306v-12M553 306v-12M410 294h148" stroke="#33403a" stroke-width="3"/>'+
+    // 空调外机（位于预留区内）
+    '<g><rect x="330" y="236" width="30" height="22" rx="3" fill="#46534b" stroke="#222b25" stroke-width="1.5"/><circle cx="345" cy="247" r="7" fill="#2a352e" stroke="#5b6b60" stroke-width="1.5"/><path d="M345 240v14M338 247h14" stroke="#5b6b60" stroke-width="1.2"/></g>'+
+    '<g><rect x="206" y="352" width="26" height="18" rx="3" fill="#3f4b44" stroke="#222b25" stroke-width="1.4"/><circle cx="219" cy="361" r="5.5" fill="#26302a" stroke="#56655b" stroke-width="1.3"/></g>'+
+    // B2 单元门（真实尺度：门套 58×88、门扇 46×82，底对齐街面 y506，中心 x281）
+    '<g><rect x="252" y="418" width="58" height="88" rx="4" fill="#1b241f" stroke="#3a473e" stroke-width="3"/>'+
+      '<rect x="258" y="424" width="46" height="82" rx="3" fill="#0a0f0c"/>'+
+      '<rect x="263" y="432" width="36" height="32" rx="2" fill="#0e1512" stroke="#22302a" stroke-width="1.4"/>'+
+      '<circle cx="296" cy="470" r="2.4" fill="#8a7440"/>'+
+      '<rect x="246" y="504" width="70" height="7" rx="2" fill="#2c362f"/></g>'+
+    // B3 单元门（门套 54×88、门扇 42×82，中心 x488）
+    '<g><rect x="461" y="418" width="54" height="88" rx="4" fill="#1b241f" stroke="#3a473e" stroke-width="3"/>'+
+      '<rect x="467" y="424" width="42" height="82" rx="3" fill="#0a0f0c"/>'+
+      '<rect x="472" y="432" width="32" height="32" rx="2" fill="#0e1512" stroke="#22302a" stroke-width="1.4"/>'+
+      '<circle cx="501" cy="470" r="2.4" fill="#8a7440"/>'+
+      '<rect x="455" y="504" width="66" height="7" rx="2" fill="#2c362f"/></g>'+
+    // 涂鸦与墙面裂纹（避开大门区与一楼窗）
+    '<path d="M186 478q10-14 20 0t20 0" fill="none" stroke="#7c3aed" stroke-width="4" opacity=".35" stroke-linecap="round"/><path d="M190 492h34" stroke="#0ea5e9" stroke-width="3" opacity=".3"/>'+
+    '<path d="M372 210l-8 26 10 12-6 24" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="1.6"/>'+
+    // 晾衣绳
+    '<path d="M150 252q14 10 28-2" fill="none" stroke="#2c352e" stroke-width="1.6"/><path d="M158 256l-2 12h10l-2-12z" fill="#6b5136" opacity=".85"/><path d="M169 255l-1 10h9l-2-10z" fill="#4b5d52" opacity=".9"/>'+
+    // 地面/街道
+    '<rect x="0" y="508" width="720" height="212" fill="#1f2720"/><rect x="0" y="508" width="720" height="7" fill="#333e36"/>'+
+    '<path d="M0 592h720" stroke="#8a7440" stroke-width="5" stroke-dasharray="52 40" opacity=".4"/>'+
+    // 报废车（中部偏右）
+    '<g transform="translate(392,512)"><path d="M0 34q6-26 34-26h66q22 0 34 26l14 8v20H-8V42z" fill="#6e3a2a" stroke="#331d15" stroke-width="3"/>'+
+      '<path d="M40 12h48q14 0 22 22H22q6-22 18-22z" fill="#1c2822"/><path d="M46 16l10 14M70 15l-8 15" stroke="rgba(180,200,210,.18)" stroke-width="1.4"/><circle cx="32" cy="62" r="15" fill="#10140f"/><circle cx="112" cy="62" r="15" fill="#10140f"/>'+
+      '<circle cx="32" cy="62" r="6" fill="#46504a"/><circle cx="112" cy="62" r="6" fill="#46504a"/></g>'+
+    // 路障
+    '<g transform="translate(196,520)"><rect x="0" y="10" width="118" height="20" rx="4" fill="#b45309"/><path d="M10 10l18 20M44 10l18 20M78 10l18 20" stroke="#1f2937" stroke-width="8"/><rect x="12" y="30" width="8" height="36" fill="#374151"/><rect x="100" y="30" width="8" height="36" fill="#374151"/></g>'+
+    // 垃圾桶
+    '<g><rect x="330" y="486" width="34" height="42" rx="5" fill="#3a463e"/><rect x="326" y="480" width="42" height="8" rx="3" fill="#46534b"/><path d="M336 498h22M336 508h22" stroke="#2a352e" stroke-width="2"/></g>'+
+    // 杂草
+    '<path d="M118 512l4-14 4 14M126 512l6-11 2 11M300 512l3-12 5 12M470 512l5-15 4 15M560 512l4-12 5 12" stroke="#3c5238" stroke-width="2" fill="none" stroke-linecap="round"/>'+
+    // 前景废墟与杂草
+    '<path d="M0 720v-26l60-16 80 16 100-20 90 22 140-14 100 20 150-22v40z" fill="#0a0e0a"/>'+
+    '<path d="M96 694l14-18 16 18zM560 696l18-22 20 22z" fill="#16201a"/>'+
+  '</svg>';
+}
+
 function startBattle(rid){
-  const r=REGIONS.find(x=>x.id===rid); if(!r) return;
+  const r=REGIONS.find(x=>x.id===rid); if(!r || (rid===2 && !S.regions[1]?.cleared)) return;
   const avail=AMMO.filter(a=>ammoUnlocked(a)&&S.ammo[a.id]>0);
-  if(!avail.length){ toast('没有可用弹药，先去作坊总装','bad'); return; }
-  B.active=true; B.region=r; B.node=0; B.zombies=[]; B.queue=[]; B.spawnT=.4; B.fireT=.5;
-  B.loot={}; B.ammoLoot={}; B.coins=0; B.kills=0; B.time=0; B.grenadeCd=0; B.over=false;
-  B.ammoTier=(S.ammo[S.expAmmo]>0?S.expAmmo:avail[0].id); B.used=0; B.nextT=0; B.lastRid=rid;
+  if(!avail.length){ toast('没有可用弹药，先去交易行买 T1 小子弹或回作坊总装','bad'); return; }
+  B.active=true; B.region=r; B.node=0; B.cycle=0; B.first=null; B.zombies=[]; B.queue=[]; B.pending=null; B.spawnT=.5; B.fireT=.5;
+  B.loot={}; B.ammoLoot={}; B.coins=0; B.kills=0; B.time=0; B.over=false;
+  B.ammoTier=(avail.find(a=>a.id===S.expAmmo)||avail[0]).id; B.used=0; B.nextT=null; B.lastRid=rid; B.subT=0;
   $('#battle').classList.add('active'); $('#battle').setAttribute('aria-hidden','false');
-  $('#zombieLayer').innerHTML=''; $('#floatLayer').innerHTML='';
+  updateTutFab();
+  const field=$('#battleField'); field.className='battle-field scene-r'+rid;
+  B.spacing=Math.min(12,32/Math.max(1,field.clientWidth)*100);
+  $('#battleScene').innerHTML=sceneSVG(rid);
+  $('#zombieLayer').innerHTML=''; $('#fxLayer').innerHTML=''; $('#floatLayer').innerHTML='';
+  $('#waveBanner').classList.remove('show');
   $('#battleTitle').textContent=r.name;
+  $('#battleSub').textContent='击杀 0 · 0s';
   $('#battleLoadout').innerHTML=AMMO.filter(ammoUnlocked).map(a=>
     '<button class="ammo-chip '+(B.ammoTier===a.id?'on':'')+'" data-act="battle-ammo" data-id="'+a.id+'">'+icon(a.ic)+a.name+' ×<b data-bammo="'+a.id+'">'+S.ammo[a.id]+'</b></button>').join('');
   startNode(0);
   B.last=performance.now();
   cancelAnimationFrame(B.raf); B.raf=requestAnimationFrame(battleLoop);
 }
-function startNode(i){
-  B.node=i;
-  const total=B.region.nodes+1;
-  $('#battleTitle').textContent=B.region.name+' · 节点 '+(i+1)+'/'+total+(i===B.region.nodes?'（Boss）':'');
-  $('#battleNodeBar').style.width=(i/total*100)+'%';
-  if(i<B.region.nodes){
-    B.queue=[]; const perNode=B.region.perNode??2; for(let k=0;k<perNode+i;k++) B.queue.push(pick(B.region.pool));
-  }else{
-    B.queue=[B.region.boss,'walker','runner'];
-  }
-  B.spawnT=.5;
+function showWaveBanner(title,sub){
+  const b=$('#waveBanner'); if(!b) return;
+  b.innerHTML='<b>'+title+'</b>'+(sub?'<span>'+sub+'</span>':'');
+  b.classList.add('show');
+  clearTimeout(B._bannerT); B._bannerT=setTimeout(()=>b.classList.remove('show'),1900);
 }
-function spawnZombie(type){
-  const r=B.region, et=ETYPES[type], boss=type===r.boss && B.node===r.nodes;
-  const growNode=Math.min(B.node,r.nodes-1);
-  const bossMult=r.bossMult??4, bossArmor=r.bossArmor??20;
+// 外勤按刷新批次持续生成。上一批仍有目标时也可进入下一批。
+const FIELD_MAX_ACTIVE=24;
+function startNode(i){
+  B.node=i; B.nextT=null;
+  const total=B.region.nodes+1, bossBatch=i===B.region.nodes;
+  $('#battleTitle').textContent=B.region.name+' · 第 '+(B.cycle+1)+' 轮 · '+(bossBatch?'首领批次':'第 '+(i+1)+' 批');
+  $('#battleNodeBar').style.width=((i+1)/total*100)+'%';
+  const pts=SPAWN_POINTS[B.region.id]||SPAWN_POINTS[1];
+  const mk=(type,point,boss=false)=>{
+    const p=point||pick(pts);
+    return {type,x:p.x,lane:p.lane,door:!!p.door,boss,level:Math.min(i,B.region.nodes-1)};
+  };
+  B.queue=[];
+  if(!bossBatch){
+    const n=B.region.perNode+i+Math.min(4,B.cycle*2);
+    for(let k=0;k<n;k++) B.queue.push(mk(pick(B.region.pool)));
+    if(i>=1) B.queue.push(mk(pick(B.region.pool),pts.find(p=>p.door)));
+    if(i>=2){
+      B.queue.push(mk(pick(B.region.pool),pts.find(p=>p.door)));
+      B.queue.push(mk(pick(B.region.pool),pts.find(p=>p.lane===1)));
+    }
+    showWaveBanner('第 '+(B.cycle+1)+' 轮 · 第 '+(i+1)+' 批','持续搜集物资，可随时撤离');
+  }else{
+    B.queue.push(mk(B.region.boss,pts[0],true),mk('walker'),mk('walker'),mk('runner'),mk('runner'));
+    showWaveBanner('首领出现：'+B.region.bossName,'首次击倒可获得外勤里程碑奖励');
+  }
+  B.spawnT=.6;
+}
+function spawnZombie(entry){
+  const r=B.region, type=entry.type, et=ETYPES[type], boss=!!entry.boss;
+  const growNode=entry.level??Math.min(B.node,r.nodes-1);
+  const bossMult=r.bossMult??2.2, bossArmor=r.bossArmor??0;
   const hp=Math.round(r.hpBase*Math.pow(r.hpGrow,growNode)*et.hp*(boss?bossMult:1));
-  const z={id:ZID++,type,boss,x:97,hp,maxHp:hp,speed:et.speed*(boss?.8:1),armor:(r.armor||0)+et.armor+(boss?bossArmor:0),dmg:et.dmg*(boss?2:1),attackT:0,el:null};
+  const z={id:ZID++,type,boss,x:entry.x,lane:entry.lane??0,hp,maxHp:hp,speed:et.speed*(boss?.8:1),armor:(r.armor||0)+et.armor+(boss?bossArmor:0),dmg:et.dmg*(boss?2:1),attackT:0,el:null};
+  z.depth=(entry.lane===1?3:0)+z.id%3;
   const el=document.createElement('div');
-  el.className='zombie'+(boss?' boss':''); el.dataset.zid=z.id;
-  el.innerHTML='<div class="z-hp"><i style="width:100%"></i></div>'+zombieSVG(type,boss);
+  el.className='zombie depth-'+z.depth+(boss?' boss':'')+(type==='runner'?' runner':'')+(type==='brute'?' brute':'');
+  el.dataset.zid=z.id;
+  const zSrc=boss?PORTRAITS.zombie.boss:(PORTRAITS.zombie[type]||'');
+  const zArt=zSrc
+    ? '<img class="zombie-portrait battle-zombie" data-portrait="zombie" data-type="'+type+'" data-boss="'+(boss?1:0)+'" src="'+zSrc+'" alt="" draggable="false">'
+    : zombieSVG(type,boss);
+  el.innerHTML='<div class="z-hp"><i style="width:100%"></i></div>'+zArt;
   el.style.left=z.x+'%';
   $('#zombieLayer').appendChild(el); z.el=el;
   B.zombies.push(z);
 }
+function spawnWarning(entry){
+  const layer=$('#zombieLayer'); if(!layer) return;
+  const w=document.createElement('div');
+  w.className='spawn-warn'+(entry.lane===1?'':' back');
+  w.style.left=entry.x+'%';
+  w.innerHTML='<span class="sw-icon">⚠</span><span class="sw-txt">'+(entry.door?'侧巷突袭':'来袭')+'</span>';
+  layer.appendChild(w);
+  B._warnEl=w;
+}
+function removeWarning(){ if(B._warnEl){ B._warnEl.remove(); B._warnEl=null; } }
+function fxAt(x,color,n){
+  const layer=$('#fxLayer'); if(!layer) return;
+  for(let i=0;i<(n||5);i++){
+    const p=document.createElement('span'); p.className='particle';
+    p.style.left=x+'%'; p.style.bottom='58px'; p.style.background=color||'#fde68a';
+    const ang=Math.random()*Math.PI*2, dist=22+Math.random()*34;
+    p.style.setProperty('--dx',Math.cos(ang)*dist+'px'); p.style.setProperty('--dy',Math.sin(ang)*dist-10+'px');
+    layer.appendChild(p); setTimeout(()=>p.remove(),600);
+  }
+}
 function battleLoop(now){
   if(!B.active||B.over) return;
   const dt=Math.min(.05,(now-B.last)/1000); B.last=now; B.time+=dt;
-  B.grenadeCd=Math.max(0,B.grenadeCd-dt);
-  const gc=$('#grenadeCd'); if(gc) gc.textContent=B.grenadeCd>0?Math.ceil(B.grenadeCd)+'s':'';
-  // 出怪
-  if(B.queue.length){ B.spawnT-=dt; if(B.spawnT<=0){ spawnZombie(B.queue.shift()); B.spawnT=1.05; } }
-  // 移动（已移除城墙：丧尸走到左侧后停留，不再有攻城失败判定）
+  // 出怪：先显示出生警告，再真正生成（多点/侧巷）
+  if(B.pending){
+    B.pending.t-=dt;
+    if(B.pending.t<=0){ const e=B.pending.entry; B.pending=null; removeWarning(); spawnZombie(e); B.spawnT=(B.region.spawnGap||.8)*(B.node>=2?.82:1); }
+  }else if(B.queue.length && B.zombies.length<FIELD_MAX_ACTIVE){
+    B.spawnT-=dt;
+    if(B.spawnT<=0){ const entry=B.queue.shift(); B.pending={entry,t:.35}; spawnWarning(entry); }
+  }
+  // 分层错开角色，减少密集刷新时的遮挡。
+  const layers=Array.from({length:6},()=>[]);
   for(const z of B.zombies){
     if(z.x>12){ z.x-=z.speed*dt; if(z.x<12)z.x=12; }
-    if(z.el){ z.el.style.left=z.x+'%'; }
+    layers[z.depth??0].push(z);
+  }
+  for(const layer of layers){
+    layer.sort((a,b)=>a.x-b.x);
+    let previous=-Infinity, gap=B.spacing||7;
+    for(const z of layer){
+      z.renderX=Math.max(z.x,previous+gap);
+      previous=z.renderX; gap=(B.spacing||7)*(z.boss?1.4:1);
+      if(z.el) z.el.style.left=z.renderX+'%';
+    }
   }
   // 子弹打光且场上仍有敌人：立即紧急撤离并结算已捡物资
-  if(!hasAnyAmmo() && (B.zombies.length || B.queue.length)){ endBattle(false,'弹药打光，紧急撤离'); return; }
-  // 自动开火
+  if(!hasAnyAmmo() && (B.zombies.length || B.queue.length || B.pending)){ endBattle('补给耗尽，已返回'); return; }
+  // 自动开火：优先最靠近左侧的目标
   B.fireT-=dt;
   const target=B.zombies.filter(z=>z.hp>0).sort((a,b)=>a.x-b.x)[0];
   if(target && B.fireT<=0){
@@ -1538,13 +2667,19 @@ function battleLoop(now){
     if(a){ fireAt(target,false); B.fireT=a.interval/derived().rateMult; }
     else B.fireT=.4;
   }
-  // 节点清空
-  if(!B.queue.length && !B.zombies.length){
-    if(B.node>=B.region.nodes){ endBattle(true,'区域肃清'); return; }
-    if(!B.nextT) B.nextT=1.4;
+  // 刷新批次结束后继续下一批，无需清空场上目标。
+  if(!B.queue.length && !B.pending){
+    if(B.nextT==null) B.nextT=1.2;
     B.nextT-=dt;
-    if(B.nextT<=0){ B.nextT=0; startNode(B.node+1); }
+    if(B.nextT<=0){
+      const next=B.node+1;
+      if(next>B.region.nodes){ B.cycle++; startNode(0); }
+      else startNode(next);
+    }
   }
+  // 顶部计数（每 0.2s 刷新）
+  B.subT-=dt;
+  if(B.subT<=0){ B.subT=.2; const sub=$('#battleSub'); if(sub) sub.textContent='击倒 '+B.kills+' · '+Math.floor(B.time)+'s · 场上 '+B.zombies.length+' · 待刷新 '+(B.queue.length+(B.pending?1:0)); }
   updateBattleAmmo();
   B.raf=requestAnimationFrame(battleLoop);
 }
@@ -1580,14 +2715,36 @@ function damageZombie(z,dmg,crit,silent){
     const bar=z.el.querySelector('.z-hp i'); if(bar) bar.style.width=Math.max(0,z.hp/z.maxHp*100)+'%';
     z.el.classList.add('hit'); setTimeout(()=>z.el&&z.el.classList.remove('hit'),90);
   }
-  if(!silent) floatText(z.x, Math.round(dmg)+(crit?'!':''), crit?'#fde047':'#e9f1e7', crit?18:13);
+  if(!silent){ floatText(z.renderX??z.x, Math.round(dmg)+(crit?'!':''), crit?'#fde047':'#e9f1e7', crit?18:13); fxAt(z.renderX??z.x,crit?'#fde047':'#cbd5e1',3); }
   if(z.hp<=0) killZombie(z);
+}
+// 沿用旧档 cleared 字段记录首次击倒首领，已领取奖励不会重复发放。
+function awardFieldMilestone(){
+  const r=B.region;
+  if(!r || S.regions[r.id]?.cleared) return;
+  S.regions[r.id]||(S.regions[r.id]={cleared:false});
+  S.regions[r.id].cleared=true;
+  const items=Object.assign({},r.first), gems=10+(derived().gemFind||0);
+  const ordinary=Object.assign({},items);
+  if(ordinary.ammoT1){ S.ammo.t1=(S.ammo.t1||0)+ordinary.ammoT1; delete ordinary.ammoT1; }
+  gain(ordinary); S.gems+=gems;
+  B.first={items,gems};
+  save(); toast('首次击倒首领，里程碑奖励已入库','good');
 }
 function killZombie(z){
   const i=B.zombies.indexOf(z); if(i>=0) B.zombies.splice(i,1);
-  if(z.el) z.el.remove();
+  if(z.el){ const el=z.el; el.classList.add('dying'); setTimeout(()=>el.remove(),300); }
   B.kills++; S.stats.kills++;
   rollLoot(z);
+  if(z.boss) awardFieldMilestone();
+  // 战斗内即时弹药补给：普通击杀小概率掉 2 发，Boss 保底 8 发，避免打到一半无弹
+  if(z.boss){ gainBattleAmmo(8); }
+  else if(Math.random()<0.16){ gainBattleAmmo(2); }
+}
+function gainBattleAmmo(n){
+  S.ammo.t1=(S.ammo.t1||0)+n;
+  floatText(50,'+'+n+' 发 T1','#fde68a',14);
+  updateBattleAmmo();
 }
 function rollLoot(z){
   const r=B.region;
@@ -1622,69 +2779,72 @@ function renderBattleLoadout(){
   $('#battleLoadout').innerHTML=AMMO.filter(ammoUnlocked).map(a=>
     '<button class="ammo-chip '+(B.ammoTier===a.id?'on':'')+'" data-act="battle-ammo" data-id="'+a.id+'">'+icon(a.ic)+a.name+' ×<b data-bammo="'+a.id+'">'+S.ammo[a.id]+'</b></button>').join('');
 }
-function grenade(){
-  if(!B.active||B.over||B.grenadeCd>0) return;
-  B.grenadeCd=18;
-  const a=currentAmmo();
-  const dmg=(a?a.dmg*derived().dmgMult:10)*4+30;
-  B.zombies.slice().forEach(z=>{
-    const factor=z.armor/(z.armor+100);
-    damageZombie(z,Math.max(1,dmg*(1-factor)),false,true);
-    floatText(z.x,'轰','#fb923c',16);
-  });
-  vibrate(30); toast('手雷爆炸！','good');
-}
 function rewardCell(k,v){
   let ic,color,name;
-  if(k==='coins'||k==='coin'){ ic='coin'; color='var(--gold)'; name='瓶盖'; }
+  if(k==='coins'||k==='coin'){ ic='coin'; color='var(--gold)'; name='金币'; }
   else if(k==='t1'||k==='ammoT1'){ ic='ammo'; color='var(--amber2)'; name='T1 小子弹'; }
   else { ic=ITEMS[k]?.ic||'scrap'; color=ITEMS[k]?.c||'var(--gold)'; name=ITEMS[k]?.n||k; }
-  return '<div class="reward-item"><div class="mi" style="color:'+color+'">'+icon(ic)+'</div><b>+'+fmt(v)+'</b><span>'+name+'</span></div>';
+  const futureTag=FUTURE_MATS.has(k)?'<br><em style="font-style:normal;font-size:9px;color:#94a3b8">后续版本材料</em>':'';
+  return '<div class="reward-item"><div class="mi" style="color:'+color+'">'+icon(ic)+'</div><b>+'+fmt(v)+'</b><span>'+name+futureTag+'</span></div>';
 }
-function endBattle(victory,reason){
+function makeFieldReport(regionName,reason,coins,loot,ammoLoot,firstRecord,kills,time,used,rounds){
+  const first=firstRecord?.items||{}, rewards={};
+  const add=(k,v)=>{ if(v>0) rewards[k]=(rewards[k]||0)+v; };
+  Object.entries(loot||{}).forEach(([k,v])=>add(k,v));
+  add('coins',coins);
+  Object.entries(ammoLoot||{}).forEach(([k,v])=>add(k,v));
+  Object.entries(first).forEach(([k,v])=>add(k==='ammoT1'?'t1':k,v));
+  return {field:true,reason,title:'外勤结算：'+regionName,kills:kills||0,time:time||0,used:used||0,rounds:rounds||1,
+    rewards,firstKeys:Object.keys(first).filter(k=>k!=='ammoT1'),firstAmmo:first.ammoT1||0,
+    firstGems:firstRecord?.gems||0,seen:false};
+}
+function endBattle(reason){
   if(B.over) return; B.over=true; B.active=false;
   cancelAnimationFrame(B.raf);
+  removeWarning(); clearTimeout(B._bannerT);
+  const wb=$('#waveBanner'); if(wb) wb.classList.remove('show');
   const r=B.region;
   const bd=derived();
-  B.coins=Math.round((B.coins||0)*(1+bd.coinMult)); // 蓝图：商路图瓶盖加成
+  B.coins=Math.round((B.coins||0)*(1+bd.coinMult)); // 蓝图：商路图金币加成
   gain(B.loot); S.coins+=B.coins;
   for(const k in B.ammoLoot) S.ammo[k]=(S.ammo[k]||0)+B.ammoLoot[k];
   S.stats.runs++;
   const lootCount=Object.values(B.loot).reduce((a,b)=>a+b,0)+Object.values(B.ammoLoot).reduce((a,b)=>a+b,0);
   S.stats.loot+=lootCount;
-  let first=null, firstAmmo=0;
-  if(victory && !S.regions[r.id].cleared){
-    S.regions[r.id].cleared=true; first=Object.assign({},r.first);
-    if(first.ammoT1){ firstAmmo=first.ammoT1; S.ammo.t1=(S.ammo.t1||0)+firstAmmo; delete first.ammoT1; }
-    gain(first); S.gems+=10+(bd.gemFind||0); // 蓝图：钻石探测仪额外钻石
-  }
+  // 里程碑已在击倒时入库，结算只展示。
+  const report=makeFieldReport(r.name,reason||'主动返回',B.coins,B.loot,B.ammoLoot,B.first,B.kills,Math.round(B.time),B.used,B.cycle+1);
+  S.lastReport=report;
   save();
-  $('#battle').classList.remove('active');
+  $('#battle').classList.remove('active'); $('#battle').setAttribute('aria-hidden','true');
   renderAll();
-  const rewards=Object.assign({},B.loot,{coins:B.coins},B.ammoLoot,first||{});
-  if(firstAmmo) rewards.t1=(rewards.t1||0)+firstAmmo;
-  const rewardEntries=Object.entries(rewards).filter(([k,v])=>v>0);
+  updateTutFab();
+  showBattleReport(report);
+}
+function showBattleReport(rep){
+  rep.seen=true; save();
+  const rewardEntries=Object.entries(rep.rewards||{}).filter(([k,v])=>v>0);
   const rewardHtml=rewardEntries.map(([k,v])=>rewardCell(k,v)).join('');
-  const title=victory?('搜刮成功：'+r.name):(reason||'已撤离');
+  const unlockedT2=rep.firstKeys?.includes('mold2') && ammoUnlocked(AMMO_MAP.t2);
   modal(
-    '<h3>'+icon(victory?'check':'skull')+title+'</h3>'+
-    '<div class="small muted">击杀 '+B.kills+' · 用时 '+Math.round(B.time)+'s · 已获得物资全部带回并入库</div>'+
+    '<h3>'+icon(rep.field||rep.victory?'check':'skull')+rep.title+'</h3>'+
+    '<div class="small muted">击倒 '+rep.kills+' · 用时 '+rep.time+'s'+(rep.rounds?' · 第 '+rep.rounds+' 轮':'')+' · '+(rep.reason||'已返回')+' · 物资已入库</div>'+
+    (rep.firstKeys&&rep.firstKeys.length?'<div class="small good" style="margin-top:6px">首领里程碑奖励已发放：'+rep.firstKeys.map(k=>lootMeta(k).n).join('、')+(rep.firstAmmo?'、T1 小子弹×'+rep.firstAmmo:'')+' + 钻石×'+rep.firstGems+'</div>':'')+
+    (unlockedT2?'<div class="unlock-guide"><h3>T2 / T3 已解锁</h3><div class="small">下一步进入作坊弹药总装，选择 T2。获得库存后可在外勤更换出战补给。</div></div>':'')+
+    '<div class="loss-line">本次消耗弹药 <b>'+rep.used+'</b> 发。已拾取物资全部保留，可随时返回。</div>'+
     '<div class="settle-h">带回物资</div>'+
-    '<div class="reward-grid">'+(rewardHtml||'<div class="small muted">本次没有捡到物资（已保留所有已拾取掉落）</div>')+'</div>'+
-    '<div class="loss-line">损失：消耗弹药 <b>'+B.used+'</b> 发（战斗消耗，无法回收）；无装备/材料损失。'+(victory?'':' 撤退/弹尽立即结算，无需抵达撤离点。')+'</div>'+
-    (first?'<div class="small good">首通奖励已发放：'+Object.keys(first).map(k=>lootMeta(k).n).join('、')+' + 钻石×'+(10+(bd.gemFind||0))+'（含额外弹药）</div>':''),
-    [ {label:'返回作坊',act:'settle-factory',cls:'primary'}, {label:'再来一次',act:'settle-again',cls:'toxic'} ]
+    '<div class="reward-grid">'+(rewardHtml||'<div class="small muted">本次没有捡到物资（已保留所有已拾取掉落）</div>')+'</div>',
+    [ unlockedT2?{label:'去 T2 总装',act:'ammo-to-assembly',payload:{id:'t2'},cls:'primary'}:{label:'返回作坊',act:'settle-factory',cls:'primary'}, {label:'再来一次',act:'settle-again',cls:'toxic'} ]
   );
 }
 
 /* ---------------- 宝箱 / 广告 ---------------- */
 function openChest(id,free){
   const c=CHESTS.find(x=>x.id===id); if(!c) return;
-  if(!free){ if(S.coins<c.cost){ toast('瓶盖不足','bad'); return; } S.coins-=c.cost; }
+  if(!free){ if(S.coins<c.cost){ toast('金币不足','bad'); return; } S.coins-=c.cost; }
   const rewards=c.roll(); gain(rewards); save(); renderAll();
   const html='<div class="chest-stage"><div class="chest-big">'+icon(c.ic)+'</div><h3 style="justify-content:center">'+c.name+'</h3></div>'+
     '<div class="reward-grid">'+Object.entries(rewards).map(([k,v])=>
-      '<div class="reward-item"><div class="mi" style="color:'+(ITEMS[k]?.c||'var(--gold)')+'">'+icon(ITEMS[k]?.ic||'coin')+'</div><b>+'+fmt(v)+'</b><span>'+(ITEMS[k]?.n||'瓶盖')+'</span></div>').join('')+'</div>';
+      '<div class="reward-item"><div class="mi" style="color:'+(ITEMS[k]?.c||'var(--gold)')+'">'+icon(ITEMS[k]?.ic||'coin')+'</div><b>+'+fmt(v)+'</b><span>'+(ITEMS[k]?.n||'金币')+'</span></div>').join('')+'</div>';
   modal(html,[{label:'收下',act:'close-modal',cls:'primary'}]);
 }
 function showAd(cb,opts){ return AdService.showRewarded(cb,opts); }
@@ -1698,16 +2858,22 @@ document.addEventListener('click',(e)=>{
   switch(act){
     case 'tab': switchTab(el.dataset.tab); break;
     case 'fseg': factorySeg=el.dataset.v; renderFactory(); break;
+    case 'guide-go': guideGo(el.dataset.id); break;
     case 'stage-upgrade': {
-      const next=WS_STAGES[S.wsStage+1]; if(!next||!canPay(next.need))return;
+      const next=WS_STAGES[S.wsStage+1]; if(!next||next.planned||!canPay(next.need))return;
       pay(next.need); S.wsStage++; toast('设备升级：'+WS_STAGES[S.wsStage].name,'good'); vibrate(30); save(); renderAll(); break;
+    }
+    case 'coming-info': {
+      modal('<h3>'+icon('lock')+(el.dataset.title||'后续版本内容')+'</h3><p class="small muted">'+(el.dataset.msg||'该内容计划在后续朋友测试版本开放，当前版本暂不可用，也不会消耗任何材料。')+'</p>',
+        [{label:'知道了',act:'close-modal',cls:'primary'}]);
+      break;
     }
     case 'buy-fuel': {
       const k=el.dataset.k, price=+el.dataset.price;
-      if(S.coins<price){ toast('瓶盖不足','bad'); return; }
+      if(S.coins<price){ toast('金币不足','bad'); return; }
       S.coins-=price; S.mats[k]=(S.mats[k]||0)+1; toast('购入 '+ITEMS[k].n+'×1','good'); save(); renderHUD(); renderFactory(); break;
     }
-    case 'ad-fuel': showAd(()=>{ const m=1+derived().adMult; S.mats.coal+=Math.round(10*m); S.mats.diesel+=Math.round(3*m); save(); renderAll(); toast('广告补给已到账（含蓝图加成）','good'); }); break;
+    case 'ad-fuel': showAd(()=>{ const m=1+derived().adMult; S.mats.coal+=Math.round(10*m); save(); renderAll(); toast('煤炭×'+Math.round(10*m)+' 已到账（模拟广告，含蓝图加成）','good'); }); break;
     case 'station-boost': {
       const id=el.dataset.id;
       const st0=STATIONS.find(x=>x.id===id);
@@ -1727,8 +2893,9 @@ document.addEventListener('click',(e)=>{
       pay(cost); S.st[st.id].lv=lv+1; toast(st.name+' 升到 Lv.'+(lv+1),'good'); save(); renderFactory(); break;
     }
     case 'asm-select': {
-      const id=el.dataset.id;
-      if(!ammoUnlocked(AMMO_MAP[id])){ toast('尚未获得 '+ITEMS[AMMO_MAP[id].mold].n+'，去出城搜刮 Boss','bad'); break; }
+      const id=el.dataset.id, a=AMMO_MAP[id];
+      if(a.planned){ modal('<h3>'+icon('lock')+a.name+' · 规划中</h3><p class="small muted">该弹药依赖 P3 钢壳生产线与高阶发射药，计划在后续版本开放；当前版本可先用 T1–T3 弹药完成 R1/R2 搜刮。</p>',[{label:'知道了',act:'close-modal',cls:'primary'}]); break; }
+      if(!ammoUnlocked(a)){ toast('尚未获得 '+ITEMS[a.mold].n+'，去出城搜刮 Boss','bad'); break; }
       S.asmTier=id; renderAssembly(); break;
     }
     case 'station-trial': {
@@ -1736,42 +2903,88 @@ document.addEventListener('click',(e)=>{
       showAd(()=>{ S.trial[id]=Date.now()+5*60*1000; save(); renderAll(); toast('已开启 5 分钟临时试用，到期后恢复锁定','good'); });
       break;
     }
-    case 'sell-scrap': {
+    case 'sell-filter': sellOwnedOnly=!sellOwnedOnly; renderBase(); break;
+    case 'shop-tab': {
+      shopTab=el.dataset.tab||'emergency';
+      renderBase(); break;
+    }
+    case 'sell-scrap': { // 兼容旧入口，等同出售废金属
+      shopTab='sell';
       const have=S.mats.scrap||0;
       const q=el.dataset.n==='all'?have:Math.min(1,have);
       if(q<=0){ toast('没有废金属可卖，先用拆解台生产','bad'); break; }
       S.mats.scrap-=q; S.coins+=q*SCRAP_PRICE;
+      S.stats.soldScrap=(S.stats.soldScrap||0)+q;
+      S.stats.coinsEarned=(S.stats.coinsEarned||0)+q*SCRAP_PRICE;
       toast('卖出废金属×'+q+'，金币 +'+(q*SCRAP_PRICE),'good');
       save(); renderAll(); break;
     }
+    case 'shop-sell': {
+      const k=el.dataset.id, meta=SELL_ITEMS[k], price=meta?meta.price:SELL_PRICES[k];
+      if(!price||SELL_FORBIDDEN.includes(k)) break; // 禁售进度物品无出售入口，双保险
+      const have=haveKey(k);
+      let q=el.dataset.n==='all'?have:Math.min(+el.dataset.n||1,have);
+      if(q<=0){ toast('没有可出售的 '+itemName(k),'bad'); break; }
+      if(AMMO_MAP[k]) S.ammo[k]-=q; else S.mats[k]-=q;
+      const gainCoins=q*price;
+      S.coins+=gainCoins;
+      S.stats.coinsEarned=(S.stats.coinsEarned||0)+gainCoins;
+      if(k==='scrap') S.stats.soldScrap=(S.stats.soldScrap||0)+q;
+      toast('出售 '+itemName(k)+'×'+q+'，金币 +'+gainCoins,'good');
+      save(); renderAll(); break;
+    }
+    case 'order-claim': {
+      ensureShop();
+      const i=+el.dataset.i; const o=S.shop.orders[i]; if(!o||o.claimed) break;
+      if(!needCanPay(o.need)){ toast('订单材料不足','bad'); break; }
+      payNeed(o.need); gain(o.reward); o.claimed=true;
+      toast('订单完成，奖励：'+rewardText(o.reward),'good');
+      save(); renderAll(); break;
+    }
     case 'shop-buy': {
-      const it=SHOP_ITEMS.find(x=>x.id===el.dataset.id); if(!it) break;
-      if(S.coins<it.price){ toast('金币不足，先卖废金属或搜刮瓶盖','bad'); break; }
-      S.coins-=it.price;
+      const it=SHOP_CATALOG.find(x=>x.id===el.dataset.id); if(!it) break;
+      ensureShop();
+      const stage=shopStage();
+      if((it.unlock||0)>stage){ toast('首次击倒 R'+it.unlock+' 首领后解锁','bad'); break; }
+      const st=S.shop.stock[it.id];
+      if(it.tab==='rare'&&st&&st.left<=0){ toast('今日已售罄，明天刷新','bad'); break; }
+      const price=shopPrice(it);
+      if(S.coins<price){ toast('金币不足，可出售 surplus、完成订单或出城搜刮','bad'); break; }
+      S.coins-=price;
       if(it.type==='ammo') S.ammo[it.k]=(S.ammo[it.k]||0)+it.n;
       else S.mats[it.k]=(S.mats[it.k]||0)+it.n;
-      toast('购入 '+it.name,'good'); save(); renderAll(); break;
+      if(it.tab==='rare'&&st){ st.left-=1; }
+      toast('购入 '+it.name+'（-'+price+' 金）','good');
+      save(); renderAll(); break;
     }
-    case 'exp-ammo': S.expAmmo=el.dataset.id; renderExpedition(); break;
+    case 'loadout-open': openFieldLoadout(); break;
+    case 'loadout-shop': {
+      closeModal(); shopTab='emergency'; switchTab('base');
+      const card=$('.shop-card'); if(card) card.scrollIntoView({block:'start'});
+      break;
+    }
+    case 'exp-ammo': {
+      const a=AMMO_MAP[el.dataset.id];
+      if(a.planned){ toast(a.name+' 为后续版本弹药，当前不可出战','bad'); break; }
+      if(!ammoUnlocked(a)){ toast('尚未获得 '+ITEMS[a.mold].n,'bad'); break; }
+      if(!(S.ammo[a.id]>0)){ toast('当前库存不足','bad'); break; }
+      S.expAmmo=a.id; closeModal(); save(); renderExpedition(); break;
+    }
     case 'start-exp': startBattle(+el.dataset.rid); break;
     case 'battle-ammo': B.ammoTier=el.dataset.id; renderBattleLoadout(); updateBattleAmmo(); break;
-    case 'battle-fire': { if(B.over) break; const z=B.zombies.filter(x=>x.hp>0).sort((a,b)=>a.x-b.x)[0]; if(z) fireAt(z,true); else battleToast('当前没有目标'); break; }
-    case 'battle-grenade': grenade(); break;
-    case 'battle-retreat': endBattle(false,'主动撤离，战利品保留'); break;
+    case 'battle-fire': { if(B.over) break; const z=B.zombies.filter(x=>x.hp>0).sort((a,b)=>a.x-b.x)[0]; if(z) fireAt(z,true); break; }
+    case 'battle-retreat': endBattle('主动返回，物资已保留'); break;
     case 'arsenal-select': S.arsenalTier=el.dataset.id; renderArsenal(); break;
-    case 'up-upgrade': {
-      const u=UPGRADES.find(x=>x.id===el.dataset.id); const lv=S.up[u.id]; if(lv>=u.max)return;
-      const cost={coins:Math.round(u.base*Math.pow(1.6,lv)),tool:lv};
-      if(!canPay(cost)){ toast('材料不足','bad'); return; }
-      pay(cost); S.up[u.id]++; toast(u.name+' Lv.'+S.up[u.id],'good'); save(); renderResearch(); renderArsenal(); break;
-    }
-    case 'job-start': startJob(el.dataset.id); break;
+    case 'research-start': startResearch(el.dataset.kind||'up', el.dataset.id); break;
+    case 'research-cancel': cancelResearch(); break;
+    case 'research-speed': speedResearchByAd(); break;
+    case 'job-start': startResearch('chem', el.dataset.id); break;
     case 'chest-open': openChest(el.dataset.id,false); break;
     case 'ad-chest': showAd(()=>openChest('c1',true)); break;
     case 'toggle-vibrate': S.settings.vibrate=!S.settings.vibrate; save(); renderBase(); break;
     case 'save-now': save(true); break;
     case 'reset-save':
-      modal('<h3>'+icon('skull')+' 重置存档？</h3><p class="small muted">将清空当前浏览器内的 V4 存档并重新开始。旧 V2 存档不会被迁移也不会被删除（key 不同）。</p>',
+      modal('<h3>'+icon('skull')+' 重置存档？</h3><p class="small muted">将清空本浏览器内的当前存档（含钻石、蓝图、成就与每日进度）并重新开始，操作不可恢复。</p>',
         [{label:'取消',act:'close-modal',cls:'ghost'},{label:'确认重置',act:'reset-confirm',cls:'danger'}]);
       break;
     case 'reset-confirm':
@@ -1779,12 +2992,19 @@ document.addEventListener('click',(e)=>{
       try{ localStorage.removeItem(SAVE_KEY); }catch(e){}
       location.reload();
       break;
-    case 'modal-mask': if(e.target===el) closeModal(); break;
-    case 'close-modal': closeModal(); break;
+    case 'modal-mask': if(e.target===el){ closeModal(); updateTutFab(); } break;
+    case 'close-modal': closeModal(); updateTutFab(); break;
     case 'settle-factory': closeModal(); switchTab('factory'); break;
+    case 'ammo-to-assembly': {
+      const payload=el.dataset.payload?JSON.parse(el.dataset.payload):{};
+      goToAmmoAssembly(el.dataset.id||payload.id); break;
+    }
     case 'settle-again': { const rid=B.lastRid; closeModal(); startBattle(rid); break; }
     case 'jump-exp': jumpExpedition(el.dataset.rid); break;
-    case 'welcome-start': closeModal(); if(!S.tutDone) setTimeout(()=>startTutorial(),260); break;
+    case 'welcome-start': closeModal(); setTimeout(()=>startTutorial(),260); break;
+    case 'welcome-skip': closeModal(); updateTutFab(); toast('可随时点右下角「新手引导」重播','good'); break;
+    case 'tut-start': closeModal(); setTimeout(()=>startTutorial(),260); break;
+    case 'tut-later': S.tutPrompted=true; save(); closeModal(); updateTutFab(); break;
     case 'tut-replay': closeModal(); startTutorial(); break;
     case 'tut-next': tutNext(); break;
     case 'tut-prev': tutPrev(); break;
@@ -1792,6 +3012,11 @@ document.addEventListener('click',(e)=>{
     case 'gacha-open': openGacha(); break;
     case 'gacha-pull': doGachaPull(+el.dataset.n||1,false); break;
     case 'gacha-shard': doGachaPull(1,true); break;
+    case 'daily-ad': claimDailyAdGem(); break;
+    case 'play-claim': claimPlayTier(el.dataset.id); break;
+    case 'ach-open': openAchievements(); break;
+    case 'ach-claim': claimAchievement(el.dataset.id); break;
+    case 'ad-cancel': AdService.cancelSim(); break;
     case 'iap-open': openIAP(); break;
     case 'iap-buy': IAPService.purchase(el.dataset.id); break;
     case 'iap-confirm': {
@@ -1803,23 +3028,76 @@ document.addEventListener('click',(e)=>{
 function tutNext(){ if(tutIdx>=TUT_STEPS.length-1) endTutorial(true); else { tutIdx++; renderTut(); } }
 function tutPrev(){ if(tutIdx>0){ tutIdx--; renderTut(); } }
 
+// 基地停留期间仍有生产和计时，局部刷新可领取状态以保留滚动位置。
+function updateBaseLive(){
+  if(!$('#view-base').classList.contains('active')) return;
+  for(const t of PLAY_TIERS){
+    const b=document.querySelector('[data-act="play-claim"][data-id="'+t.id+'"]');
+    if(!b) continue;
+    const claimed=!!S.daily.playClaimed[t.id], reach=S.daily.playSec>=t.sec;
+    const label=claimed?'已领取':reach?('领取 +'+t.gems+'💎'):(t.name+' · '+t.gems+'💎');
+    if(b.textContent!==label) b.textContent=label;
+    b.disabled=claimed||!reach;
+    b.classList.toggle('primary',!claimed&&reach);
+  }
+  if(shopTab==='sell'){
+    const visibleTiers=new Set();
+    let total=0;
+    for(const row of $$('.sell-row2')){
+      const k=row.dataset.sellId, have=haveKey(k), meta=SELL_ITEMS[k];
+      if(!meta) continue;
+      total+=have*meta.price;
+      row.hidden=sellOwnedOnly&&have<=0;
+      if(!row.hidden) visibleTiers.add(meta.tier);
+      const count=row.querySelector('[data-sell-count]');
+      if(count && count.dataset.have!==String(have)){
+        count.dataset.have=String(have);
+        count.innerHTML='持有 '+fmt(have)+' · 回收 <b class="sell-price">'+meta.price+'</b> 金/个';
+      }
+      row.querySelectorAll('[data-act="shop-sell"]').forEach(b=>{
+        b.disabled=have<(b.dataset.n==='all'?1:Number(b.dataset.n));
+      });
+    }
+    for(const group of $$('[data-sell-group]')) group.hidden=!visibleTiers.has(group.dataset.sellGroup);
+    const empty=$('.sell-empty'); if(empty) empty.hidden=!sellOwnedOnly||total>0;
+    const label=$('.sell-toolbar b'); if(label) label.textContent='可回收合计 '+fmt(total)+' 金';
+  }else if(shopTab==='orders'){
+    for(const row of $$('[data-order-i]')){
+      const o=S.shop.orders[+row.dataset.orderI]; if(!o) continue;
+      row.querySelectorAll('[data-need-key]').forEach(el=>{
+        const k=el.dataset.needKey, n=+el.dataset.needN, have=haveKey(k);
+        el.textContent=itemName(k)+' '+Math.min(have,n)+'/'+n;
+        el.classList.toggle('ok',have>=n);
+      });
+      const b=row.querySelector('[data-act="order-claim"]');
+      if(b){ const can=needCanPay(o.need); b.disabled=o.claimed||!can; b.textContent=o.claimed?'已完成':can?'交付并领取':'材料不足'; }
+    }
+  }
+}
 /* ---------------- 定时 UI 刷新 ---------------- */
 function tickUI(){
+  if($('#view-factory').classList.contains('active')) refreshFactoryGuide();
   $$('[data-trial]').forEach(el=>{ const l=trialLeft(el.dataset.trial); if(l>0) el.textContent='试用 '+Math.ceil(l/1000)+'s'; });
   for(const id of Object.keys(S.st)){
     const rt=S.st[id]; const bar=document.querySelector('[data-prog="'+id+'"]');
     if(bar) bar.style.width=Math.min(100,(rt.p||0)*100)+'%';
     const pct=document.querySelector('[data-pct="'+id+'"]');
     if(pct) pct.textContent=Math.floor((rt.p||0)*100)+'%';
+    const statusEl=document.querySelector('[data-st-status="'+id+'"]');
+    const dot=document.querySelector('[data-st-dot="'+id+'"]');
+    if(statusEl){ const label=rt.status==='run'?'运转中':rt.status||'等待';
+      if(statusEl.textContent!==label) statusEl.textContent=label; }
+    if(dot){ dot.classList.toggle('dot-run',rt.status==='run'); dot.classList.toggle('dot-block',rt.status!=='run'); }
+
   }
-  // 研发倒计时（局部更新，避免整页重绘打断点击）
-  for(const id of Object.keys(S.jobs)){
-    const r=RECIPES.find(x=>x.id===id), j=S.jobs[id]; if(!r||!j) continue;
-    const left=Math.max(0,(j.end-Date.now())/1000);
-    const bar=document.querySelector('[data-jobbar="'+id+'"]');
-    if(bar) bar.style.width=(1-left/r.time)*100+'%';
-    const txt=document.querySelector('[data-jobtext="'+id+'"]');
-    if(txt) txt.textContent='研发中 '+left.toFixed(0)+'s';
+  // 研发队列倒计时（局部更新，避免整页重绘打断点击）
+  if(S.research){
+    const q=S.research;
+    const left=Math.max(0,(q.end-Date.now())/1000);
+    const bar=document.querySelector('#resBar');
+    if(bar) bar.style.width=Math.min(100,(1-left/(q.total/1000))*100)+'%';
+    const txt=document.querySelector('#resLeft');
+    if(txt) txt.textContent=fmtClock(left)+' 后完成';
   }
 }
 function renderAll(){
@@ -1837,24 +3115,84 @@ function init(){
   $('#brandLogo').innerHTML=icon('logo');
   $('#hudCoinIc').innerHTML=icon('coin'); $('#hudGemIc').innerHTML=icon('gem');
   ['factory','map','ammo','flask','home'].forEach((n,i)=>{ const el=$('#tabIc'+i); if(el) el.innerHTML=icon(n); });
-  $('#grenadeIc').innerHTML=icon('grenade');
+  ensureDaily();
+  ensureShop();
+  tickResearch(); // 刷新/离线后到期研发自动入库
   renderHUD(); switchTab('factory');
-  setInterval(()=>{ tickProduction(.12); updateHUD(); tickUI(); },120);
+  updateTutFab();
+  // 测试钩子（仅注入能力，界面上不显示调试按钮）
+  window.__v43={
+    setPlaySec:n=>{ ensureDaily(); S.daily.playSec=n; if($('#view-base').classList.contains('active')) renderBase(); },
+    setDate:d=>{ window.__v43Date=d; ensureDaily(); if($('#view-base').classList.contains('active')) renderBase(); },
+    clearDate:()=>{ delete window.__v43Date; ensureDaily(); if($('#view-base').classList.contains('active')) renderBase(); },
+    daily:()=>S.daily, ach:()=>S.ach
+  };
+  // 普通生产按真实经过时间推进（不再用固定 0.12s 步进，避免后台限频掉速）；单次最多补 5 秒，防止切回爆产
+  let lastProdTick=Date.now();
+  setInterval(()=>{
+    const now=Date.now();
+    let dt=(now-lastProdTick)/1000; lastProdTick=now;
+    dt=Math.min(5,Math.max(0,dt));
+    tickProduction(dt); updateHUD(); tickUI(); tickResearch();
+    // 有效游玩时长：仅页面可见时累计，后台/锁屏不计时
+    if(document.visibilityState==='visible'){
+      ensureDaily();
+      S.daily.playSec=(S.daily.playSec||0)+dt;
+      S.stats.playSecTotal=(S.stats.playSecTotal||0)+dt;
+      if($('#view-base').classList.contains('active')){
+        const t=document.querySelector('.daily-play .dp-head .num'); if(t) t.textContent=fmtClock(S.daily.playSec)+' / 30:00';
+        const bar=document.querySelector('.daily-play .bar i'); if(bar) bar.style.width=Math.min(100,S.daily.playSec/PLAY_TIERS[2].sec*100)+'%';
+      }
+    }
+  },120);
   setInterval(()=>{
     let expired=false;
     for(const id of Object.keys(S.trial)){ if(S.trial[id]<=Date.now()){ delete S.trial[id]; expired=true; } }
     if(expired && $('#view-factory').classList.contains('active')) renderFactory();
+    // 跨天重置每日免费钻石/时长
+    if(S.daily.date!==todayStr()){ ensureDaily(); if($('#view-base').classList.contains('active')) renderBase(); }
+    updateBaseLive();
+    if($('#view-expedition').classList.contains('active')) refreshFieldLoadout();
+    // V4.4 交易行日期种子库存/订单跨天重置
+    if(S.shop.date!==todayStr()){ ensureShop(); if($('#view-base').classList.contains('active')) renderBase(); }
   },1000);
   setInterval(()=>save(),5000);
-  document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden'&&!resetting) save(); });
-  window.addEventListener('beforeunload',()=>{ if(!resetting) save(); });
-  if(!S.savedAt){
-    setTimeout(()=>modal(
-      '<h3>'+icon('logo')+' 欢迎来到废土搓弹坊</h3>'+
-      '<p class="small">开局只有<b>拆解台</b>。前期生存循环：</p>'+
-      '<p class="small good">① 拆解台产废金属 → 基地「交易行」卖钱<br>② 用金币买 T1 小子弹和原料包<br>③ 去「搜刮」打 R1（已调低难度），Boss 首杀掉<b>基础搓弹设备</b>和模具<br>④ 回作坊解锁弹壳/火药/底火/弹头/总装，自己造子弹；矿场与冶炼设备要 R2 掉落</p>'+
-      '<p class="tiny muted">锁定工位可看广告临时试用 5 分钟；撤退或子弹打光会立即结算并带回已捡物资。存档保存在本浏览器（V4.2 存档，不迁移旧档）。</p>',
-      [{label:'开始新手引导',act:'welcome-start',cls:'primary'}]),300);
+  document.addEventListener('visibilitychange',()=>{
+    if(document.visibilityState==='hidden'){
+      // 战斗中切后台：立即按“主动撤离”结算，临时战利品入库，返回时展示战报
+      if(B.active&&!B.over&&!resetting){ try{ endBattle('切到后台，已自动返回'); }catch(e){ console.warn(e); } }
+      if(!resetting) save();
+    }else{
+      lastProdTick=Date.now(); // 回到前台重置计时基准，避免把后台挂起时间计入游玩时长
+    }
+  });
+  window.addEventListener('beforeunload',()=>{
+    if(resetting) return;
+    let settled=false;
+    try{ if(B.active&&!B.over){ endBattle('页面关闭，已自动返回'); settled=true; } }catch(e){ console.warn(e); }
+    if(settled&&S.lastReport) S.lastReport.seen=false; // 刷新/重开后补展示一次战报
+    save();
+  });
+  if(S.lastReport && !S.lastReport.seen){
+    setTimeout(()=>showBattleReport(S.lastReport),300);
+  }else if(!S.tutDone){
+    if(!S.savedAt){
+      // 全新存档：明确欢迎弹窗，主按钮开始引导；关闭后保留脉冲入口
+      setTimeout(()=>modal(
+        '<h3>'+icon('logo')+' 欢迎来到废土搓弹坊</h3>'+
+        '<p class="small">开局只有<b>拆解台</b>，跟着下面的循环就能上手：</p>'+
+        '<p class="small good">① 拆解台产出废金属 → 基地「交易行」出售换金币<br>② 用金币买 T1 小子弹和原料包（新档已送 30 发）<br>③ 去「搜刮」前往 R1 废弃居民区外勤，首次击倒首领可获得<b>基础搓弹设备</b>和模具<br>④ 回作坊解锁弹壳/火药/底火/弹头/总装，自己造子弹；矿场与冶炼设备在 R2 掉落</p>'+
+        '<p class="tiny muted">锁定工位可看广告临时试用 5 分钟；外勤可随时返回，补给耗尽也会自动结算，已捡到的物资全部带回。进度自动保存在本浏览器。</p>',
+        [{label:'先自己看看',act:'welcome-skip',cls:'ghost'},{label:'开始新手引导',act:'welcome-start',cls:'primary'}]),300);
+    }else if(!S.tutPrompted){
+      // 老测试存档（有 savedAt 但 tutDone=false）：一次性温和提示，不强制清档
+      S.tutPrompted=true; save();
+      setTimeout(()=>modal(
+        '<h3>'+icon('book')+' 新手引导还没看完</h3>'+
+        '<p class="small">检测到这份存档还没有完成新手引导，大约 1 分钟带你走一遍「拆解 → 卖金属 → 买弹 → 搜刮 → 掉设备 → 搓弹」。</p>'+
+        '<p class="tiny muted">也可以稍后随时在基地「设置与存档」里重播，或点右下角「新手引导」。</p>',
+        [{label:'暂不，先自己玩',act:'tut-later',cls:'ghost'},{label:'开始引导',act:'tut-start',cls:'primary'}]),300);
+    }
   }
 }
 init();
